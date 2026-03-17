@@ -5,6 +5,7 @@ import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
+import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
 
 class SignupScreen extends GetView<AuthController> {
@@ -15,16 +16,7 @@ class SignupScreen extends GetView<AuthController> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-        leading: Padding(
-          padding: EdgeInsets.only(left: 16.w),
-          child: CircleAvatar(
-            backgroundColor: Colors.white,
-            child: IconButton(
-              icon: Icon(Icons.arrow_back, color: Colors.black, size: 20.sp),
-              onPressed: () => Get.back(),
-            ),
-          ),
-        ),
+        leading: const CustomBackButton(),
         title: Text(
           'Create Account',
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -61,65 +53,80 @@ class SignupScreen extends GetView<AuthController> {
               
               // First Name & Last Name
               CustomTextField(
+                controller: controller.firstNameController,
                 label: 'First Name',
                 hint: 'Enter first name',
                 prefixIcon: Icons.person_outline,
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 20.h),
               CustomTextField(
+                controller: controller.lastNameController,
                 label: 'Last Name',
                 hint: 'Enter last name',
                 prefixIcon: Icons.person_outline,
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 20.h),
               
               // Email Field
               CustomTextField(
+                controller: controller.emailController,
                 label: 'Email Address',
                 hint: 'you@example.com',
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: Icons.email_outlined,
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 20.h),
               
               // Phone Field
               CustomTextField(
+                controller: controller.phoneController,
                 label: 'Phone',
                 hint: '+44 5858 895 5',
                 keyboardType: TextInputType.phone,
                 prefixIcon: Icons.phone_outlined,
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 20.h),
 
               // Date of Birth
               CustomTextField(
+                controller: controller.dobController,
                 label: 'Date of Birth',
                 hint: 'DD/MM/YYYY',
                 prefixIcon: Icons.calendar_today_outlined,
+                readOnly: true,
+                onTap: () => controller.selectDateOfBirth(context),
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 20.h),
               
               // Password Field
               CustomTextField(
+                controller: controller.passwordController,
                 label: 'Password',
                 hint: 'Enter your password',
                 isPassword: true,
                 prefixIcon: Icons.lock_outline,
                 suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               
               SizedBox(height: 16.h),
               
               // Terms & Conditions
-              Row(
+              Obx(() => Row(
                 children: [
                   SizedBox(
                     height: 24.w,
                     width: 24.w,
                     child: Checkbox(
-                      value: false, // Placeholder for logic
-                      onChanged: (val) {},
+                      value: controller.isTermsAccepted.value,
+                      onChanged: (val) => controller.isTermsAccepted.value = val ?? false,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.r)),
+                      activeColor: const Color(0xFF2FA6A8),
                     ),
                   ),
                   SizedBox(width: 12.w),
@@ -143,19 +150,25 @@ class SignupScreen extends GetView<AuthController> {
                     ),
                   ),
                 ],
-              ),
+              )),
               
               SizedBox(height: 30.h),
               
               // Create Account Button
-              CustomButton(
-                text: 'Create Account',
-                onPressed: controller.signup,
-                gradientColors: const [
-                  Color(0xFF86A8C4),
-                  Color(0xFFA1D1D2),
-                ],
-              ),
+              Obx(() {
+                final isEnabled = controller.isTermsAccepted.value;
+                return CustomButton(
+                  text: 'Create Account',
+                  onPressed: controller.signup,
+                  isLoading: controller.isLoading.value,
+                  backgroundImage: controller.isTyping.value && isEnabled ? AppAssets.mainButton : null,
+                  backgroundColor: isEnabled ? null : Colors.grey.shade400,
+                  gradientColors: isEnabled && !controller.isTyping.value ? const [
+                    Color(0xFF86A8C4),
+                    Color(0xFFA1D1D2),
+                  ] : null,
+                );
+              }),
               
               SizedBox(height: 30.h),
               

@@ -13,6 +13,11 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
 
+  final Color? fillColor;
+  final TextStyle? labelStyle;
+  final bool readOnly;
+  final VoidCallback? onTap;
+
   const CustomTextField({
     super.key,
     this.controller,
@@ -24,6 +29,10 @@ class CustomTextField extends StatelessWidget {
     this.suffixIcon,
     this.validator,
     this.onChanged,
+    this.fillColor,
+    this.labelStyle,
+    this.readOnly = false,
+    this.onTap,
   });
 
   @override
@@ -33,7 +42,7 @@ class CustomTextField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: labelStyle ?? TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w500,
             color: AppColors.dark,
@@ -46,6 +55,8 @@ class CustomTextField extends StatelessWidget {
           keyboardType: keyboardType,
           onChanged: onChanged,
           validator: validator,
+          readOnly: readOnly,
+          onTap: onTap,
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
@@ -55,7 +66,7 @@ class CustomTextField extends StatelessWidget {
             prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: const Color(0xFF90B9CE), size: 20.sp) : null,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: Colors.grey.shade50,
+            fillColor: fillColor ?? Colors.grey.shade50,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide(color: Colors.grey.shade200),

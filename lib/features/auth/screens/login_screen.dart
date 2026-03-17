@@ -5,6 +5,7 @@ import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
+import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
 import '../../../routes/app_routes.dart';
 
@@ -16,16 +17,7 @@ class LoginScreen extends GetView<AuthController> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-        leading: Padding(
-          padding: EdgeInsets.only(left: 16.w),
-          child: CircleAvatar(
-            backgroundColor: Colors.white,
-            child: IconButton(
-              icon: Icon(Icons.arrow_back, color: Colors.black, size: 20.sp),
-              onPressed: () => Get.back(),
-            ),
-          ),
-        ),
+        leading: const CustomBackButton(),
         title: Text(
           'Sign In',
           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -62,20 +54,24 @@ class LoginScreen extends GetView<AuthController> {
               
               // Email Field
               CustomTextField(
+                controller: controller.emailController,
                 label: 'Email Address',
                 hint: 'you@example.com',
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: Icons.email_outlined,
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 20.h),
               
               // Password Field
               CustomTextField(
+                controller: controller.passwordController,
                 label: 'Password',
                 hint: 'Enter your password',
                 isPassword: true,
                 prefixIcon: Icons.lock_outline,
                 suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               
               // Forgot Password
@@ -96,14 +92,16 @@ class LoginScreen extends GetView<AuthController> {
               SizedBox(height: 20.h),
               
               // Sign In Button
-              CustomButton(
+              Obx(() => CustomButton(
                 text: 'Sign In',
                 onPressed: controller.login,
-                gradientColors: const [
+                isLoading: controller.isLoading.value,
+                backgroundImage: controller.isTyping.value ? AppAssets.mainButton : null,
+                gradientColors: controller.isTyping.value ? null : const [
                   Color(0xFF86A8C4),
                   Color(0xFFA1D1D2),
                 ],
-              ),
+              )),
               
               SizedBox(height: 30.h),
               

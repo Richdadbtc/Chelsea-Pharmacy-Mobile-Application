@@ -35,19 +35,21 @@ class CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
           // Always set a fallback color or gradient
-          gradient: gradientColors != null
-              ? LinearGradient(
-                  colors: gradientColors!,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                )
-              : (backgroundColor == null
-                  ? const LinearGradient(
-                      colors: [Color(0xFF86A8C4), Color(0xFFA1D1D2)],
+          gradient: backgroundImage != null 
+              ? null 
+              : (gradientColors != null
+                  ? LinearGradient(
+                      colors: gradientColors!,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                     )
-                  : null),
+                  : (backgroundColor == null
+                      ? const LinearGradient(
+                          colors: [Color(0xFF86A8C4), Color(0xFFA1D1D2)],
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                        )
+                      : null)),
           color: gradientColors == null && backgroundColor != null ? backgroundColor : null,
           // Image on top of the background color/gradient
           image: backgroundImage != null

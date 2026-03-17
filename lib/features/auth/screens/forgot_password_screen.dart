@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
+import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
 
 class ForgotPasswordScreen extends GetView<AuthController> {
@@ -14,8 +16,7 @@ class ForgotPasswordScreen extends GetView<AuthController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Forgot Password'),
-        backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.black,
+        leading: const CustomBackButton(),
         elevation: 0,
       ),
       body: SafeArea(
@@ -38,16 +39,23 @@ class ForgotPasswordScreen extends GetView<AuthController> {
               ),
               SizedBox(height: 48.h),
               CustomTextField(
+                controller: controller.forgotEmailController,
                 label: 'Email Address',
                 hint: 'Enter your email',
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: Icons.email_outlined,
+                onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 32.h),
               Obx(() => CustomButton(
                     text: 'Send Reset Link',
                     onPressed: controller.forgotPassword,
                     isLoading: controller.isLoading.value,
+                    backgroundImage: controller.isTyping.value ? AppAssets.mainButton : null,
+                    gradientColors: controller.isTyping.value ? null : const [
+                      Color(0xFF86A8C4),
+                      Color(0xFFA1D1D2),
+                    ],
                   )),
               SizedBox(height: 24.h),
               Center(

@@ -1,12 +1,41 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../routes/app_routes.dart';
 
 class BookingController extends GetxController {
   final isLoading = false.obs;
+  final isTyping = false.obs;
+
+  final conditionsController = TextEditingController();
+  final medicationsController = TextEditingController();
+  final allergiesController = TextEditingController();
+
   final selectedService = Rxn<Map<String, dynamic>>();
   final selectedConsultationType = ''.obs;
   final selectedDate = Rxn<DateTime>();
   final selectedTime = ''.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    conditionsController.addListener(_updateTypingStatus);
+    medicationsController.addListener(_updateTypingStatus);
+    allergiesController.addListener(_updateTypingStatus);
+  }
+
+  @override
+  void onClose() {
+    conditionsController.dispose();
+    medicationsController.dispose();
+    allergiesController.dispose();
+    super.onClose();
+  }
+
+  void _updateTypingStatus() {
+    isTyping.value = conditionsController.text.isNotEmpty ||
+                    medicationsController.text.isNotEmpty ||
+                    allergiesController.text.isNotEmpty;
+  }
 
   final List<Map<String, dynamic>> services = [
     {
