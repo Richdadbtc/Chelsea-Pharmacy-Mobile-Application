@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/home_controller.dart';
 
@@ -64,40 +65,43 @@ class HomeScreen extends GetView<HomeController> {
             ),
           ),
           SizedBox(width: 16.w),
-          Stack(
-            children: [
-              Container(
-                padding: EdgeInsets.all(10.w),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.grey.shade200),
-                ),
-                child: Icon(
-                  Icons.notifications_none_outlined,
-                  size: 24.sp,
-                  color: const Color(0xFF1E232C),
-                ),
-              ),
-              Positioned(
-                right: 0,
-                top: 0,
-                child: Container(
-                  padding: EdgeInsets.all(4.w),
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
+          GestureDetector(
+            onTap: () => Get.toNamed(AppRoutes.notification),
+            child: Stack(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(10.w),
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
+                    border: Border.all(color: Colors.grey.shade200),
                   ),
-                  child: Text(
-                    '12',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.bold,
+                  child: Icon(
+                    Icons.notifications_none_outlined,
+                    size: 24.sp,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: Container(
+                    padding: EdgeInsets.all(4.w),
+                    decoration: const BoxDecoration(
+                      color: AppColors.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      '12',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -107,19 +111,24 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildSearchBar() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: Colors.grey.shade200),
-        ),
-        child: TextField(
-          decoration: InputDecoration(
-            icon: Icon(Icons.search, color: Colors.grey, size: 20.sp),
-            hintText: 'Search services, products...',
-            hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
-            border: InputBorder.none,
+      child: GestureDetector(
+        onTap: () => Get.toNamed(AppRoutes.services),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(color: Colors.grey.shade200),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.search, color: Colors.grey, size: 20.sp),
+              SizedBox(width: 12.w),
+              Text(
+                'Search services, products...',
+                style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+              ),
+            ],
           ),
         ),
       ),
@@ -140,78 +149,79 @@ class HomeScreen extends GetView<HomeController> {
                 final banner = controller.banners[index];
                 return Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20.r),
-                      image: DecorationImage(
-                        image: AssetImage(banner['image']),
-                        fit: BoxFit.fill,
-                        onError: (exception, stackTrace) {
-                          // Handled by background color or placeholder
-                        },
+                  child: GestureDetector(
+                    onTap: () => Get.toNamed(AppRoutes.services),
+                    child: Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20.r),
+                        image: DecorationImage(
+                          image: AssetImage(banner['image']),
+                          fit: BoxFit.fill,
+                          onError: (exception, stackTrace) {},
+                        ),
                       ),
-                    ),
-                    child: Stack(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20.r),
-                            gradient: LinearGradient(
-                              begin: Alignment.centerLeft,
-                              end: Alignment.centerRight,
-                              colors: [
-                                Colors.black.withValues(alpha: 0.6),
-                                Colors.transparent,
+                      child: Stack(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20.r),
+                              gradient: LinearGradient(
+                                begin: Alignment.centerLeft,
+                                end: Alignment.centerRight,
+                                colors: [
+                                  Colors.black.withValues(alpha: 0.6),
+                                  Colors.transparent,
+                                ],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(20.w),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.2),
+                                    borderRadius: BorderRadius.circular(8.r),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
+                                      SizedBox(width: 4.w),
+                                      Text(
+                                        banner['tag'],
+                                        style: TextStyle(color: Colors.white, fontSize: 12.sp),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(height: 12.h),
+                                Text(
+                                  banner['title'],
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18.sp,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: 4.h),
+                                Text(
+                                  banner['subtitle'],
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.8),
+                                    fontSize: 12.sp,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.all(20.w),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.2),
-                                  borderRadius: BorderRadius.circular(8.r),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
-                                    SizedBox(width: 4.w),
-                                    Text(
-                                      banner['tag'],
-                                      style: TextStyle(color: Colors.white, fontSize: 12.sp),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: 12.h),
-                              Text(
-                                banner['title'],
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18.sp,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(height: 4.h),
-                              Text(
-                                banner['subtitle'],
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.8),
-                                  fontSize: 12.sp,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -291,99 +301,107 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildUpcomingAppointments(BuildContext context) {
     return Column(
       children: [
-        _buildSectionHeader('Upcoming Appointments', showBadge: true, badgeCount: 3),
+        _buildSectionHeader(
+          'Upcoming Appointments',
+          showBadge: true,
+          badgeCount: 3,
+          onSeeAll: () => Get.toNamed(AppRoutes.appointment),
+        ),
         ...controller.upcomingAppointments.map((appointment) {
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-            child: Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(color: Colors.grey.shade100),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          appointment['title'],
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF1E232C),
+            child: GestureDetector(
+              onTap: () => Get.toNamed(AppRoutes.appointmentDetails),
+              child: Container(
+                padding: EdgeInsets.all(16.w),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(color: Colors.grey.shade100),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            appointment['title'],
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 16.sp,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF1E232C),
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE7F1FF),
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                        child: Text(
-                          appointment['status'],
-                          style: TextStyle(
-                            color: const Color(0xFF007BFF),
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.bold,
+                        SizedBox(width: 12.w),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE7F1FF),
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Text(
+                            appointment['status'],
+                            style: TextStyle(
+                              color: const Color(0xFF007BFF),
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 12.h),
-                  Row(
-                    children: [
-                      Icon(Icons.access_time, color: Colors.grey, size: 16.sp),
-                      SizedBox(width: 4.w),
-                      Text(
-                        appointment['time'],
-                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
-                      ),
-                      SizedBox(width: 16.w),
-                      Icon(Icons.calendar_today_outlined, color: Colors.grey, size: 16.sp),
-                      SizedBox(width: 4.w),
-                      Text(
-                        appointment['date'],
-                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 8.h),
-                  Row(
-                    children: [
-                      Icon(Icons.videocam_outlined, color: Colors.grey, size: 16.sp),
-                      SizedBox(width: 4.w),
-                      Text(
-                        appointment['type'],
-                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
-                      ),
-                      const Spacer(),
-                      Text(
-                        appointment['startsIn'],
-                        style: TextStyle(color: Colors.grey, fontSize: 12.sp),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 16.h),
-                  CustomButton(
-                    text: 'Join Consultation',
-                    onPressed: () {}, // Add navigation logic if needed
-                    backgroundImage: AppAssets.mainButton,
-                  ),
-                ],
+                      ],
+                    ),
+                    SizedBox(height: 12.h),
+                    Row(
+                      children: [
+                        Icon(Icons.access_time, color: Colors.grey, size: 16.sp),
+                        SizedBox(width: 4.w),
+                        Text(
+                          appointment['time'],
+                          style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                        ),
+                        SizedBox(width: 16.w),
+                        Icon(Icons.calendar_today_outlined, color: Colors.grey, size: 16.sp),
+                        SizedBox(width: 4.w),
+                        Text(
+                          appointment['date'],
+                          style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 8.h),
+                    Row(
+                      children: [
+                        Icon(Icons.videocam_outlined, color: Colors.grey, size: 16.sp),
+                        SizedBox(width: 4.w),
+                        Text(
+                          appointment['type'],
+                          style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                        ),
+                        const Spacer(),
+                        Text(
+                          appointment['startsIn'],
+                          style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 16.h),
+                    CustomButton(
+                      text: 'Join Consultation',
+                      onPressed: () => Get.toNamed(AppRoutes.consultationWaiting),
+                      backgroundImage: AppAssets.mainButton,
+                    ),
+                  ],
+                ),
               ),
             ),
           );
@@ -437,7 +455,7 @@ class HomeScreen extends GetView<HomeController> {
     );
   }
 
-  Widget _buildSectionHeader(String title, {bool showBadge = false, int badgeCount = 0}) {
+  Widget _buildSectionHeader(String title, {bool showBadge = false, int badgeCount = 0, VoidCallback? onSeeAll}) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
       child: Row(
@@ -469,93 +487,18 @@ class HomeScreen extends GetView<HomeController> {
             ),
           ],
           const Spacer(),
-          Text(
-            'See All',
-            style: TextStyle(
-              color: Colors.grey,
-              fontSize: 14.sp,
-            ),
-          ),
-          Icon(Icons.chevron_right, color: Colors.grey, size: 18.sp),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildServiceCard(Map<String, dynamic> service, {bool isLarge = false}) {
-    return Container(
-      width: isLarge ? 240.w : 200.w,
-      margin: EdgeInsets.only(right: 16.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: Colors.grey.shade100),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-            child: Image.asset(
-              service['image'],
-              height: isLarge ? 120.h : 100.h,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                height: isLarge ? 120.h : 100.h,
-                width: double.infinity,
-                color: Colors.grey.shade100,
-                child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.all(12.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          GestureDetector(
+            onTap: onSeeAll ?? () => Get.toNamed(AppRoutes.services),
+            child: Row(
               children: [
                 Text(
-                  service['title'],
+                  'See All',
                   style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF1E232C),
-                  ),
-                ),
-                Text(
-                  service['category'],
-                  style: TextStyle(
-                    fontSize: 10.sp,
                     color: Colors.grey,
+                    fontSize: 14.sp,
                   ),
                 ),
-                SizedBox(height: 8.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      service['price'],
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    Row(
-                      children: [
-                        Icon(Icons.access_time, color: Colors.grey, size: 14.sp),
-                        SizedBox(width: 4.w),
-                        Text(
-                          service['duration'],
-                          style: TextStyle(
-                            fontSize: 10.sp,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                Icon(Icons.chevron_right, color: Colors.grey, size: 18.sp),
               ],
             ),
           ),
@@ -564,52 +507,50 @@ class HomeScreen extends GetView<HomeController> {
     );
   }
 
-  Widget _buildPopularServiceItem(Map<String, dynamic> service) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+  Widget _buildServiceCard(Map<String, dynamic> service, {bool isLarge = false}) {
+    return GestureDetector(
+      onTap: () => Get.toNamed(AppRoutes.services),
       child: Container(
-        padding: EdgeInsets.all(12.w),
+        width: isLarge ? 240.w : 200.w,
+        margin: EdgeInsets.only(right: 16.w),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(color: Colors.grey.shade100),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12.r),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
               child: Image.asset(
                 service['image'],
-                height: 80.h,
-                width: 80.w,
+                height: isLarge ? 120.h : 100.h,
+                width: double.infinity,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => Container(
-                  height: 80.h,
-                  width: 80.w,
+                  height: isLarge ? 120.h : 100.h,
+                  width: double.infinity,
                   color: Colors.grey.shade100,
                   child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
                 ),
               ),
             ),
-            SizedBox(width: 16.w),
-            Expanded(
+            Padding(
+              padding: EdgeInsets.all(12.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     service['title'],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF1E232C),
                     ),
                   ),
                   Text(
                     service['category'],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10.sp,
                       color: Colors.grey,
@@ -646,6 +587,96 @@ class HomeScreen extends GetView<HomeController> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPopularServiceItem(Map<String, dynamic> service) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+      child: GestureDetector(
+        onTap: () => Get.toNamed(AppRoutes.services),
+        child: Container(
+          padding: EdgeInsets.all(12.w),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(color: Colors.grey.shade100),
+          ),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12.r),
+                child: Image.asset(
+                  service['image'],
+                  height: 80.h,
+                  width: 80.w,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    height: 80.h,
+                    width: 80.w,
+                    color: Colors.grey.shade100,
+                    child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
+                  ),
+                ),
+              ),
+              SizedBox(width: 16.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      service['title'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
+                    ),
+                    Text(
+                      service['category'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10.sp,
+                        color: Colors.grey,
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          service['price'],
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            Icon(Icons.access_time, color: Colors.grey, size: 14.sp),
+                            SizedBox(width: 4.w),
+                            Text(
+                              service['duration'],
+                              style: TextStyle(
+                                fontSize: 10.sp,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

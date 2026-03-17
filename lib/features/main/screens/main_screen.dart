@@ -5,6 +5,7 @@ import '../controllers/main_controller.dart';
 import '../../booking/screens/service_list_screen.dart';
 import '../../home/screens/home_screen.dart';
 import '../../store/screens/store_screen.dart';
+import '../../appointment/screens/appointment_screen.dart';
 
 class MainScreen extends GetView<MainController> {
   const MainScreen({super.key});
@@ -18,7 +19,7 @@ class MainScreen extends GetView<MainController> {
           HomeScreen(),
           ServiceListScreen(),
           StoreScreen(),
-          Center(child: Text('Appointment Screen Placeholder')),
+          AppointmentScreen(),
           Center(child: Text('Profile Screen Placeholder')),
         ],
       )),

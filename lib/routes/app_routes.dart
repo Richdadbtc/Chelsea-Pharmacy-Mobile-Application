@@ -1,5 +1,11 @@
 import 'package:get/get.dart';
 
+import '../features/appointment/bindings/appointment_binding.dart';
+import '../features/appointment/screens/appointment_details_screen.dart';
+import '../features/appointment/screens/appointment_screen.dart';
+import '../features/appointment/screens/consultation_room_screen.dart';
+import '../features/appointment/screens/consultation_waiting_screen.dart';
+import '../features/appointment/screens/video_consultation_screen.dart';
 import '../features/auth/bindings/auth_binding.dart';
 import '../features/auth/screens/forgot_password_screen.dart';
 import '../features/auth/screens/login_screen.dart';
@@ -22,6 +28,8 @@ import '../features/booking/screens/service_list_screen.dart';
 import '../features/home/bindings/home_binding.dart';
 import '../features/main/bindings/main_binding.dart';
 import '../features/main/screens/main_screen.dart';
+import '../features/notification/bindings/notification_binding.dart';
+import '../features/notification/screens/notification_screen.dart';
 import '../features/store/bindings/store_binding.dart';
 import '../features/store/screens/cart_screen.dart';
 import '../features/store/screens/checkout_screen.dart';
@@ -39,6 +47,12 @@ class AppRoutes {
   static const String resetPassword = '/reset-password';
   
   static const String main = '/main';
+  static const String notification = '/notification';
+  static const String appointment = '/appointment';
+  static const String appointmentDetails = '/appointment-details';
+  static const String consultationWaiting = '/consultation-waiting';
+  static const String consultationRoom = '/consultation-room';
+  static const String videoConsultation = '/video-consultation';
   static const String services = '/services';
   static const String serviceDetail = '/service-detail';
   static const String questionnaire = '/questionnaire';
@@ -97,7 +111,37 @@ class AppRoutes {
     GetPage(
       name: main,
       page: () => const MainScreen(),
-      bindings: [MainBinding(), HomeBinding(), StoreBinding(), BookingBinding()],
+      bindings: [MainBinding(), HomeBinding(), StoreBinding(), BookingBinding(), AppointmentBinding(), NotificationBinding()],
+    ),
+    GetPage(
+      name: notification,
+      page: () => const NotificationScreen(),
+      binding: NotificationBinding(),
+    ),
+    GetPage(
+      name: appointment,
+      page: () => const AppointmentScreen(),
+      binding: AppointmentBinding(),
+    ),
+    GetPage(
+      name: appointmentDetails,
+      page: () => const AppointmentDetailsScreen(),
+      binding: AppointmentBinding(),
+    ),
+    GetPage(
+      name: consultationWaiting,
+      page: () => const ConsultationWaitingScreen(),
+      binding: AppointmentBinding(),
+    ),
+    GetPage(
+      name: consultationRoom,
+      page: () => const ConsultationRoomScreen(),
+      binding: AppointmentBinding(),
+    ),
+    GetPage(
+      name: videoConsultation,
+      page: () => const VideoConsultationScreen(),
+      binding: AppointmentBinding(),
     ),
     GetPage(
       name: services,
