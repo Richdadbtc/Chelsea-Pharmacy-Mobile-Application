@@ -6,6 +6,7 @@ import '../../booking/screens/service_list_screen.dart';
 import '../../home/screens/home_screen.dart';
 import '../../store/screens/store_screen.dart';
 import '../../appointment/screens/appointment_screen.dart';
+import '../../profile/screens/profile_screen.dart';
 
 class MainScreen extends GetView<MainController> {
   const MainScreen({super.key});
@@ -20,7 +21,7 @@ class MainScreen extends GetView<MainController> {
           ServiceListScreen(),
           StoreScreen(),
           AppointmentScreen(),
-          Center(child: Text('Profile Screen Placeholder')),
+          ProfileScreen(),
         ],
       )),
       bottomNavigationBar: Obx(() => CustomBottomNavBar(

@@ -30,6 +30,16 @@ import '../features/main/bindings/main_binding.dart';
 import '../features/main/screens/main_screen.dart';
 import '../features/notification/bindings/notification_binding.dart';
 import '../features/notification/screens/notification_screen.dart';
+import '../features/profile/bindings/profile_binding.dart';
+import '../features/profile/screens/addresses_screen.dart';
+import '../features/profile/screens/help_centre_screen.dart';
+import '../features/profile/screens/notification_settings_screen.dart';
+import '../features/profile/screens/order_details_screen.dart';
+import '../features/profile/screens/orders_screen.dart';
+import '../features/profile/screens/password_screen.dart';
+import '../features/profile/screens/payment_methods_screen.dart';
+import '../features/profile/screens/personal_information_screen.dart';
+import '../features/profile/screens/profile_screen.dart';
 import '../features/store/bindings/store_binding.dart';
 import '../features/store/screens/cart_screen.dart';
 import '../features/store/screens/checkout_screen.dart';
@@ -66,6 +76,15 @@ class AppRoutes {
   static const String cart = '/cart';
   static const String checkout = '/checkout';
   static const String orderConfirmation = '/order-confirmation';
+  static const String profile = '/profile';
+  static const String personalInfo = '/personal-info';
+  static const String addresses = '/addresses';
+  static const String paymentMethods = '/payment-methods';
+  static const String notificationSettings = '/notification-settings';
+  static const String helpCentre = '/help-centre';
+  static const String password = '/password';
+  static const String orders = '/orders';
+  static const String orderDetails = '/order-details';
 
   static final routes = [
     GetPage(
@@ -111,7 +130,60 @@ class AppRoutes {
     GetPage(
       name: main,
       page: () => const MainScreen(),
-      bindings: [MainBinding(), HomeBinding(), StoreBinding(), BookingBinding(), AppointmentBinding(), NotificationBinding()],
+      bindings: [
+        MainBinding(),
+        HomeBinding(),
+        StoreBinding(),
+        BookingBinding(),
+        AppointmentBinding(),
+        NotificationBinding(),
+        ProfileBinding(),
+      ],
+    ),
+    GetPage(
+      name: profile,
+      page: () => const ProfileScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: personalInfo,
+      page: () => const PersonalInformationScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: addresses,
+      page: () => const AddressesScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: paymentMethods,
+      page: () => const PaymentMethodsScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: notificationSettings,
+      page: () => const NotificationSettingsScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: helpCentre,
+      page: () => const HelpCentreScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: password,
+      page: () => const PasswordScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: orders,
+      page: () => const OrdersScreen(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: orderDetails,
+      page: () => const OrderDetailsScreen(),
+      binding: ProfileBinding(),
     ),
     GetPage(
       name: notification,

@@ -1,0 +1,230 @@
+import 'package:get/get.dart';
+
+class Address {
+  final String id;
+  final String firstName;
+  final String lastName;
+  final String addressLine;
+  final String city;
+  final String postcode;
+  final String phoneNumber;
+  final String title;
+
+  Address({
+    required this.id,
+    required this.firstName,
+    required this.lastName,
+    required this.addressLine,
+    required this.city,
+    required this.postcode,
+    required this.phoneNumber,
+    required this.title,
+  });
+
+  Address copyWith({
+    String? id,
+    String? firstName,
+    String? lastName,
+    String? addressLine,
+    String? city,
+    String? postcode,
+    String? phoneNumber,
+    String? title,
+  }) {
+    return Address(
+      id: id ?? this.id,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      addressLine: addressLine ?? this.addressLine,
+      city: city ?? this.city,
+      postcode: postcode ?? this.postcode,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      title: title ?? this.title,
+    );
+  }
+}
+
+class PaymentMethod {
+  final String id;
+  final String cardType;
+  final String cardNumber;
+  final String expiryDate;
+
+  PaymentMethod({
+    required this.id,
+    required this.cardType,
+    required this.cardNumber,
+    required this.expiryDate,
+  });
+}
+
+enum OrderStatus { cancelled, ready, outForDelivery, delivered, processing }
+
+class OrderModel {
+  final String id;
+  final String date;
+  final String total;
+  final int itemsCount;
+  final OrderStatus status;
+  final String deliveryType;
+
+  OrderModel({
+    required this.id,
+    required this.date,
+    required this.total,
+    required this.itemsCount,
+    required this.status,
+    required this.deliveryType,
+  });
+}
+
+class ProfileController extends GetxController {
+  // User Profile
+  final userName = "Ernest Cruz".obs;
+  final userEmail = "ernest.cruz@example.com".obs;
+  final userProfileImage = "assets/images/profile_avatar.png".obs;
+
+  // Addresses
+  final addresses = <Address>[
+    Address(
+      id: '1',
+      firstName: 'Ernest',
+      lastName: 'Cruz',
+      addressLine: 'No 1, new way, London',
+      city: 'London',
+      postcode: '400010',
+      phoneNumber: '+44 5858 895 5',
+      title: 'Ernest design',
+    ),
+    Address(
+      id: '2',
+      firstName: 'Ernest',
+      lastName: 'Cruz',
+      addressLine: 'No 1, new way, London',
+      city: 'London',
+      postcode: '400010',
+      phoneNumber: '+44 5858 895 5',
+      title: 'Ernest design',
+    ),
+    Address(
+      id: '3',
+      firstName: 'Ernest',
+      lastName: 'Cruz',
+      addressLine: 'No 1, new way, London',
+      city: 'London',
+      postcode: '400010',
+      phoneNumber: '+44 5858 895 5',
+      title: 'Ernest design',
+    ),
+  ].obs;
+
+  // Payment Methods
+  final paymentMethods = <PaymentMethod>[
+    PaymentMethod(
+      id: '1',
+      cardType: 'Visa',
+      cardNumber: '4242',
+      expiryDate: '04/28',
+    ),
+    PaymentMethod(
+      id: '2',
+      cardType: 'Mastercard',
+      cardNumber: '8888',
+      expiryDate: '04/28',
+    ),
+  ].obs;
+
+  // Notification Settings
+  final pushNotifications = true.obs;
+  final emailNotifications = true.obs;
+  final orderUpdates = false.obs;
+  final appointmentReminders = false.obs;
+
+  // Password Visibility
+  final showCurrentPassword = false.obs;
+  final showNewPassword = false.obs;
+  final showConfirmPassword = false.obs;
+
+  // Orders
+  final selectedOrderTab = 0.obs;
+  final orderTabs = ['All', 'Processing', 'Ready', 'Completed'];
+
+  final orders = <OrderModel>[
+    OrderModel(
+      id: 'CP-104489',
+      date: 'Mon, Jan 27',
+      total: '234',
+      itemsCount: 4,
+      status: OrderStatus.cancelled,
+      deliveryType: 'Pick at Pharmacy',
+    ),
+    OrderModel(
+      id: 'CP-104489',
+      date: 'Mon, Jan 27',
+      total: '234',
+      itemsCount: 3,
+      status: OrderStatus.ready,
+      deliveryType: 'Pick at Pharmacy',
+    ),
+    OrderModel(
+      id: 'CP-104489',
+      date: 'Mon, Jan 27',
+      total: '234',
+      itemsCount: 3,
+      status: OrderStatus.outForDelivery,
+      deliveryType: 'Pick at Pharmacy',
+    ),
+    OrderModel(
+      id: 'CP-104489',
+      date: 'Mon, Jan 27',
+      total: '234',
+      itemsCount: 3,
+      status: OrderStatus.delivered,
+      deliveryType: 'Pick at Pharmacy',
+    ),
+    OrderModel(
+      id: 'CP-104489',
+      date: 'Mon, Jan 27',
+      total: '234',
+      itemsCount: 3,
+      status: OrderStatus.processing,
+      deliveryType: 'Pick at Pharmacy',
+    ),
+  ].obs;
+
+  List<OrderModel> get filteredOrders {
+    String tab = orderTabs[selectedOrderTab.value];
+    if (tab == 'All') return orders;
+    return orders.where((o) {
+      if (tab == 'Processing') return o.status == OrderStatus.processing;
+      if (tab == 'Ready') return o.status == OrderStatus.ready || o.status == OrderStatus.outForDelivery;
+      if (tab == 'Completed') return o.status == OrderStatus.delivered;
+      return true;
+    }).toList();
+  }
+
+  int get processingOrdersCount => orders.where((o) => o.status == OrderStatus.processing).length;
+
+  void addAddress(Address address) {
+    addresses.add(address);
+  }
+
+  void updateAddress(Address updatedAddress) {
+    final index = addresses.indexWhere((a) => a.id == updatedAddress.id);
+    if (index != -1) {
+      addresses[index] = updatedAddress;
+    }
+  }
+
+  void removeAddress(String id) {
+    addresses.removeWhere((a) => a.id == id);
+  }
+
+  void removePaymentMethod(String id) {
+    paymentMethods.removeWhere((p) => p.id == id);
+  }
+
+  void logout() {
+    Get.offAllNamed('/login');
+  }
+}
