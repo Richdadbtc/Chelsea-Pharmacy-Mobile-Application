@@ -1,0 +1,266 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:icons_plus/icons_plus.dart';
+import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
+import '../../../shared/widgets/custom_button.dart';
+import '../../../shared/widgets/custom_text_field.dart';
+import '../controllers/auth_controller.dart';
+import '../../../routes/app_routes.dart';
+
+class SignupScreen extends GetView<AuthController> {
+  const SignupScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 16.w),
+          child: CircleAvatar(
+            backgroundColor: Colors.white,
+            child: IconButton(
+              icon: Icon(Icons.arrow_back, color: Colors.black, size: 20.sp),
+              onPressed: () => Get.back(),
+            ),
+          ),
+        ),
+        title: Text(
+          'Create Account',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 20.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: false,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 20.h),
+              // Logo
+              Image.asset(
+                AppAssets.logo,
+                height: 100.h,
+                fit: BoxFit.contain,
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                'Chelsea Pharmacy',
+                style: TextStyle(
+                  fontSize: 22.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 30.h),
+              
+              // First Name & Last Name
+              CustomTextField(
+                label: 'First Name',
+                hint: 'Enter first name',
+                prefixIcon: Icons.person_outline,
+              ),
+              SizedBox(height: 20.h),
+              CustomTextField(
+                label: 'Last Name',
+                hint: 'Enter last name',
+                prefixIcon: Icons.person_outline,
+              ),
+              SizedBox(height: 20.h),
+              
+              // Email Field
+              CustomTextField(
+                label: 'Email Address',
+                hint: 'you@example.com',
+                keyboardType: TextInputType.emailAddress,
+                prefixIcon: Icons.email_outlined,
+              ),
+              SizedBox(height: 20.h),
+              
+              // Phone Field
+              CustomTextField(
+                label: 'Phone',
+                hint: '+44 5858 895 5',
+                keyboardType: TextInputType.phone,
+                prefixIcon: Icons.phone_outlined,
+              ),
+              SizedBox(height: 20.h),
+
+              // Date of Birth
+              CustomTextField(
+                label: 'Date of Birth',
+                hint: 'DD/MM/YYYY',
+                prefixIcon: Icons.calendar_today_outlined,
+              ),
+              SizedBox(height: 20.h),
+              
+              // Password Field
+              CustomTextField(
+                label: 'Password',
+                hint: 'Enter your password',
+                isPassword: true,
+                prefixIcon: Icons.lock_outline,
+                suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
+              ),
+              
+              SizedBox(height: 16.h),
+              
+              // Terms & Conditions
+              Row(
+                children: [
+                  SizedBox(
+                    height: 24.w,
+                    width: 24.w,
+                    child: Checkbox(
+                      value: false, // Placeholder for logic
+                      onChanged: (val) {},
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.r)),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        style: TextStyle(color: Colors.black54, fontSize: 12.sp),
+                        children: [
+                          const TextSpan(text: 'I agree to the '),
+                          TextSpan(
+                            text: 'Terms of Service',
+                            style: TextStyle(color: const Color(0xFF2FA6A8), fontWeight: FontWeight.w600),
+                          ),
+                          const TextSpan(text: ' and '),
+                          TextSpan(
+                            text: 'Privacy Policy',
+                            style: TextStyle(color: const Color(0xFF2FA6A8), fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              
+              SizedBox(height: 30.h),
+              
+              // Create Account Button
+              CustomButton(
+                text: 'Create Account',
+                onPressed: controller.signup,
+                gradientColors: const [
+                  Color(0xFF86A8C4),
+                  Color(0xFFA1D1D2),
+                ],
+              ),
+              
+              SizedBox(height: 30.h),
+              
+              // Divider
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10.w),
+                    child: Text(
+                      'or continue with',
+                      style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                    ),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              
+              SizedBox(height: 30.h),
+              
+              // Social Signup
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildSocialButton(
+                      icon: const Icon(IonIcons.logo_google, color: Colors.red),
+                      label: 'Google',
+                      onPressed: () {},
+                    ),
+                  ),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: _buildSocialButton(
+                      icon: const Icon(IonIcons.logo_apple, color: Colors.black),
+                      label: 'Apple',
+                      onPressed: () {},
+                    ),
+                  ),
+                ],
+              ),
+              
+              SizedBox(height: 40.h),
+              
+              // Footer
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don't have an account? ",
+                    style: TextStyle(color: Colors.black, fontSize: 14.sp),
+                  ),
+                  InkWell(
+                    onTap: () => Get.back(),
+                    child: Text(
+                      'Sign In',
+                      style: TextStyle(
+                        color: const Color(0xFF2FA6A8),
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20.h),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSocialButton({
+    required Widget icon,
+    required String label,
+    required VoidCallback onPressed,
+  }) {
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        padding: EdgeInsets.symmetric(vertical: 12.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        side: BorderSide(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(width: 24.w, height: 24.h, child: icon),
+          SizedBox(width: 8.w),
+          Text(
+            label,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

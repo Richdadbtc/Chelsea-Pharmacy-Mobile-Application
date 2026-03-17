@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:icons_plus/icons_plus.dart';
+import '../../../core/constants/app_assets.dart';
+import '../../../shared/widgets/custom_button.dart';
+import '../../../shared/widgets/custom_text_field.dart';
+import '../controllers/auth_controller.dart';
+import '../../../routes/app_routes.dart';
+
+class LoginScreen extends GetView<AuthController> {
+  const LoginScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 16.w),
+          child: CircleAvatar(
+            backgroundColor: Colors.white,
+            child: IconButton(
+              icon: Icon(Icons.arrow_back, color: Colors.black, size: 20.sp),
+              onPressed: () => Get.back(),
+            ),
+          ),
+        ),
+        title: Text(
+          'Sign In',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 20.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: false,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 20.h),
+              // Logo
+              Image.asset(
+                AppAssets.logo,
+                height: 120.h,
+                fit: BoxFit.contain,
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                'Chelsea Pharmacy',
+                style: TextStyle(
+                  fontSize: 22.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 40.h),
+              
+              // Email Field
+              CustomTextField(
+                label: 'Email Address',
+                hint: 'you@example.com',
+                keyboardType: TextInputType.emailAddress,
+                prefixIcon: Icons.email_outlined,
+              ),
+              SizedBox(height: 20.h),
+              
+              // Password Field
+              CustomTextField(
+                label: 'Password',
+                hint: 'Enter your password',
+                isPassword: true,
+                prefixIcon: Icons.lock_outline,
+                suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
+              ),
+              
+              // Forgot Password
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () => Get.toNamed(AppRoutes.forgotPassword),
+                  child: Text(
+                    'Forgot Password?',
+                    style: TextStyle(
+                      color: const Color(0xFF2FA6A8),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.h),
+              
+              // Sign In Button
+              CustomButton(
+                text: 'Sign In',
+                onPressed: controller.login,
+                gradientColors: const [
+                  Color(0xFF86A8C4),
+                  Color(0xFFA1D1D2),
+                ],
+              ),
+              
+              SizedBox(height: 30.h),
+              
+              // Divider
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10.w),
+                    child: Text(
+                      'or continue with',
+                      style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                    ),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              
+              SizedBox(height: 30.h),
+              
+              // Social Login
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildSocialButton(
+                      icon: const Icon(IonIcons.logo_google, color: Colors.red),
+                      label: 'Google',
+                      onPressed: () {},
+                    ),
+                  ),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: _buildSocialButton(
+                      icon: const Icon(IonIcons.logo_apple, color: Colors.black),
+                      label: 'Apple',
+                      onPressed: () {},
+                    ),
+                  ),
+                ],
+              ),
+              
+              SizedBox(height: 40.h),
+              
+              // Footer
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don't have an account? ",
+                    style: TextStyle(color: Colors.black, fontSize: 14.sp),
+                  ),
+                  InkWell(
+                    onTap: () => Get.toNamed(AppRoutes.signup),
+                    child: Text(
+                      'Sign Up',
+                      style: TextStyle(
+                        color: const Color(0xFF2FA6A8),
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20.h),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSocialButton({
+    required Widget icon,
+    required String label,
+    required VoidCallback onPressed,
+  }) {
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        padding: EdgeInsets.symmetric(vertical: 12.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        side: BorderSide(color: Colors.grey.shade200),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(width: 24.w, height: 24.h, child: icon),
+          SizedBox(width: 8.w),
+          Text(
+            label,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
