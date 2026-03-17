@@ -5,7 +5,6 @@ import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../controllers/auth_controller.dart';
-import '../../../routes/app_routes.dart';
 
 class ForgotPasswordScreen extends GetView<AuthController> {
   const ForgotPasswordScreen({super.key});
