@@ -16,6 +16,10 @@ import '../features/booking/screens/booking_confirmation_screen.dart';
 import '../features/auth/bindings/auth_binding.dart';
 import '../features/booking/bindings/booking_binding.dart';
 
+import '../features/main/screens/main_screen.dart';
+import '../features/main/bindings/main_binding.dart';
+import '../features/home/bindings/home_binding.dart';
+
 class AppRoutes {
   static const String splash = '/splash';
   static const String onboarding1 = '/onboarding1';
@@ -26,6 +30,7 @@ class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String resetPassword = '/reset-password';
   
+  static const String main = '/main';
   static const String services = '/services';
   static const String serviceDetail = '/service-detail';
   static const String questionnaire = '/questionnaire';
@@ -73,6 +78,11 @@ class AppRoutes {
       name: resetPassword,
       page: () => const ResetPasswordScreen(),
       binding: AuthBinding(),
+    ),
+    GetPage(
+      name: main,
+      page: () => const MainScreen(),
+      bindings: [MainBinding(), HomeBinding(), BookingBinding()],
     ),
     GetPage(
       name: services,

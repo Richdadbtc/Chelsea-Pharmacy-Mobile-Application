@@ -1,0 +1,627 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:icons_plus/icons_plus.dart';
+import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
+import '../../../shared/widgets/custom_button.dart';
+import '../controllers/home_controller.dart';
+
+class HomeScreen extends GetView<HomeController> {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildHeader(context),
+              _buildSearchBar(),
+              _buildBanner(),
+              _buildCategories(),
+              _buildUpcomingAppointments(context),
+              _buildRecommendedServices(context),
+              _buildPopularServices(context),
+              _buildTopServices(context),
+              SizedBox(height: 20.h),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Welcome to',
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade600,
+                ),
+              ),
+              Text(
+                'Chelsea Pharmacy',
+                style: TextStyle(
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+            ],
+          ),
+          Stack(
+            children: [
+              Container(
+                padding: EdgeInsets.all(10.w),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: Icon(
+                  Icons.notifications_none_outlined,
+                  size: 24.sp,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: Container(
+                  padding: EdgeInsets.all(4.w),
+                  decoration: const BoxDecoration(
+                    color: AppColors.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '12',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(color: Colors.grey.shade200),
+        ),
+        child: TextField(
+          decoration: InputDecoration(
+            icon: Icon(Icons.search, color: Colors.grey, size: 20.sp),
+            hintText: 'Search services, products...',
+            hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
+            border: InputBorder.none,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBanner() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 150.h,
+            child: PageView.builder(
+              itemCount: controller.banners.length,
+              onPageChanged: (index) => controller.currentBannerIndex.value = index,
+              itemBuilder: (context, index) {
+                final banner = controller.banners[index];
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20.r),
+                      image: DecorationImage(
+                        image: AssetImage(banner['image']),
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                    child: Stack(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20.r),
+                            gradient: LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Colors.black.withValues(alpha: 0.6),
+                                Colors.transparent,
+                              ],
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(20.w),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
+                                    SizedBox(width: 4.w),
+                                    Text(
+                                      banner['tag'],
+                                      style: TextStyle(color: Colors.white, fontSize: 12.sp),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 12.h),
+                              Text(
+                                banner['title'],
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(height: 4.h),
+                              Text(
+                                banner['subtitle'],
+                                style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.8),
+                                  fontSize: 12.sp,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Obx(() => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(controller.banners.length, (index) {
+              final isSelected = controller.currentBannerIndex.value == index;
+              return AnimatedContainer(
+                duration: const Duration(milliseconds: 300),
+                margin: EdgeInsets.symmetric(horizontal: 2.w),
+                height: 4.h,
+                width: isSelected ? 16.w : 4.w,
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.primary : Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2.r),
+                ),
+              );
+            }),
+          )),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategories() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Row(
+          children: controller.categories.map((category) {
+            return Obx(() {
+              final isSelected = controller.selectedCategory.value == category;
+              return Padding(
+                padding: EdgeInsets.only(right: 12.w),
+                child: InkWell(
+                  onTap: () => controller.selectedCategory.value = category,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                    decoration: BoxDecoration(
+                      color: isSelected ? AppColors.primary : Colors.white,
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(
+                        color: isSelected ? AppColors.primary : Colors.grey.shade100,
+                      ),
+                      boxShadow: isSelected ? null : [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.03),
+                          blurRadius: 5,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      category,
+                      style: TextStyle(
+                        color: isSelected ? Colors.white : Colors.grey.shade600,
+                        fontSize: 14.sp,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            });
+          }).toList(),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUpcomingAppointments(BuildContext context) {
+    return Column(
+      children: [
+        _buildSectionHeader('Upcoming Appointments', showBadge: true, badgeCount: 3),
+        ...controller.upcomingAppointments.map((appointment) {
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+            child: Container(
+              padding: EdgeInsets.all(16.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border.all(color: Colors.grey.shade100),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        appointment['title'],
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E232C),
+                        ),
+                      ),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE7F1FF),
+                          borderRadius: BorderRadius.circular(20.r),
+                        ),
+                        child: Text(
+                          appointment['status'],
+                          style: TextStyle(
+                            color: const Color(0xFF007BFF),
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                  Row(
+                    children: [
+                      Icon(Icons.access_time, color: Colors.grey, size: 16.sp),
+                      SizedBox(width: 4.w),
+                      Text(
+                        appointment['time'],
+                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                      ),
+                      SizedBox(width: 16.w),
+                      Icon(Icons.calendar_today_outlined, color: Colors.grey, size: 16.sp),
+                      SizedBox(width: 4.w),
+                      Text(
+                        appointment['date'],
+                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 8.h),
+                  Row(
+                    children: [
+                      Icon(Icons.videocam_outlined, color: Colors.grey, size: 16.sp),
+                      SizedBox(width: 4.w),
+                      Text(
+                        appointment['type'],
+                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                      ),
+                      const Spacer(),
+                      Text(
+                        appointment['startsIn'],
+                        style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 16.h),
+                  CustomButton(
+                    text: 'Join Consultation',
+                    onPressed: () {}, // Add navigation logic if needed
+                    backgroundImage: AppAssets.mainButton,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildRecommendedServices(BuildContext context) {
+    return Column(
+      children: [
+        _buildSectionHeader('Recommended Services'),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Row(
+            children: controller.recommendedServices.map((service) {
+              return _buildServiceCard(service);
+            }).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPopularServices(BuildContext context) {
+    return Column(
+      children: [
+        _buildSectionHeader('Popular Services'),
+        ...controller.popularServices.map((service) {
+          return _buildPopularServiceItem(service);
+        }),
+      ],
+    );
+  }
+
+  Widget _buildTopServices(BuildContext context) {
+    return Column(
+      children: [
+        _buildSectionHeader('Top Services'),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Row(
+            children: controller.topServices.map((service) {
+              return _buildServiceCard(service, isLarge: true);
+            }).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSectionHeader(String title, {bool showBadge = false, int badgeCount = 0}) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+      child: Row(
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1E232C),
+            ),
+          ),
+          if (showBadge) ...[
+            SizedBox(width: 8.w),
+            Container(
+              padding: EdgeInsets.all(6.w),
+              decoration: const BoxDecoration(
+                color: AppColors.primary,
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                badgeCount.toString(),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+          const Spacer(),
+          Text(
+            'See All',
+            style: TextStyle(
+              color: Colors.grey,
+              fontSize: 14.sp,
+            ),
+          ),
+          Icon(Icons.chevron_right, color: Colors.grey, size: 18.sp),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildServiceCard(Map<String, dynamic> service, {bool isLarge = false}) {
+    return Container(
+      width: isLarge ? 240.w : 200.w,
+      margin: EdgeInsets.only(right: 16.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: Colors.grey.shade100),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+            child: Image.asset(
+              service['image'],
+              height: isLarge ? 120.h : 100.h,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(12.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  service['title'],
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+                Text(
+                  service['category'],
+                  style: TextStyle(
+                    fontSize: 10.sp,
+                    color: Colors.grey,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      service['price'],
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Icon(Icons.access_time, color: Colors.grey, size: 14.sp),
+                        SizedBox(width: 4.w),
+                        Text(
+                          service['duration'],
+                          style: TextStyle(
+                            fontSize: 10.sp,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPopularServiceItem(Map<String, dynamic> service) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+      child: Container(
+        padding: EdgeInsets.all(12.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: Colors.grey.shade100),
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12.r),
+              child: Image.asset(
+                service['image'],
+                height: 80.h,
+                width: 80.w,
+                fit: BoxFit.cover,
+              ),
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    service['title'],
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                  Text(
+                    service['category'],
+                    style: TextStyle(
+                      fontSize: 10.sp,
+                      color: Colors.grey,
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        service['price'],
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Icon(Icons.access_time, color: Colors.grey, size: 14.sp),
+                          SizedBox(width: 4.w),
+                          Text(
+                            service['duration'],
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              color: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

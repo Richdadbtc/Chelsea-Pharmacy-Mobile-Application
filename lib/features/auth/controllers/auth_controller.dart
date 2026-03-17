@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../routes/app_routes.dart';
@@ -7,6 +8,8 @@ class AuthController extends GetxController {
   final isLoading = false.obs;
   final isTyping = false.obs;
   final isTermsAccepted = false.obs;
+  final countdown = 52.obs;
+  Timer? _timer;
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -54,7 +57,34 @@ class AuthController extends GetxController {
     forgotEmailController.dispose();
     newPasswordController.dispose();
     confirmPasswordController.dispose();
+    _timer?.cancel();
     super.onClose();
+  }
+
+  void startTimer() {
+    countdown.value = 52;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (countdown.value > 0) {
+        countdown.value--;
+      } else {
+        _timer?.cancel();
+      }
+    });
+  }
+
+  void resendCode() {
+    if (countdown.value == 0) {
+      // Simulate resend code
+      startTimer();
+      Get.snackbar(
+        'Code Resent',
+        'A new verification code has been sent to your email.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: const Color(0xFF2FA6A8),
+        colorText: Colors.white,
+      );
+    }
   }
 
   void _updateTypingStatus() {
@@ -82,7 +112,7 @@ class AuthController extends GetxController {
     // Simulate login
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
-      Get.offAllNamed(AppRoutes.services);
+      Get.offAllNamed(AppRoutes.main);
     });
   }
 
@@ -101,6 +131,7 @@ class AuthController extends GetxController {
     // Simulate signup
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
+      startTimer(); // Start OTP timer
       Get.toNamed(AppRoutes.otp);
     });
   }

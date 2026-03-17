@@ -82,21 +82,22 @@ class OTPVerificationScreen extends GetView<AuthController> {
               SizedBox(height: 140.h),
               
               // Verify & Continue Button
-              Obx(() => CustomButton(
-                text: 'Verify & Continue',
-                onPressed: controller.verifyOTP,
-                isLoading: controller.isLoading.value,
-                backgroundImage: controller.isTyping.value ? AppAssets.mainButton : null,
-                gradientColors: controller.isTyping.value ? null : const [
-                  Color(0xFF86A8C4),
-                  Color(0xFFA1D1D2),
-                ],
-              )),
+              Obx(() {
+                final isEnabled = controller.otpController.text.isNotEmpty;
+                return CustomButton(
+                  text: 'Verify & Continue',
+                  onPressed: isEnabled ? controller.verifyOTP : () {},
+                  isLoading: controller.isLoading.value,
+                  backgroundImage: isEnabled ? AppAssets.mainButton : null,
+                  backgroundColor: isEnabled ? null : Colors.grey.shade400,
+                  gradientColors: isEnabled ? null : null, // No gradient when disabled
+                );
+              }),
               
               SizedBox(height: 30.h),
               
               // Resend Timer
-              Row(
+              Obx(() => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
@@ -106,16 +107,23 @@ class OTPVerificationScreen extends GetView<AuthController> {
                       fontSize: 16.sp,
                     ),
                   ),
-                  Text(
-                    '52s',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: const Color(0xFF2FA6A8),
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
+                  InkWell(
+                    onTap: controller.countdown.value == 0 ? controller.resendCode : null,
+                    child: Text(
+                      controller.countdown.value > 0 
+                          ? '${controller.countdown.value}s' 
+                          : 'Resend',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: controller.countdown.value == 0 
+                            ? const Color(0xFF2FA6A8) 
+                            : const Color(0xFF2FA6A8).withOpacity(0.5),
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
-              ),
+              )),
             ],
           ),
         ),

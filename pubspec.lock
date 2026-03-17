@@ -151,7 +151,7 @@ packages:
     source: hosted
     version: "5.9.3"
   flutter_svg:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: flutter_svg
       sha256: "1ded017b39c8e15c8948ea855070a5ff8ff8b3d5e83f3446e02d6bb12add7ad9"
@@ -244,7 +244,7 @@ packages:
     source: hosted
     version: "5.1.1"
   matcher:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: matcher
       sha256: dc58c723c3c24bf8d3e2d3ad3f2f9d7bd9cf43ec6feaa64181775e60190153f2

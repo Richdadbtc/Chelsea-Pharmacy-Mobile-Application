@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primary = Color(0xFF007BFF); // Example blue for healthcare
-  static const Color secondary = Color(0xFF6C757D);
+  static const Color primary = Color(0xFF2FA6A8); // Brand teal/green
+  static const Color secondary = Color(0xFF8391A1); // Inactive/Grey
+  static const Color activePill = Color(0xFF2FA6A8); // Will use with opacity
   static const Color success = Color(0xFF28A745);
   static const Color danger = Color(0xFFDC3545);
   static const Color warning = Color(0xFFFFC107);

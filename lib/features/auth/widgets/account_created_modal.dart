@@ -70,7 +70,7 @@ class AccountCreatedModal extends StatelessWidget {
             // Done Button
             CustomButton(
               text: 'Done',
-              onPressed: () => Get.offAllNamed(AppRoutes.services),
+              onPressed: () => Get.offAllNamed(AppRoutes.main),
               gradientColors: const [
                 Color(0xFF86A8C4),
                 Color(0xFFA1D1D2),
