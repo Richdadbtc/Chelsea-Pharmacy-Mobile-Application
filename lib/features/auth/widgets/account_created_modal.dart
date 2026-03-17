@@ -23,7 +23,7 @@ class AccountCreatedModal extends StatelessWidget {
               height: 80.h,
               width: 80.w,
               decoration: BoxDecoration(
-                color: const Color(0xFF2FA6A8).withOpacity(0.1),
+                color: const Color(0xFF2FA6A8).withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Center(
@@ -47,7 +47,7 @@ class AccountCreatedModal extends StatelessWidget {
             // Title
             Text(
               'Account Created!',
-              style: TextStyle(
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
@@ -59,7 +59,7 @@ class AccountCreatedModal extends StatelessWidget {
             Text(
               'Your account has been successfully created and verified.',
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: 14.sp,
                 color: Colors.black54,
                 height: 1.5,

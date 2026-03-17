@@ -9,11 +9,20 @@ class AppTheme {
     
     // Apply Google Fonts (using AG fonts family like Antic or Arvo)
     // Antic is a clean sans-serif often used in healthcare/minimalist designs
+    fontFamily: GoogleFonts.antic().fontFamily,
+    
     textTheme: GoogleFonts.anticTextTheme(const TextTheme(
       headlineLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.dark),
       headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.dark),
       bodyLarge: TextStyle(fontSize: 16, color: AppColors.dark),
       bodyMedium: TextStyle(fontSize: 14, color: AppColors.dark),
+    )),
+    
+    primaryTextTheme: GoogleFonts.anticTextTheme(const TextTheme(
+      headlineLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.white),
+      headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.white),
+      bodyLarge: TextStyle(fontSize: 16, color: AppColors.white),
+      bodyMedium: TextStyle(fontSize: 14, color: AppColors.white),
     )),
 
     appBarTheme: const AppBarTheme(

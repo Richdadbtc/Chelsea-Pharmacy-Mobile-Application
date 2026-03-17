@@ -25,13 +25,13 @@ class DateTimeBookingScreen extends GetView<BookingController> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             SizedBox(height: 32.h),
-            Text('Select Date', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
+            Text('Select Date', style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
             SizedBox(height: 12.h),
             _buildDatePicker(context),
             SizedBox(height: 32.h),
-            Text('Select Time', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
+            Text('Select Time', style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
             SizedBox(height: 12.h),
-            _buildTimePicker(),
+            _buildTimePicker(context),
             SizedBox(height: 48.h),
             Obx(() => CustomButton(
                   text: 'Confirm Booking',
@@ -64,7 +64,7 @@ class DateTimeBookingScreen extends GetView<BookingController> {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.grey.withOpacity(0.3)),
+            border: Border.all(color: AppColors.grey.withValues(alpha: 0.3)),
           ),
           child: Row(
             children: [
@@ -83,7 +83,7 @@ class DateTimeBookingScreen extends GetView<BookingController> {
     });
   }
 
-  Widget _buildTimePicker() {
+  Widget _buildTimePicker(BuildContext context) {
     final List<String> times = [
       '09:00 AM',
       '10:00 AM',
@@ -107,11 +107,11 @@ class DateTimeBookingScreen extends GetView<BookingController> {
               decoration: BoxDecoration(
                 color: isSelected ? AppColors.primary : AppColors.white,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: isSelected ? AppColors.primary : AppColors.grey.withOpacity(0.3)),
+                border: Border.all(color: isSelected ? AppColors.primary : AppColors.grey.withValues(alpha: 0.3)),
               ),
               child: Text(
                 time,
-                style: TextStyle(
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontSize: 14.sp,
                   color: isSelected ? AppColors.white : AppColors.dark,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,

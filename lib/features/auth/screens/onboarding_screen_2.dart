@@ -40,7 +40,7 @@ class OnboardingScreen2 extends GetView<AuthController> {
                   ),
                   child: Text(
                     'Skip',
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: AppColors.dark,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
@@ -64,7 +64,7 @@ class OnboardingScreen2 extends GetView<AuthController> {
                 borderRadius: BorderRadius.circular(20.r),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withValues(alpha: 0.1),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),
@@ -76,8 +76,8 @@ class OnboardingScreen2 extends GetView<AuthController> {
                 children: [
                   Text(
                     'Consult, order and\ntrack',
-                    style: TextStyle(
-                      fontSize: 22.sp,
+                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                      fontSize: 25.sp,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                       height: 1.2,
@@ -86,8 +86,8 @@ class OnboardingScreen2 extends GetView<AuthController> {
                   SizedBox(height: 12.h),
                   Text(
                     'Get online consultations with records order medicines and track appointments and orders in one place.',
-                    style: TextStyle(
-                      fontSize: 13.sp,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: 16.sp,
                       color: Colors.black54,
                       height: 1.4,
                     ),

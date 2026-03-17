@@ -30,7 +30,7 @@ class LoginScreen extends GetView<AuthController> {
         ),
         title: Text(
           'Sign In',
-          style: TextStyle(
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             color: Colors.black,
             fontSize: 20.sp,
             fontWeight: FontWeight.bold,
@@ -54,7 +54,7 @@ class LoginScreen extends GetView<AuthController> {
               SizedBox(height: 10.h),
               Text(
                 'Chelsea Pharmacy',
-                style: TextStyle(
+                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                   fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
@@ -131,6 +131,7 @@ class LoginScreen extends GetView<AuthController> {
                 children: [
                   Expanded(
                     child: _buildSocialButton(
+                      context: context,
                       icon: const Icon(IonIcons.logo_google, color: Colors.red),
                       label: 'Google',
                       onPressed: () {},
@@ -139,6 +140,7 @@ class LoginScreen extends GetView<AuthController> {
                   SizedBox(width: 16.w),
                   Expanded(
                     child: _buildSocialButton(
+                      context: context,
                       icon: const Icon(IonIcons.logo_apple, color: Colors.black),
                       label: 'Apple',
                       onPressed: () {},
@@ -155,13 +157,16 @@ class LoginScreen extends GetView<AuthController> {
                 children: [
                   Text(
                     "Don't have an account? ",
-                    style: TextStyle(color: Colors.black, fontSize: 14.sp),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.black,
+                      fontSize: 14.sp,
+                    ),
                   ),
                   InkWell(
                     onTap: () => Get.toNamed(AppRoutes.signup),
                     child: Text(
                       'Sign Up',
-                      style: TextStyle(
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: const Color(0xFF2FA6A8),
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
@@ -179,6 +184,7 @@ class LoginScreen extends GetView<AuthController> {
   }
 
   Widget _buildSocialButton({
+    required BuildContext context,
     required Widget icon,
     required String label,
     required VoidCallback onPressed,
@@ -199,7 +205,7 @@ class LoginScreen extends GetView<AuthController> {
           SizedBox(width: 8.w),
           Text(
             label,
-            style: TextStyle(
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: Colors.black,
               fontSize: 16.sp,
               fontWeight: FontWeight.w600,

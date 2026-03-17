@@ -22,7 +22,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
         ),
         title: Text(
           'Verify Email',
-          style: TextStyle(
+          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
             color: Colors.black,
             fontSize: 20.sp,
             fontWeight: FontWeight.bold,
@@ -46,7 +46,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
               SizedBox(height: 10.h),
               Text(
                 'Chelsea Pharmacy',
-                style: TextStyle(
+                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                   fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
@@ -92,14 +92,14 @@ class OTPVerificationScreen extends GetView<AuthController> {
                 children: [
                   Text(
                     'Resend code in ',
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey.shade600,
                       fontSize: 14.sp,
                     ),
                   ),
                   Text(
                     '52s',
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: const Color(0xFF2FA6A8),
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
