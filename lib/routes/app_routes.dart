@@ -12,6 +12,7 @@ import '../features/auth/screens/login_screen.dart';
 import '../features/auth/screens/onboarding_screen_1.dart';
 import '../features/auth/screens/onboarding_screen_2.dart';
 import '../features/auth/screens/otp_verification_screen.dart';
+import '../features/auth/screens/password_changed_screen.dart';
 import '../features/auth/screens/reset_password_screen.dart';
 import '../features/auth/screens/signup_screen.dart';
 import '../features/auth/screens/splash_screen.dart';
@@ -55,7 +56,7 @@ class AppRoutes {
   static const String otp = '/otp';
   static const String forgotPassword = '/forgot-password';
   static const String resetPassword = '/reset-password';
-  
+  static const String passwordChanged = '/password-changed';
   static const String main = '/main';
   static const String notification = '/notification';
   static const String appointment = '/appointment';
@@ -126,6 +127,10 @@ class AppRoutes {
       name: resetPassword,
       page: () => const ResetPasswordScreen(),
       binding: AuthBinding(),
+    ),
+    GetPage(
+      name: passwordChanged,
+      page: () => const PasswordChangedScreen(),
     ),
     GetPage(
       name: main,

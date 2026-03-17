@@ -14,58 +14,102 @@ class ForgotPasswordScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color.fromRGBO(245, 245, 245, 100),
       appBar: AppBar(
-        title: const Text('Forgot Password'),
-        leading: const CustomBackButton(),
+        backgroundColor: const Color.fromRGBO(245, 245, 245, 100),
         elevation: 0,
+        leading: const CustomBackButton(),
+        title: Text(
+          'Forgot Password',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 18.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: false,
+        titleSpacing: 0,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
+          padding: EdgeInsets.all(24.w),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                'Forgot Password?',
-                style: Theme.of(context).textTheme.headlineLarge,
+              SizedBox(height: 20.h),
+              Image.asset(
+                AppAssets.logo,
+                height: 100.h,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary);
+                },
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: 16.h),
               Text(
-                'Enter your email to reset password',
+                'Chelsea Pharmacy',
                 style: TextStyle(
-                  fontSize: 16.sp,
-                  color: AppColors.secondary,
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 32.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Text(
+                  'Enter your email address and we\'ll send you a verification code to reset your password.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Colors.grey[500],
+                    height: 1.5,
+                  ),
                 ),
               ),
               SizedBox(height: 48.h),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Email Address',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.h),
               CustomTextField(
                 controller: controller.forgotEmailController,
-                label: 'Email Address',
-                hint: 'Enter your email',
+                label: '',
+                hint: 'you@example.com',
+                prefixIcon: Icons.mail_outline,
                 keyboardType: TextInputType.emailAddress,
-                prefixIcon: Icons.email_outlined,
                 onChanged: (_) => controller.isTyping.refresh(),
               ),
-              SizedBox(height: 32.h),
+              SizedBox(height: 120.h),
               Obx(() {
-                final isTyping = controller.isTyping.value;
                 final isLoading = controller.isLoading.value;
                 return CustomButton(
-                  text: 'Send Reset Link',
+                  text: 'Send Code',
                   onPressed: controller.forgotPassword,
                   isLoading: isLoading,
-                  backgroundImage: isTyping ? AppAssets.mainButton : null,
-                  gradientColors: isTyping ? null : const [
-                    Color(0xFF86A8C4),
-                    Color(0xFFA1D1D2),
+                  gradientColors: [
+                    const Color(0xFF2B578E).withValues(alpha: 0.4),
+                    const Color(0xFF2FA6A8).withValues(alpha: 0.4),
                   ],
                 );
               }),
-              SizedBox(height: 24.h),
-              Center(
-                child: TextButton(
-                  onPressed: () => Get.back(),
-                  child: const Text('Back to Login'),
+              SizedBox(height: 20.h),
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Text(
+                  'Back to Sign In',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

@@ -9,6 +9,8 @@ class AuthController extends GetxController {
   final isTyping = false.obs;
   final isTermsAccepted = false.obs;
   final countdown = 52.obs;
+  final showNewPassword = false.obs;
+  final showConfirmPassword = false.obs;
   Timer? _timer;
 
   final emailController = TextEditingController();
@@ -141,12 +143,24 @@ class AuthController extends GetxController {
     // Simulate OTP verification
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
-      showAccountCreatedModal();
+      
+      // If we are in the forgot password flow, go to reset password
+      // Otherwise (signup flow), show account created modal
+      if (Get.previousRoute == AppRoutes.forgotPassword) {
+        Get.toNamed(AppRoutes.resetPassword);
+      } else {
+        showAccountCreatedModal();
+      }
     });
   }
 
   void forgotPassword() {
-    Get.toNamed(AppRoutes.resetPassword);
+    isLoading.value = true;
+    Future.delayed(const Duration(seconds: 1), () {
+      isLoading.value = false;
+      startTimer();
+      Get.toNamed(AppRoutes.otp);
+    });
   }
 
   Future<void> selectDateOfBirth(BuildContext context) async {

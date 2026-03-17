@@ -15,59 +15,116 @@ class ResetPasswordScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text('Reset Password'),
-        leading: const CustomBackButton(),
+        backgroundColor: Colors.white,
         elevation: 0,
+        leading: const CustomBackButton(),
+        title: Text(
+          'Change Password',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 24.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: false,
+        titleSpacing: 0,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 40.h),
+          padding: EdgeInsets.all(24.w),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                'Create New Password',
-                style: Theme.of(context).textTheme.headlineLarge,
+              SizedBox(height: 20.h),
+              Image.asset(
+                AppAssets.logo,
+                height: 100.h,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary);
+                },
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: 16.h),
               Text(
-                'Enter a strong new password',
+                'Chelsea Pharmacy',
                 style: TextStyle(
-                  fontSize: 16.sp,
-                  color: AppColors.secondary,
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 32.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Text(
+                  'Create a new password for your account.\nMake sure it\'s at least 8 characters',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Colors.grey[500],
+                    height: 1.5,
+                  ),
                 ),
               ),
               SizedBox(height: 48.h),
-              CustomTextField(
+              Obx(() => CustomTextField(
                 controller: controller.newPasswordController,
                 label: 'New Password',
-                hint: 'Enter new password',
-                isPassword: true,
+                hint: 'Enter your password',
                 prefixIcon: Icons.lock_outline,
+                isPassword: !controller.showNewPassword.value,
                 onChanged: (_) => controller.isTyping.refresh(),
-              ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    controller.showNewPassword.value 
+                        ? Icons.visibility_outlined 
+                        : Icons.visibility_off_outlined,
+                    color: Colors.grey[400],
+                    size: 20.sp,
+                  ),
+                  onPressed: () => controller.showNewPassword.toggle(),
+                ),
+                labelStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              )),
               SizedBox(height: 24.h),
-              CustomTextField(
+              Obx(() => CustomTextField(
                 controller: controller.confirmPasswordController,
                 label: 'Confirm Password',
                 hint: 'Confirm new password',
-                isPassword: true,
                 prefixIcon: Icons.lock_outline,
+                isPassword: !controller.showConfirmPassword.value,
                 onChanged: (_) => controller.isTyping.refresh(),
-              ),
-              SizedBox(height: 32.h),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    controller.showConfirmPassword.value 
+                        ? Icons.visibility_outlined 
+                        : Icons.visibility_off_outlined,
+                    color: Colors.grey[400],
+                    size: 20.sp,
+                  ),
+                  onPressed: () => controller.showConfirmPassword.toggle(),
+                ),
+                labelStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              )),
+              SizedBox(height: 120.h),
               Obx(() {
-                final isTyping = controller.isTyping.value;
                 final isLoading = controller.isLoading.value;
                 return CustomButton(
                   text: 'Reset Password',
-                  onPressed: () => Get.offAllNamed(AppRoutes.login),
+                  onPressed: () => Get.toNamed(AppRoutes.passwordChanged),
                   isLoading: isLoading,
-                  backgroundImage: isTyping ? AppAssets.mainButton : null,
-                  gradientColors: isTyping ? null : const [
-                    Color(0xFF86A8C4),
-                    Color(0xFFA1D1D2),
+                  gradientColors: [
+                    const Color(0xFF2B578E).withValues(alpha: 0.4),
+                    const Color(0xFF2FA6A8).withValues(alpha: 0.4),
                   ],
                 );
               }),

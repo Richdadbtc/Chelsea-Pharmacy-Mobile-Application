@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../controllers/auth_controller.dart';
@@ -12,14 +13,16 @@ class OTPVerificationScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         elevation: 0,
-        automaticallyImplyLeading: false, // Match UI exactly (no back button shown)
+        automaticallyImplyLeading: false,
         title: Text(
-          'Verify Email',
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            color: const Color(0xFF1E232C),
-            fontSize: 26.sp,
+          'Verify Code',
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 24.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -27,101 +30,91 @@ class OTPVerificationScreen extends GetView<AuthController> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          padding: EdgeInsets.all(24.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 30.h),
-              // Logo
+              SizedBox(height: 20.h),
               Image.asset(
                 AppAssets.logo,
                 height: 100.h,
-                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary);
+                },
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: 16.h),
               Text(
                 'Chelsea Pharmacy',
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                style: TextStyle(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E232C),
+                  color: Colors.black,
                 ),
               ),
-              SizedBox(height: 30.h),
-              
+              SizedBox(height: 32.h),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
                   'We sent a 6-digit code to te***@gmail.com',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 16.sp,
-                    color: const Color(0xFF8391A1),
+                    fontSize: 14.sp,
+                    color: Colors.grey[500],
                     height: 1.5,
                   ),
                 ),
               ),
-              SizedBox(height: 40.h),
-              
-              // Verification Code Field
+              SizedBox(height: 48.h),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Verification Code',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.h),
               CustomTextField(
                 controller: controller.otpController,
-                label: 'Verification Code',
+                label: '',
                 hint: 'Enter 6-digit code',
                 keyboardType: TextInputType.number,
-                fillColor: Colors.white,
-                labelStyle: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E232C),
-                ),
                 onChanged: (_) => controller.isTyping.refresh(),
               ),
-              
-              SizedBox(height: 140.h),
-              
-              // Verify & Continue Button
+              SizedBox(height: 120.h),
               Obx(() {
-                final isEnabled = controller.otpController.text.isNotEmpty;
+                final isLoading = controller.isLoading.value;
                 return CustomButton(
-                  text: 'Verify & Continue',
-                  onPressed: isEnabled ? controller.verifyOTP : () {},
-                  isLoading: controller.isLoading.value,
-                  backgroundImage: isEnabled ? AppAssets.mainButton : null,
-                  backgroundColor: isEnabled ? null : Colors.grey.shade400,
-                  gradientColors: isEnabled ? null : null, // No gradient when disabled
+                  text: 'Verify Code',
+                  onPressed: controller.verifyOTP,
+                  isLoading: isLoading,
+                  gradientColors: [
+                    const Color(0xFF2B578E).withValues(alpha: 0.4),
+                    const Color(0xFF2FA6A8).withValues(alpha: 0.4),
+                  ],
                 );
               }),
-              
-              SizedBox(height: 30.h),
-              
-              // Resend Timer
-              Obx(() => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Resend code in ',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: const Color(0xFF8391A1),
-                      fontSize: 16.sp,
-                    ),
+              SizedBox(height: 20.h),
+              Obx(() => RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    color: Colors.grey[600],
                   ),
-                  InkWell(
-                    onTap: controller.countdown.value == 0 ? controller.resendCode : null,
-                    child: Text(
-                      controller.countdown.value > 0 
-                          ? '${controller.countdown.value}s' 
-                          : 'Resend',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: controller.countdown.value == 0 
-                            ? const Color(0xFF2FA6A8) 
-                            : const Color(0xFF2FA6A8).withValues(alpha: 0.5),
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
+                  children: [
+                    const TextSpan(text: 'Resend code in '),
+                    TextSpan(
+                      text: '${controller.countdown.value}s',
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               )),
             ],
           ),
