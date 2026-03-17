@@ -26,8 +26,8 @@ class AppTheme {
     )),
 
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.primary,
-      foregroundColor: AppColors.white,
+      backgroundColor: AppColors.background,
+      foregroundColor: AppColors.black,
       elevation: 0,
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
