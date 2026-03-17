@@ -1,5 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 
 class BookingController extends GetxController {
@@ -9,11 +14,38 @@ class BookingController extends GetxController {
   final conditionsController = TextEditingController();
   final medicationsController = TextEditingController();
   final allergiesController = TextEditingController();
+  final reactionController = TextEditingController();
+  
+  // New details controllers
+  final fullNameController = TextEditingController();
+  final bookingEmailController = TextEditingController();
+  final bookingPhoneController = TextEditingController();
+  final bookingDobController = TextEditingController();
+  final additionalInfoController = TextEditingController();
+  final bookingOtpController = TextEditingController();
+
+  final hasAllergies = Rxn<bool>();
+  final unwellDuration = ''.obs;
+  final isPregnant = Rxn<bool>();
+  final bookingCountdown = 3.obs;
+  Timer? _bookingTimer;
 
   final selectedService = Rxn<Map<String, dynamic>>();
   final selectedConsultationType = ''.obs;
   final selectedDate = Rxn<DateTime>();
   final selectedTime = ''.obs;
+
+  final List<DateTime> availableDates = List.generate(
+    14,
+    (index) => DateTime.now().add(Duration(days: index)),
+  );
+
+  final List<String> availableTimes = [
+    '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM',
+    '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+    '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM',
+    '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM',
+  ];
 
   @override
   void onInit() {
@@ -21,6 +53,12 @@ class BookingController extends GetxController {
     conditionsController.addListener(_updateTypingStatus);
     medicationsController.addListener(_updateTypingStatus);
     allergiesController.addListener(_updateTypingStatus);
+    
+    fullNameController.addListener(_updateTypingStatus);
+    bookingEmailController.addListener(_updateTypingStatus);
+    bookingPhoneController.addListener(_updateTypingStatus);
+    bookingDobController.addListener(_updateTypingStatus);
+    bookingOtpController.addListener(_updateTypingStatus);
   }
 
   @override
@@ -28,13 +66,26 @@ class BookingController extends GetxController {
     conditionsController.dispose();
     medicationsController.dispose();
     allergiesController.dispose();
+    reactionController.dispose();
+    fullNameController.dispose();
+    bookingEmailController.dispose();
+    bookingPhoneController.dispose();
+    bookingDobController.dispose();
+    bookingOtpController.dispose();
+    additionalInfoController.dispose();
+    _bookingTimer?.cancel();
     super.onClose();
   }
 
   void _updateTypingStatus() {
     isTyping.value = conditionsController.text.isNotEmpty ||
                     medicationsController.text.isNotEmpty ||
-                    allergiesController.text.isNotEmpty;
+                    allergiesController.text.isNotEmpty ||
+                    fullNameController.text.isNotEmpty ||
+                    bookingEmailController.text.isNotEmpty ||
+                    bookingPhoneController.text.isNotEmpty ||
+                    bookingDobController.text.isNotEmpty ||
+                    bookingOtpController.text.isNotEmpty;
   }
 
   final List<Map<String, dynamic>> services = [
@@ -44,7 +95,7 @@ class BookingController extends GetxController {
       'description': 'Consult with our experienced pharmacists for general health advice.',
       'price': 25.0,
       'duration': '15 mins',
-      'image': 'https://placeholder.com/150'
+      'image': AppAssets.fluVaccination1
     },
     {
       'id': '2',
@@ -52,7 +103,7 @@ class BookingController extends GetxController {
       'description': 'Book your flu shot or other essential vaccinations.',
       'price': 40.0,
       'duration': '20 mins',
-      'image': 'https://placeholder.com/150'
+      'image': AppAssets.fluVaccination2
     },
     {
       'id': '3',
@@ -60,7 +111,7 @@ class BookingController extends GetxController {
       'description': 'Comprehensive health check-up including blood pressure and glucose.',
       'price': 60.0,
       'duration': '30 mins',
-      'image': 'https://placeholder.com/150'
+      'image': AppAssets.fluVaccination1
     },
   ];
 
@@ -74,19 +125,280 @@ class BookingController extends GetxController {
   }
 
   void submitQuestionnaire() {
-    Get.toNamed(AppRoutes.consultationType);
+    showConsultationTypeSelection();
+  }
+
+  void showConsultationTypeSelection() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    'How would you like your appointment?',
+                    style: TextStyle(
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.close, size: 20.sp, color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 32.h),
+            _buildSelectionOption(
+              icon: Icons.group_outlined,
+              iconColor: const Color(0xFF2FA6A8),
+              iconBgColor: const Color(0xFFE7F6F6),
+              title: 'In-Person',
+              subtitle: 'Visit our Pharmacy',
+              onTap: () => selectConsultationType('In-Person'),
+            ),
+            SizedBox(height: 16.h),
+            _buildSelectionOption(
+              icon: Icons.videocam_outlined,
+              iconColor: const Color(0xFF4A80F0),
+              iconBgColor: const Color(0xFFE7EEFF),
+              title: 'Online',
+              subtitle: 'Video consultation',
+              extraSubtitle: 'Requires account',
+              onTap: () => selectConsultationType('Online'),
+            ),
+            SizedBox(height: 24.h),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  Widget _buildSelectionOption({
+    required IconData icon,
+    required Color iconColor,
+    required Color iconBgColor,
+    required String title,
+    required String subtitle,
+    String? extraSubtitle,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: Colors.grey.shade50,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(12.w),
+              decoration: BoxDecoration(
+                color: iconBgColor,
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              child: Icon(icon, color: iconColor, size: 24.sp),
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
+                  if (extraSubtitle != null)
+                    Text(
+                      extraSubtitle,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: Colors.grey.shade400,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 20.sp),
+          ],
+        ),
+      ),
+    );
   }
 
   void selectConsultationType(String type) {
     selectedConsultationType.value = type;
+    Get.back(); // Close bottom sheet
     Get.toNamed(AppRoutes.bookingDateTime);
   }
 
   void confirmBooking() {
+    Get.toNamed(AppRoutes.bookingDetails);
+  }
+
+  void submitBookingDetails() {
+    startBookingTimer();
+    Get.toNamed(AppRoutes.bookingVerification);
+  }
+
+  void startBookingTimer() {
+    bookingCountdown.value = 3;
+    _bookingTimer?.cancel();
+    _bookingTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (bookingCountdown.value > 0) {
+        bookingCountdown.value--;
+      } else {
+        _bookingTimer?.cancel();
+      }
+    });
+  }
+
+  void resendBookingCode() {
+    if (bookingCountdown.value == 0) {
+      startBookingTimer();
+      Get.snackbar(
+        'Code Resent',
+        'A new verification code has been sent to your email.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.primary,
+        colorText: Colors.white,
+      );
+    }
+  }
+
+  void verifyBookingOTP() {
+    isLoading.value = true;
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      Get.toNamed(AppRoutes.bookingSummary);
+    });
+  }
+
+  void showPaymentTypeSelection() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Payment type',
+                  style: TextStyle(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.close, size: 20.sp, color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 32.h),
+            _buildSelectionOption(
+              icon: Icons.credit_card_outlined,
+              iconColor: const Color(0xFF2FA6A8),
+              iconBgColor: const Color(0xFFE7F6F6),
+              title: 'Pay Now',
+              subtitle: 'Pay with your card',
+              onTap: () => processPayment('Pay Now'),
+            ),
+            SizedBox(height: 16.h),
+            _buildSelectionOption(
+              icon: Icons.account_balance_outlined,
+              iconColor: const Color(0xFF2FA6A8),
+              iconBgColor: const Color(0xFFE7F6F6),
+              title: 'Pay at Pharmacy',
+              subtitle: 'Pay when you arrive',
+              onTap: () => processPayment('Pay at Pharmacy'),
+            ),
+            SizedBox(height: 24.h),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  void processPayment(String method) {
+    Get.back(); // Close bottom sheet
     isLoading.value = true;
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
       Get.offAllNamed(AppRoutes.bookingConfirmation);
     });
+  }
+
+  Future<void> selectBookingDob(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now().subtract(const Duration(days: 365 * 18)),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.primary,
+              onPrimary: Colors.white,
+              onSurface: Colors.black,
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      bookingDobController.text = DateFormat('MM/dd/yy').format(picked);
+      _updateTypingStatus();
+    }
   }
 }

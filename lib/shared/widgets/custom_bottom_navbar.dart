@@ -29,7 +29,6 @@ class CustomBottomNavBar extends StatelessWidget {
         ],
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _buildNavItem(0, 'Home', AppAssets.homeIcon),
           _buildNavItem(1, 'Services', AppAssets.servicesIcon),
@@ -45,40 +44,44 @@ class CustomBottomNavBar extends StatelessWidget {
     final bool isActive = currentIndex == index;
     final Color color = isActive ? AppColors.primary : AppColors.secondary;
 
-    return InkWell(
-      onTap: () => onTap(index),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-            decoration: BoxDecoration(
-              color: isActive ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: SvgPicture.asset(
-              iconPath,
-              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-              width: 28.w,
-              height: 28.h,
-              fit: BoxFit.contain,
-              placeholderBuilder: (BuildContext context) => Icon(
-                Icons.image_not_supported_outlined,
-                color: color,
-                size: 28.sp,
+    return Expanded(
+      child: InkWell(
+        onTap: () => onTap(index),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              decoration: BoxDecoration(
+                color: isActive ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: SvgPicture.asset(
+                iconPath,
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+                width: 24.w,
+                height: 24.h,
+                fit: BoxFit.contain,
+                placeholderBuilder: (BuildContext context) => Icon(
+                  Icons.image_not_supported_outlined,
+                  color: color,
+                  size: 24.sp,
+                ),
               ),
             ),
-          ),
-          SizedBox(height: 4.h),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 12.sp,
-              fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+            SizedBox(height: 4.h),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: color,
+                fontSize: 10.sp,
+                fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

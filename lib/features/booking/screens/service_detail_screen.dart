@@ -12,36 +12,34 @@ class ServiceDetailScreen extends GetView<BookingController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      final service = controller.selectedService.value;
-      if (service == null) {
-        return const Scaffold(body: Center(child: Text('No service selected')));
-      }
+    final service = controller.selectedService.value;
+    if (service == null) {
+      return const Scaffold(body: Center(child: Text('No service selected')));
+    }
 
-      return Scaffold(
-        backgroundColor: Colors.white,
-        body: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeader(service),
-                    _buildServiceInfo(service),
-                    _buildSection('About This Service', service['about']),
-                    _buildSection('Who Is This For?', service['whoIsThisFor']),
-                    _buildImportantNotes(service['importantNotes']),
-                    SizedBox(height: 32.h),
-                  ],
-                ),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeader(service),
+                  _buildServiceInfo(service),
+                  _buildSection('About This Service', service['about']),
+                  _buildSection('Who Is This For?', service['whoIsThisFor']),
+                  _buildImportantNotes(service['importantNotes']),
+                  SizedBox(height: 32.h),
+                ],
               ),
             ),
-            _buildBottomAction(),
-          ],
-        ),
-      );
-    });
+          ),
+          _buildBottomAction(),
+        ],
+      ),
+    );
   }
 
   Widget _buildHeader(Map<String, dynamic> service) {
@@ -221,7 +219,7 @@ class ServiceDetailScreen extends GetView<BookingController> {
         top: false,
         child: CustomButton(
           text: 'Book a Service',
-          onPressed: () => Get.toNamed('/booking-calendar'),
+          onPressed: controller.startBooking,
           backgroundImage: AppAssets.mainButton,
         ),
       ),

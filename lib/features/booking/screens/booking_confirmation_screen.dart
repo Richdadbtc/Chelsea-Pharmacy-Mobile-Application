@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/booking_controller.dart';
@@ -12,41 +15,280 @@ class BookingConfirmationScreen extends GetView<BookingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(24.w),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+      backgroundColor: AppColors.background,
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(24.w),
+              child: Column(
+                children: [
+                  SizedBox(height: 60.h),
+                  // Success Icon
+                  Container(
+                    width: 100.w,
+                    height: 100.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: Container(
+                        width: 70.w,
+                        height: 70.w,
+                        decoration: const BoxDecoration(
+                          color: AppColors.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.check, color: Colors.white, size: 40.sp),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 32.h),
+                  // Title
+                  Text(
+                    'Booking Confirmed!',
+                    style: TextStyle(
+                      fontSize: 24.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  // Message
+                  Text(
+                    'Your appointment has been successfully booked. Please check your email for details, alternatively contact us if you have any questions.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: Colors.grey.shade600,
+                      height: 1.5,
+                    ),
+                  ),
+                  SizedBox(height: 40.h),
+                  // Details Card
+                  _buildDetailsCard(context),
+                ],
+              ),
+            ),
+          ),
+          // Bottom Actions
+          _buildBottomActions(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDetailsCard(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(24.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // QR Code Section
+          Container(
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Colors.grey.shade200,
+                width: 1,
+                style: BorderStyle.solid, // Simplified for now, would use a custom painter for dashed
+              ),
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Column(
+              children: [
+                Icon(
+                  Icons.qr_code_2_rounded,
+                  size: 120.sp,
+                  color: AppColors.primary,
+                ),
+                SizedBox(height: 8.h),
+                Text(
+                  'Scan at reception',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 24.h),
+          // Booking Code Section
+          Container(
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade50,
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  'Your Appointment Booking Code',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: Colors.grey,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      '93JEDH',
+                      style: TextStyle(
+                        fontSize: 24.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    GestureDetector(
+                      onTap: () {
+                        Clipboard.setData(const ClipboardData(text: '93JEDH'));
+                        Get.snackbar(
+                          'Copied',
+                          'Booking code copied to clipboard',
+                          snackPosition: SnackPosition.BOTTOM,
+                          backgroundColor: AppColors.primary,
+                          colorText: Colors.white,
+                        );
+                      },
+                      child: Icon(Icons.copy_rounded, size: 20.sp, color: Colors.grey),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  'Tap to copy - Present at pharmacy',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 24.h),
+          // Service Details
+          _buildDetailItem('Service', controller.selectedService.value?['title'] ?? '', alignLeft: true, maxLines: 2),
+          _buildDetailItem('Pharmacy', 'Chelsea Pharmacy', alignLeft: true),
+          _buildDetailItem(
+            'Date & Time',
+            '${DateFormat('MMM dd, yyyy').format(controller.selectedDate.value ?? DateTime.now())} at ${controller.selectedTime.value} GMT',
+            alignLeft: true,
+          ),
+          _buildDetailItem('Appointment Type', controller.selectedConsultationType.value, alignLeft: true),
+          SizedBox(height: 16.h),
+          const Divider(),
+          SizedBox(height: 16.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Icon(
-                Icons.check_circle_outline,
-                size: 120,
-                color: AppColors.success,
-              ),
-              SizedBox(height: 32.h),
               Text(
-                'Booking Confirmed!',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineLarge,
+                'Total',
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.grey,
+                ),
               ),
-              SizedBox(height: 16.h),
               Text(
-                'Your consultation has been successfully booked. You will receive a confirmation email shortly.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16.sp, color: AppColors.secondary, height: 1.5),
-              ),
-              SizedBox(height: 48.h),
-              CustomButton(
-                text: 'Go to My Bookings',
-                onPressed: () => Get.offAllNamed(AppRoutes.services),
-              ),
-              SizedBox(height: 16.h),
-              TextButton(
-                onPressed: () => Get.offAllNamed(AppRoutes.services),
-                child: const Text('Back to Home'),
+                '£14.99',
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDetailItem(String label, String value, {bool alignLeft = false, int maxLines = 1}) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 20.h),
+      child: Column(
+        crossAxisAlignment: alignLeft ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        children: [
+          if (alignLeft) SizedBox(width: double.infinity),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey,
+            ),
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            value,
+            maxLines: maxLines,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF1E232C),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomActions() {
+    return Container(
+      padding: EdgeInsets.all(24.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -5),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CustomButton(
+              text: 'Back to Home',
+              onPressed: () => Get.offAllNamed(AppRoutes.main),
+              backgroundImage: AppAssets.mainButton,
+            ),
+            SizedBox(height: 16.h),
+            TextButton(
+              onPressed: () {
+                // Navigate to a dedicated "My Bookings" screen if it exists
+                Get.offAllNamed(AppRoutes.main); 
+              },
+              child: Text(
+                'View Appointments',
+                style: TextStyle(
+                  color: const Color(0xFF1E232C),
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

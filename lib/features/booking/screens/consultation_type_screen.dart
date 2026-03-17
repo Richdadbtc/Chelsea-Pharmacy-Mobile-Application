@@ -60,21 +60,40 @@ class ConsultationTypeScreen extends GetView<BookingController> {
       return Card(
         elevation: isSelected ? 4 : 1,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           side: BorderSide(
             color: isSelected ? AppColors.primary : Colors.transparent,
-            width: 2,
+            width: 2.w,
           ),
         ),
         child: ListTile(
           onTap: () => controller.selectConsultationType(type),
           contentPadding: EdgeInsets.all(16.w),
           leading: Icon(icon, color: AppColors.primary, size: 32.sp),
-          title: Text(title, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
-          subtitle: Text(description, style: TextStyle(fontSize: 14.sp, color: AppColors.secondary)),
-          trailing: isSelected
-              ? const Icon(Icons.check_circle, color: AppColors.primary)
-              : const Icon(Icons.circle_outlined, color: AppColors.grey),
+          title: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 18.sp, 
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1E232C),
+            ),
+          ),
+          subtitle: Text(
+            description,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14.sp, 
+              color: AppColors.secondary,
+            ),
+          ),
+          trailing: Icon(
+            isSelected ? Icons.check_circle : Icons.circle_outlined,
+            color: isSelected ? AppColors.primary : AppColors.grey,
+            size: 24.sp,
+          ),
         ),
       );
     });

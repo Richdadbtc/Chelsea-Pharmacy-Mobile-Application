@@ -20,6 +20,9 @@ class OnboardingScreen1 extends GetView<AuthController> {
             child: Image.asset(
               AppAssets.onboarding1,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                color: const Color(0xFF86A8C4),
+              ),
             ),
           ),
           

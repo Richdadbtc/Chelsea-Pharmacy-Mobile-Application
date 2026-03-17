@@ -151,6 +151,8 @@ class ServiceListScreen extends GetView<HomeController> {
                   children: [
                     Text(
                       service['title'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
@@ -160,6 +162,8 @@ class ServiceListScreen extends GetView<HomeController> {
                     SizedBox(height: 4.h),
                     Text(
                       service['category'],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: Colors.grey,

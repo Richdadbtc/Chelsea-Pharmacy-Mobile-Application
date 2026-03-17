@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
-import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
 
 class OTPVerificationScreen extends GetView<AuthController> {
@@ -116,7 +115,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: controller.countdown.value == 0 
                             ? const Color(0xFF2FA6A8) 
-                            : const Color(0xFF2FA6A8).withOpacity(0.5),
+                            : const Color(0xFF2FA6A8).withValues(alpha: 0.5),
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),

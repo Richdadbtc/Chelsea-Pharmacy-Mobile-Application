@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
@@ -39,28 +38,32 @@ class HomeScreen extends GetView<HomeController> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Welcome to',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: Colors.grey.shade600,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Welcome to',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Colors.grey.shade600,
+                  ),
                 ),
-              ),
-              Text(
-                'Chelsea Pharmacy',
-                style: TextStyle(
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E232C),
+                Text(
+                  'Chelsea Pharmacy',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
+          SizedBox(width: 16.w),
           Stack(
             children: [
               Container(
@@ -144,6 +147,9 @@ class HomeScreen extends GetView<HomeController> {
                       image: DecorationImage(
                         image: AssetImage(banner['image']),
                         fit: BoxFit.fill,
+                        onError: (exception, stackTrace) {
+                          // Handled by background color or placeholder
+                        },
                       ),
                     ),
                     child: Stack(
@@ -306,16 +312,20 @@ class HomeScreen extends GetView<HomeController> {
               child: Column(
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        appointment['title'],
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xFF1E232C),
+                      Expanded(
+                        child: Text(
+                          appointment['title'],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1E232C),
+                          ),
                         ),
                       ),
+                      SizedBox(width: 12.w),
                       Container(
                         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                         decoration: BoxDecoration(
@@ -491,6 +501,12 @@ class HomeScreen extends GetView<HomeController> {
               height: isLarge ? 120.h : 100.h,
               width: double.infinity,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                height: isLarge ? 120.h : 100.h,
+                width: double.infinity,
+                color: Colors.grey.shade100,
+                child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
+              ),
             ),
           ),
           Padding(
@@ -567,6 +583,12 @@ class HomeScreen extends GetView<HomeController> {
                 height: 80.h,
                 width: 80.w,
                 fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  height: 80.h,
+                  width: 80.w,
+                  color: Colors.grey.shade100,
+                  child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
+                ),
               ),
             ),
             SizedBox(width: 16.w),
@@ -576,14 +598,18 @@ class HomeScreen extends GetView<HomeController> {
                 children: [
                   Text(
                     service['title'],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF1E232C),
                     ),
                   ),
                   Text(
                     service['category'],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10.sp,
                       color: Colors.grey,

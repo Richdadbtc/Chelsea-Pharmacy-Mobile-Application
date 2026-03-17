@@ -92,16 +92,20 @@ class LoginScreen extends GetView<AuthController> {
               SizedBox(height: 20.h),
               
               // Sign In Button
-              Obx(() => CustomButton(
-                text: 'Sign In',
-                onPressed: controller.login,
-                isLoading: controller.isLoading.value,
-                backgroundImage: controller.isTyping.value ? AppAssets.mainButton : null,
-                gradientColors: controller.isTyping.value ? null : const [
-                  Color(0xFF86A8C4),
-                  Color(0xFFA1D1D2),
-                ],
-              )),
+              Obx(() {
+                final isTyping = controller.isTyping.value;
+                final isLoading = controller.isLoading.value;
+                return CustomButton(
+                  text: 'Sign In',
+                  onPressed: controller.login,
+                  isLoading: isLoading,
+                  backgroundImage: isTyping ? AppAssets.mainButton : null,
+                  gradientColors: isTyping ? null : const [
+                    Color(0xFF86A8C4),
+                    Color(0xFFA1D1D2),
+                  ],
+                );
+              }),
               
               SizedBox(height: 30.h),
               

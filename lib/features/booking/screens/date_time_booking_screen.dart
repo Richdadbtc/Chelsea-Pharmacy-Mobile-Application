@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
+import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/booking_controller.dart';
 import 'package:intl/intl.dart';
 
@@ -11,116 +13,263 @@ class DateTimeBookingScreen extends GetView<BookingController> {
 
   @override
   Widget build(BuildContext context) {
+    final service = controller.selectedService.value;
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Select Date & Time'),
+        elevation: 0,
+        backgroundColor: Colors.white,
+        leading: const CustomBackButton(),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Book Appointment',
+              style: TextStyle(
+                color: const Color(0xFF1E232C),
+                fontSize: 20.sp,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              service?['title'] ?? 'Service',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.grey,
+                fontSize: 14.sp,
+              ),
+            ),
+          ],
+        ),
+        centerTitle: false,
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(24.w),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(vertical: 24.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: Text(
+                      'Select Available Date',
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  _buildDateSelector(),
+                  SizedBox(height: 32.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: Text(
+                      'Select Available Time',
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  _buildTimeGrid(),
+                  SizedBox(height: 32.h),
+                  _buildAppointmentTypeCard(),
+                ],
+              ),
+            ),
+          ),
+          _buildBottomAction(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDateSelector() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Row(
+        children: controller.availableDates.map((date) {
+          return Obx(() {
+            final isSelected = controller.selectedDate.value?.day == date.day &&
+                controller.selectedDate.value?.month == date.month;
+            return Padding(
+              padding: EdgeInsets.only(right: 12.w),
+              child: InkWell(
+                onTap: () => controller.selectedDate.value = date,
+                child: Container(
+                  width: 70.w,
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  decoration: BoxDecoration(
+                    color: isSelected ? AppColors.primary : Colors.white,
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: isSelected ? AppColors.primary : Colors.grey.shade100,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        DateFormat('EEE').format(date),
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: isSelected ? Colors.white70 : Colors.grey,
+                        ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        date.day.toString(),
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
+                          color: isSelected ? Colors.white : const Color(0xFF1E232C),
+                        ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        DateFormat('MMM').format(date),
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: isSelected ? Colors.white70 : Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          });
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildTimeGrid() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4,
+          crossAxisSpacing: 12.w,
+          mainAxisSpacing: 12.h,
+          childAspectRatio: 2.2,
+        ),
+        itemCount: controller.availableTimes.length,
+        itemBuilder: (context, index) {
+          final time = controller.availableTimes[index];
+          return Obx(() {
+            final isSelected = controller.selectedTime.value == time;
+            return InkWell(
+              onTap: () => controller.selectedTime.value = time,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.primary : Colors.white,
+                  borderRadius: BorderRadius.circular(8.r),
+                  border: Border.all(
+                    color: isSelected ? AppColors.primary : Colors.grey.shade100,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    time,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      color: isSelected ? Colors.white : const Color(0xFF1E232C),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          });
+        },
+      ),
+    );
+  }
+
+  Widget _buildAppointmentTypeCard() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(20.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'When do you want to consult?',
-              style: Theme.of(context).textTheme.headlineMedium,
+              'Appointment Type',
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey,
+              ),
             ),
-            SizedBox(height: 32.h),
-            Text('Select Date', style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
-            SizedBox(height: 12.h),
-            _buildDatePicker(context),
-            SizedBox(height: 32.h),
-            Text('Select Time', style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
-            SizedBox(height: 12.h),
-            _buildTimePicker(context),
-            SizedBox(height: 48.h),
-            Obx(() => CustomButton(
-                  text: 'Confirm Booking',
-                  onPressed: controller.confirmBooking,
-                  isLoading: controller.isLoading.value,
-                )),
+            SizedBox(height: 8.h),
+            Obx(() => Text(
+              '${controller.selectedConsultationType.value} Consultation',
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.bold,
+                color: const Color(0xFF1E232C),
+              ),
+            )),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildDatePicker(BuildContext context) {
-    return Obx(() {
-      final selectedDate = controller.selectedDate.value;
-      return InkWell(
-        onTap: () async {
-          final date = await showDatePicker(
-            context: context,
-            initialDate: DateTime.now(),
-            firstDate: DateTime.now(),
-            lastDate: DateTime.now().add(const Duration(days: 30)),
-          );
-          if (date != null) {
-            controller.selectedDate.value = date;
-          }
-        },
-        child: Container(
-          padding: EdgeInsets.all(16.w),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.grey.withValues(alpha: 0.3)),
+  Widget _buildBottomAction() {
+    return Container(
+      padding: EdgeInsets.all(24.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -5),
           ),
-          child: Row(
-            children: [
-              const Icon(Icons.calendar_today, color: AppColors.primary),
-              SizedBox(width: 16.w),
-              Text(
-                selectedDate == null ? 'Select a date' : DateFormat('EEE, MMM d, yyyy').format(selectedDate),
-                style: TextStyle(fontSize: 16.sp),
-              ),
-              const Spacer(),
-              const Icon(Icons.arrow_drop_down),
-            ],
-          ),
-        ),
-      );
-    });
-  }
-
-  Widget _buildTimePicker(BuildContext context) {
-    final List<String> times = [
-      '09:00 AM',
-      '10:00 AM',
-      '11:00 AM',
-      '01:00 PM',
-      '02:00 PM',
-      '03:00 PM',
-      '04:00 PM',
-    ];
-
-    return Wrap(
-      spacing: 12.w,
-      runSpacing: 12.h,
-      children: times.map((time) {
-        return Obx(() {
-          final isSelected = controller.selectedTime.value == time;
-          return InkWell(
-            onTap: () => controller.selectedTime.value = time,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : AppColors.white,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: isSelected ? AppColors.primary : AppColors.grey.withValues(alpha: 0.3)),
-              ),
-              child: Text(
-                time,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontSize: 14.sp,
-                  color: isSelected ? AppColors.white : AppColors.dark,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                ),
-              ),
-            ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Obx(() {
+          final isEnabled = controller.selectedDate.value != null && controller.selectedTime.value.isNotEmpty;
+          return CustomButton(
+            text: 'Continue',
+            onPressed: isEnabled ? controller.confirmBooking : () {},
+            backgroundImage: isEnabled ? AppAssets.mainButton : null,
+            backgroundColor: isEnabled ? null : Colors.grey.shade400,
           );
-        });
-      }).toList(),
+        }),
+      ),
     );
   }
 }

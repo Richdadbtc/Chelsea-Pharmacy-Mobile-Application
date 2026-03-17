@@ -157,13 +157,15 @@ class SignupScreen extends GetView<AuthController> {
               // Create Account Button
               Obx(() {
                 final isEnabled = controller.isTermsAccepted.value;
+                final isTyping = controller.isTyping.value;
+                final isLoading = controller.isLoading.value;
                 return CustomButton(
                   text: 'Create Account',
                   onPressed: controller.signup,
-                  isLoading: controller.isLoading.value,
-                  backgroundImage: controller.isTyping.value && isEnabled ? AppAssets.mainButton : null,
+                  isLoading: isLoading,
+                  backgroundImage: isTyping && isEnabled ? AppAssets.mainButton : null,
                   backgroundColor: isEnabled ? null : Colors.grey.shade400,
-                  gradientColors: isEnabled && !controller.isTyping.value ? const [
+                  gradientColors: isEnabled && !isTyping ? const [
                     Color(0xFF86A8C4),
                     Color(0xFFA1D1D2),
                   ] : null,

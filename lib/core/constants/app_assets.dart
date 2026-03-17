@@ -15,6 +15,7 @@ class AppAssets {
   
   // Icons
   static const String mainButton = '$_iconsPath/main_button.png';
+  static const String storeBannerIcon = '$_iconsPath/store_banner_icon.png';
   static const String homeIcon = '$_iconsPath/home.svg';
   static const String servicesIcon = '$_iconsPath/services.svg';
   static const String storeIcon = '$_iconsPath/store.svg';

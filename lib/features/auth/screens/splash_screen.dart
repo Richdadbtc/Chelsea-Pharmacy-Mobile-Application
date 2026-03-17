@@ -20,6 +20,9 @@ class SplashScreen extends GetView<AuthController> {
             child: Image.asset(
               AppAssets.splashBg,
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                color: const Color(0xFF2FA6A8),
+              ),
             ),
           ),
           
@@ -46,6 +49,21 @@ class SplashScreen extends GetView<AuthController> {
                     width: 250.w,
                     height: 250.h,
                     fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      width: 250.w,
+                      height: 250.h,
+                      alignment: Alignment.center,
+                      child: Text(
+                        'CHELSEA\nPHARMACY',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32.sp,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 2,
+                        ),
+                      ),
+                    ),
                   ),
                   SizedBox(height: 20.h),
                   const CircularProgressIndicator(

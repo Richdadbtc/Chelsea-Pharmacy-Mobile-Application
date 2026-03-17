@@ -1,24 +1,32 @@
 import 'package:get/get.dart';
-import '../features/auth/screens/splash_screen.dart';
+
+import '../features/auth/bindings/auth_binding.dart';
+import '../features/auth/screens/forgot_password_screen.dart';
+import '../features/auth/screens/login_screen.dart';
 import '../features/auth/screens/onboarding_screen_1.dart';
 import '../features/auth/screens/onboarding_screen_2.dart';
-import '../features/auth/screens/login_screen.dart';
-import '../features/auth/screens/signup_screen.dart';
 import '../features/auth/screens/otp_verification_screen.dart';
-import '../features/auth/screens/forgot_password_screen.dart';
 import '../features/auth/screens/reset_password_screen.dart';
-import '../features/booking/screens/service_list_screen.dart';
-import '../features/booking/screens/service_detail_screen.dart';
-import '../features/booking/screens/medical_questionnaire_screen.dart';
+import '../features/auth/screens/signup_screen.dart';
+import '../features/auth/screens/splash_screen.dart';
+import '../features/booking/bindings/booking_binding.dart';
+import '../features/booking/screens/booking_confirmation_screen.dart';
+import '../features/booking/screens/booking_details_screen.dart';
+import '../features/booking/screens/booking_summary_screen.dart';
+import '../features/booking/screens/booking_verification_screen.dart';
 import '../features/booking/screens/consultation_type_screen.dart';
 import '../features/booking/screens/date_time_booking_screen.dart';
-import '../features/booking/screens/booking_confirmation_screen.dart';
-import '../features/auth/bindings/auth_binding.dart';
-import '../features/booking/bindings/booking_binding.dart';
-
-import '../features/main/screens/main_screen.dart';
-import '../features/main/bindings/main_binding.dart';
+import '../features/booking/screens/medical_questionnaire_screen.dart';
+import '../features/booking/screens/service_detail_screen.dart';
+import '../features/booking/screens/service_list_screen.dart';
 import '../features/home/bindings/home_binding.dart';
+import '../features/main/bindings/main_binding.dart';
+import '../features/main/screens/main_screen.dart';
+import '../features/store/bindings/store_binding.dart';
+import '../features/store/screens/cart_screen.dart';
+import '../features/store/screens/checkout_screen.dart';
+import '../features/store/screens/order_confirmation_screen.dart';
+import '../features/store/screens/product_detail_screen.dart';
 
 class AppRoutes {
   static const String splash = '/splash';
@@ -36,7 +44,14 @@ class AppRoutes {
   static const String questionnaire = '/questionnaire';
   static const String consultationType = '/consultation-type';
   static const String bookingDateTime = '/booking-date-time';
+  static const String bookingDetails = '/booking-details';
+  static const String bookingVerification = '/booking-verification';
+  static const String bookingSummary = '/booking-summary';
   static const String bookingConfirmation = '/booking-confirmation';
+  static const String productDetail = '/product-detail';
+  static const String cart = '/cart';
+  static const String checkout = '/checkout';
+  static const String orderConfirmation = '/order-confirmation';
 
   static final routes = [
     GetPage(
@@ -45,17 +60,17 @@ class AppRoutes {
       binding: AuthBinding(),
     ),
     GetPage(
-        name: onboarding1,
-        page: () => const OnboardingScreen1(),
-        binding: AuthBinding(),
-      ),
-      GetPage(
-        name: onboarding2,
-        page: () => const OnboardingScreen2(),
-        binding: AuthBinding(),
-      ),
-      GetPage(
-        name: login,
+      name: onboarding1,
+      page: () => const OnboardingScreen1(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: onboarding2,
+      page: () => const OnboardingScreen2(),
+      binding: AuthBinding(),
+    ),
+    GetPage(
+      name: login,
       page: () => const LoginScreen(),
       binding: AuthBinding(),
     ),
@@ -82,7 +97,7 @@ class AppRoutes {
     GetPage(
       name: main,
       page: () => const MainScreen(),
-      bindings: [MainBinding(), HomeBinding(), BookingBinding()],
+      bindings: [MainBinding(), HomeBinding(), StoreBinding(), BookingBinding()],
     ),
     GetPage(
       name: services,
@@ -110,9 +125,44 @@ class AppRoutes {
       binding: BookingBinding(),
     ),
     GetPage(
+      name: bookingDetails,
+      page: () => const BookingDetailsScreen(),
+      binding: BookingBinding(),
+    ),
+    GetPage(
+      name: bookingVerification,
+      page: () => const BookingVerificationScreen(),
+      binding: BookingBinding(),
+    ),
+    GetPage(
+      name: bookingSummary,
+      page: () => const BookingSummaryScreen(),
+      binding: BookingBinding(),
+    ),
+    GetPage(
       name: bookingConfirmation,
       page: () => const BookingConfirmationScreen(),
       binding: BookingBinding(),
+    ),
+    GetPage(
+      name: productDetail,
+      page: () => const ProductDetailScreen(),
+      binding: StoreBinding(),
+    ),
+    GetPage(
+      name: cart,
+      page: () => const CartScreen(),
+      binding: StoreBinding(),
+    ),
+    GetPage(
+      name: checkout,
+      page: () => const CheckoutScreen(),
+      binding: StoreBinding(),
+    ),
+    GetPage(
+      name: orderConfirmation,
+      page: () => const OrderConfirmationScreen(),
+      binding: StoreBinding(),
     ),
   ];
 }

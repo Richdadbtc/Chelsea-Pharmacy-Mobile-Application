@@ -47,16 +47,20 @@ class ForgotPasswordScreen extends GetView<AuthController> {
                 onChanged: (_) => controller.isTyping.refresh(),
               ),
               SizedBox(height: 32.h),
-              Obx(() => CustomButton(
-                    text: 'Send Reset Link',
-                    onPressed: controller.forgotPassword,
-                    isLoading: controller.isLoading.value,
-                    backgroundImage: controller.isTyping.value ? AppAssets.mainButton : null,
-                    gradientColors: controller.isTyping.value ? null : const [
-                      Color(0xFF86A8C4),
-                      Color(0xFFA1D1D2),
-                    ],
-                  )),
+              Obx(() {
+                final isTyping = controller.isTyping.value;
+                final isLoading = controller.isLoading.value;
+                return CustomButton(
+                  text: 'Send Reset Link',
+                  onPressed: controller.forgotPassword,
+                  isLoading: isLoading,
+                  backgroundImage: isTyping ? AppAssets.mainButton : null,
+                  gradientColors: isTyping ? null : const [
+                    Color(0xFF86A8C4),
+                    Color(0xFFA1D1D2),
+                  ],
+                );
+              }),
               SizedBox(height: 24.h),
               Center(
                 child: TextButton(
