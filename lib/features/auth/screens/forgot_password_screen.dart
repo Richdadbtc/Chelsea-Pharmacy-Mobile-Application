@@ -14,9 +14,7 @@ class ForgotPasswordScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromRGBO(245, 245, 245, 100),
       appBar: AppBar(
-        backgroundColor: const Color.fromRGBO(245, 245, 245, 100),
         elevation: 0,
         leading: const CustomBackButton(),
         title: Text(

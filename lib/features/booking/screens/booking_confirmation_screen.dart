@@ -15,7 +15,6 @@ class BookingConfirmationScreen extends GetView<BookingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: Column(
         children: [
           Expanded(

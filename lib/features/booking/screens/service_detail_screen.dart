@@ -18,7 +18,6 @@ class ServiceDetailScreen extends GetView<BookingController> {
     }
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Column(
         children: [
           Expanded(

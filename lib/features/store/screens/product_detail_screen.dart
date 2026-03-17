@@ -18,7 +18,6 @@ class ProductDetailScreen extends GetView<StoreController> {
     }
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Column(
         children: [
           Expanded(

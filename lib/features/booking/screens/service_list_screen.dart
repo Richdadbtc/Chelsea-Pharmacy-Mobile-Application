@@ -12,7 +12,6 @@ class ServiceListScreen extends GetView<HomeController> {
   Widget build(BuildContext context) {
     final bookingController = Get.find<BookingController>();
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

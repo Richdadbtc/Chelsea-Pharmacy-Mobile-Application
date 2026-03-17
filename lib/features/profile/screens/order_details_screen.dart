@@ -15,9 +15,7 @@ class OrderDetailsScreen extends GetView<ProfileController> {
     final displayOrder = order ?? controller.orders.firstWhere((o) => o.status == OrderStatus.ready);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0,
         leading: const CustomBackButton(),
         title: Text(

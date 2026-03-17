@@ -11,10 +11,8 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
         leading: const CustomBackButton(),
         title: Text(
           'Appointment Details',

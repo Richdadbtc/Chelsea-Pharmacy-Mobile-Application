@@ -15,10 +15,8 @@ class BookingDetailsScreen extends GetView<BookingController> {
   Widget build(BuildContext context) {
     final service = controller.selectedService.value;
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
         leading: const CustomBackButton(),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
