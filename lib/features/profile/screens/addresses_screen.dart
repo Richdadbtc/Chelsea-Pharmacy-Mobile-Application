@@ -6,6 +6,7 @@ import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_assets.dart';
 
 class AddressesScreen extends GetView<ProfileController> {
   const AddressesScreen({super.key});
@@ -46,7 +47,7 @@ class AddressesScreen extends GetView<ProfileController> {
                       padding: EdgeInsets.all(24.w),
                       child: CustomButton(
                         text: 'Add New Address',
-                        onPressed: () => _showAddEditAddressSheet(context),
+                        onPressed: () => _showAddressBottomSheet(context),
                         gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
                       ),
                     ),
@@ -82,7 +83,7 @@ class AddressesScreen extends GetView<ProfileController> {
           CustomButton(
             width: 200.w,
             text: 'Add New Address',
-            onPressed: () => _showAddEditAddressSheet(context),
+            onPressed: () => _showAddressBottomSheet(context),
             gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
           ),
         ],
@@ -90,7 +91,7 @@ class AddressesScreen extends GetView<ProfileController> {
     );
   }
 
-  void _showAddEditAddressSheet(BuildContext context, {Address? address}) {
+  void _showAddressBottomSheet(BuildContext context, {Address? address}) {
     final isEdit = address != null;
     final firstNameController = TextEditingController(text: address?.firstName ?? '');
     final lastNameController = TextEditingController(text: address?.lastName ?? '');
@@ -98,6 +99,24 @@ class AddressesScreen extends GetView<ProfileController> {
     final cityController = TextEditingController(text: address?.city ?? '');
     final postcodeController = TextEditingController(text: address?.postcode ?? '');
     final phoneController = TextEditingController(text: address?.phoneNumber ?? '');
+
+    final isTyping = (address != null).obs;
+
+    void updateTyping() {
+      isTyping.value = firstNameController.text.isNotEmpty ||
+          lastNameController.text.isNotEmpty ||
+          addressLineController.text.isNotEmpty ||
+          cityController.text.isNotEmpty ||
+          postcodeController.text.isNotEmpty ||
+          phoneController.text.isNotEmpty;
+    }
+
+    firstNameController.addListener(updateTyping);
+    lastNameController.addListener(updateTyping);
+    addressLineController.addListener(updateTyping);
+    cityController.addListener(updateTyping);
+    postcodeController.addListener(updateTyping);
+    phoneController.addListener(updateTyping);
 
     showModalBottomSheet(
       context: context,
@@ -163,7 +182,7 @@ class AddressesScreen extends GetView<ProfileController> {
                 ],
               ),
               SizedBox(height: 20.h),
-              CustomTextField(
+              CustomTextField( 
                 controller: addressLineController,
                 label: 'Address Line',
                 hint: 'Enter your address',
@@ -196,7 +215,7 @@ class AddressesScreen extends GetView<ProfileController> {
                 keyboardType: TextInputType.phone,
               ),
               SizedBox(height: 32.h),
-              CustomButton(
+              Obx(() => CustomButton(
                 text: isEdit ? 'Update Address' : 'Save Address',
                 onPressed: () {
                   final newAddress = Address(
@@ -217,8 +236,12 @@ class AddressesScreen extends GetView<ProfileController> {
                   }
                   Get.back();
                 },
-                gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
-              ),
+                backgroundImage: isTyping.value ? AppAssets.mainButton : null,
+                gradientColors: isTyping.value ? null : const [
+                  Color(0xFF86A8C4),
+                  Color(0xFFA1D1D2),
+                ],
+              )),
               SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
             ],
           ),
@@ -301,7 +324,7 @@ class AddressesScreen extends GetView<ProfileController> {
                 child: _buildActionButton(
                   icon: Icons.edit_outlined,
                   label: 'Edit',
-                  onTap: () => _showAddEditAddressSheet(context, address: address),
+                  onTap: () => _showAddressBottomSheet(context, address: address),
                 ),
               ),
               SizedBox(width: 12.w),
@@ -331,7 +354,7 @@ class AddressesScreen extends GetView<ProfileController> {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 10.h),
         decoration: BoxDecoration(
-          color: isDelete ? Colors.red.withValues(alpha: 0.05) : Colors.grey.withValues(alpha: 0.05),
+          color: isDelete ? Colors.red.withOpacity(0.05) : Colors.grey.withOpacity(0.05),
           borderRadius: BorderRadius.circular(25.r),
         ),
         child: Row(

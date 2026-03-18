@@ -166,7 +166,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 12.h),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.grey.shade50,
+            color: isSelected ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade50,
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
               color: isSelected ? AppColors.primary : Colors.transparent,
@@ -252,7 +252,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -260,11 +260,18 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
       ),
       child: SafeArea(
         top: false,
-        child: CustomButton(
-          text: 'Book a Service',
-          onPressed: controller.submitQuestionnaire,
-          backgroundImage: AppAssets.mainButton,
-        ),
+        child: Obx(() {
+          final isTyping = controller.isTyping.value;
+          return CustomButton(
+            text: 'Book a Service',
+            onPressed: controller.submitQuestionnaire,
+            backgroundImage: isTyping ? AppAssets.mainButton : null,
+            gradientColors: isTyping ? null : const [
+              Color(0xFF86A8C4),
+              Color(0xFFA1D1D2),
+            ],
+          );
+        }),
       ),
     );
   }

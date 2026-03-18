@@ -70,13 +70,6 @@ class StoreController extends GetxController {
 
   @override
   void onClose() {
-    discountController.dispose();
-    firstNameController.dispose();
-    lastNameController.dispose();
-    phoneController.dispose();
-    addressController.dispose();
-    cityController.dispose();
-    postcodeController.dispose();
     super.onClose();
   }
 

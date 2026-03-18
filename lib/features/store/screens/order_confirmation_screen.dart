@@ -144,7 +144,7 @@ class OrderConfirmationScreen extends GetView<StoreController> {
           ),
           SizedBox(height: 8.h),
           Text(
-            'Chelsea Pharmacy',
+            'Chelsea',
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.bold,

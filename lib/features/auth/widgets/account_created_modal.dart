@@ -23,7 +23,7 @@ class AccountCreatedModal extends StatelessWidget {
               height: 80.h,
               width: 80.w,
               decoration: BoxDecoration(
-                color: const Color(0xFF2FA6A8).withValues(alpha: 0.1),
+                color: const Color(0xFF2FA6A8).withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Center(

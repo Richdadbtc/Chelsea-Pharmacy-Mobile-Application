@@ -5,6 +5,7 @@ import '../controllers/profile_controller.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
+import '../../../core/constants/app_assets.dart';
 
 class PasswordScreen extends GetView<ProfileController> {
   const PasswordScreen({super.key});
@@ -35,6 +36,7 @@ class PasswordScreen extends GetView<ProfileController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Obx(() => CustomTextField(
+                      controller: controller.currentPasswordController,
                       label: 'Current Password',
                       hint: 'Enter current password',
                       prefixIcon: Icons.lock_outline,
@@ -49,9 +51,11 @@ class PasswordScreen extends GetView<ProfileController> {
                         ),
                         onPressed: () => controller.showCurrentPassword.toggle(),
                       ),
+                      onChanged: (_) => controller.isPasswordTyping.refresh(),
                     )),
                     SizedBox(height: 20.h),
                     Obx(() => CustomTextField(
+                      controller: controller.newPasswordController,
                       label: 'New Password',
                       hint: 'Enter new password',
                       prefixIcon: Icons.lock_outline,
@@ -66,9 +70,11 @@ class PasswordScreen extends GetView<ProfileController> {
                         ),
                         onPressed: () => controller.showNewPassword.toggle(),
                       ),
+                      onChanged: (_) => controller.isPasswordTyping.refresh(),
                     )),
                     SizedBox(height: 20.h),
                     Obx(() => CustomTextField(
+                      controller: controller.confirmPasswordController,
                       label: 'Confirm New Password',
                       hint: 'Confirm new password',
                       prefixIcon: Icons.lock_outline,
@@ -83,6 +89,7 @@ class PasswordScreen extends GetView<ProfileController> {
                         ),
                         onPressed: () => controller.showConfirmPassword.toggle(),
                       ),
+                      onChanged: (_) => controller.isPasswordTyping.refresh(),
                     )),
                   ],
                 ),
@@ -90,16 +97,20 @@ class PasswordScreen extends GetView<ProfileController> {
             ),
             Padding(
               padding: EdgeInsets.all(24.w),
-              child: CustomButton(
-                text: 'Update Password',
-                onPressed: () {
-                  Get.back();
-                },
-                gradientColors: [
-                  const Color(0xFF2B578E).withValues(alpha: 0.4),
-                  const Color(0xFF2FA6A8).withValues(alpha: 0.4),
-                ],
-              ),
+              child: Obx(() {
+                final isTyping = controller.isPasswordTyping.value;
+                return CustomButton(
+                  text: 'Update Password',
+                  onPressed: () {
+                    Get.back();
+                  },
+                  backgroundImage: isTyping ? AppAssets.mainButton : null,
+                  gradientColors: isTyping ? null : [
+                    const Color(0xFF2B578E).withOpacity(0.4),
+                    const Color(0xFF2FA6A8).withOpacity(0.4),
+                  ],
+                );
+              }),
             ),
           ],
         ),

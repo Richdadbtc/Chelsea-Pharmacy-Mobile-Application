@@ -6,6 +6,7 @@ import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_assets.dart';
 
 class PaymentMethodsScreen extends GetView<ProfileController> {
   const PaymentMethodsScreen({super.key});
@@ -47,7 +48,7 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
               padding: EdgeInsets.all(24.w),
               child: CustomButton(
                 text: 'Add New Card',
-                onPressed: () => _showAddCardSheet(context),
+                onPressed: () => _showAddCardBottomSheet(context),
                 gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
               ),
             ),
@@ -57,18 +58,32 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
     );
   }
 
-  void _showAddCardSheet(BuildContext context) {
+  void _showAddCardBottomSheet(BuildContext context) {
+    final cardHolderController = TextEditingController();
     final cardNumberController = TextEditingController();
     final expiryController = TextEditingController();
     final cvvController = TextEditingController();
-    final cardHolderController = TextEditingController();
+
+    final isTyping = false.obs;
+
+    void updateTyping() {
+      isTyping.value = cardHolderController.text.isNotEmpty ||
+          cardNumberController.text.isNotEmpty ||
+          expiryController.text.isNotEmpty ||
+          cvvController.text.isNotEmpty;
+    }
+
+    cardHolderController.addListener(updateTyping);
+    cardNumberController.addListener(updateTyping);
+    expiryController.addListener(updateTyping);
+    cvvController.addListener(updateTyping);
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.8,
+        height: MediaQuery.of(context).size.height * 0.7,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.only(
@@ -163,17 +178,18 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
                 ],
               ),
               SizedBox(height: 32.h),
-              CustomButton(
+              Obx(() => CustomButton(
                 text: 'Add Card',
                 onPressed: () {
                   // Add logic to save card in controller
                   Get.back();
                 },
-                gradientColors: [
-                  const Color(0xFF2B578E).withValues(alpha: 0.4),
-                  const Color(0xFF2FA6A8).withValues(alpha: 0.4),
+                backgroundImage: isTyping.value ? AppAssets.mainButton : null,
+                gradientColors: isTyping.value ? null : const [
+                  Color(0xFF86A8C4),
+                  Color(0xFFA1D1D2),
                 ],
-              ),
+              )),
               SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
             ],
           ),
@@ -207,7 +223,7 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
           CustomButton(
             width: 200.w,
             text: 'Add New Card',
-            onPressed: () => _showAddCardSheet(context),
+            onPressed: () => _showAddCardBottomSheet(context),
             gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
           ),
         ],
@@ -224,7 +240,7 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, 5),
           ),

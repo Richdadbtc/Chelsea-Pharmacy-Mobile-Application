@@ -22,7 +22,7 @@ class PasswordChangedScreen extends StatelessWidget {
                 height: 100.h,
                 width: 100.w,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2FA6A8).withValues(alpha: 0.1),
+                  color: const Color(0xFF2FA6A8).withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Center(

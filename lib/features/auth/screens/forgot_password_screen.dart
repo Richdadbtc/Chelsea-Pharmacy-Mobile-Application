@@ -42,11 +42,11 @@ class ForgotPasswordScreen extends GetView<AuthController> {
                   return Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary);
                 },
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 10.h),
               Text(
                 'Chelsea Pharmacy',
                 style: TextStyle(
-                  fontSize: 24.sp,
+                  fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
@@ -83,18 +83,20 @@ class ForgotPasswordScreen extends GetView<AuthController> {
                 hint: 'you@example.com',
                 prefixIcon: Icons.mail_outline,
                 keyboardType: TextInputType.emailAddress,
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               SizedBox(height: 120.h),
               Obx(() {
                 final isLoading = controller.isLoading.value;
+                final isTyping = controller.isTyping.value;
                 return CustomButton(
                   text: 'Send Code',
                   onPressed: controller.forgotPassword,
                   isLoading: isLoading,
-                  gradientColors: [
-                    const Color(0xFF2B578E).withValues(alpha: 0.4),
-                    const Color(0xFF2FA6A8).withValues(alpha: 0.4),
+                  backgroundImage: isTyping ? AppAssets.mainButton : null,
+                  gradientColors: isTyping ? null : [
+                    const Color(0xFF2B578E).withOpacity(0.4),
+                    const Color(0xFF2FA6A8).withOpacity(0.4),
                   ],
                 );
               }),

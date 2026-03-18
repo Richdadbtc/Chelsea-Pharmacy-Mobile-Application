@@ -51,7 +51,7 @@ class HomeScreen extends GetView<HomeController> {
                   ),
                 ),
                 Text(
-                  'Chelsea Pharmacy',
+                  'Chelsea',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

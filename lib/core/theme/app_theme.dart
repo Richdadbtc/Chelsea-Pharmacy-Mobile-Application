@@ -5,7 +5,6 @@ import '../constants/app_colors.dart';
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
     primaryColor: AppColors.primary,
-    scaffoldBackgroundColor: AppColors.background,
     
     // Apply Google Fonts (using AG fonts family like Antic or Arvo)
     // Antic is a clean sans-serif often used in healthcare/minimalist designs

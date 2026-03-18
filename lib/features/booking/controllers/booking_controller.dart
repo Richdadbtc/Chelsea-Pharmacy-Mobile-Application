@@ -63,16 +63,6 @@ class BookingController extends GetxController {
 
   @override
   void onClose() {
-    conditionsController.dispose();
-    medicationsController.dispose();
-    allergiesController.dispose();
-    reactionController.dispose();
-    fullNameController.dispose();
-    bookingEmailController.dispose();
-    bookingPhoneController.dispose();
-    bookingDobController.dispose();
-    bookingOtpController.dispose();
-    additionalInfoController.dispose();
     _bookingTimer?.cancel();
     super.onClose();
   }

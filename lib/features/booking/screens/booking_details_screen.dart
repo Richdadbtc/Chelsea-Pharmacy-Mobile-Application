@@ -127,7 +127,7 @@ class BookingDetailsScreen extends GetView<BookingController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -136,14 +136,19 @@ class BookingDetailsScreen extends GetView<BookingController> {
       child: SafeArea(
         top: false,
         child: Obx(() {
-          final isEnabled = controller.isTyping.value;
+          final isTyping = controller.isTyping.value;
           final isLoading = controller.isLoading.value;
           return CustomButton(
-            text: 'Continue',
-            onPressed: isEnabled ? controller.submitBookingDetails : () {},
+            text: 'Proceed',
+            onPressed: isTyping ? controller.submitBookingDetails : () {},
             isLoading: isLoading,
-            backgroundImage: isEnabled ? AppAssets.mainButton : null,
-            backgroundColor: isEnabled ? null : Colors.grey.shade400,
+            backgroundImage: isTyping ? AppAssets.mainButton : null,
+            gradientColors: isTyping
+                ? null
+                : const [
+                    Color(0xFF86A8C4),
+                    Color(0xFFA1D1D2),
+                  ],
           );
         }),
       ),

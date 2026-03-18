@@ -388,7 +388,7 @@ class OrderDetailsScreen extends GetView<ProfileController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Chelsea Pharmacy',
+                  'Chelsea',
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.bold,

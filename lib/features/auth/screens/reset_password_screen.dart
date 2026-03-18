@@ -43,36 +43,34 @@ class ResetPasswordScreen extends GetView<AuthController> {
                   return Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary);
                 },
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 10.h),
               Text(
                 'Chelsea Pharmacy',
                 style: TextStyle(
-                  fontSize: 24.sp,
+                  fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
               ),
               SizedBox(height: 32.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+              Align(
+                alignment: Alignment.centerLeft,
                 child: Text(
-                  'Create a new password for your account.\nMake sure it\'s at least 8 characters',
-                  textAlign: TextAlign.center,
+                  'Create New Password',
                   style: TextStyle(
-                    fontSize: 14.sp,
-                    color: Colors.grey[500],
-                    height: 1.5,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
                   ),
                 ),
               ),
-              SizedBox(height: 48.h),
+              SizedBox(height: 8.h),
               Obx(() => CustomTextField(
                 controller: controller.newPasswordController,
                 label: 'New Password',
-                hint: 'Enter your password',
-                prefixIcon: Icons.lock_outline,
+                hint: 'Enter new password',
                 isPassword: !controller.showNewPassword.value,
-                onChanged: (_) => controller.isTyping.refresh(),
+                prefixIcon: Icons.lock_outline,
                 suffixIcon: IconButton(
                   icon: Icon(
                     controller.showNewPassword.value 
@@ -88,15 +86,15 @@ class ResetPasswordScreen extends GetView<AuthController> {
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                 ),
+                onChanged: (_) => controller.updateTypingStatus(),
               )),
-              SizedBox(height: 24.h),
+              SizedBox(height: 20.h),
               Obx(() => CustomTextField(
                 controller: controller.confirmPasswordController,
                 label: 'Confirm Password',
-                hint: 'Confirm new password',
-                prefixIcon: Icons.lock_outline,
+                hint: 'Confirm your password',
                 isPassword: !controller.showConfirmPassword.value,
-                onChanged: (_) => controller.isTyping.refresh(),
+                prefixIcon: Icons.lock_outline,
                 suffixIcon: IconButton(
                   icon: Icon(
                     controller.showConfirmPassword.value 
@@ -112,17 +110,20 @@ class ResetPasswordScreen extends GetView<AuthController> {
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                 ),
+                onChanged: (_) => controller.updateTypingStatus(),
               )),
               SizedBox(height: 120.h),
               Obx(() {
                 final isLoading = controller.isLoading.value;
+                final isTyping = controller.isTyping.value;
                 return CustomButton(
                   text: 'Reset Password',
                   onPressed: () => Get.toNamed(AppRoutes.passwordChanged),
                   isLoading: isLoading,
-                  gradientColors: [
-                    const Color(0xFF2B578E).withValues(alpha: 0.4),
-                    const Color(0xFF2FA6A8).withValues(alpha: 0.4),
+                  backgroundImage: isTyping ? AppAssets.mainButton : null,
+                  gradientColors: isTyping ? null : [
+                    const Color(0xFF2B578E).withOpacity(0.4),
+                    const Color(0xFF2FA6A8).withOpacity(0.4),
                   ],
                 );
               }),

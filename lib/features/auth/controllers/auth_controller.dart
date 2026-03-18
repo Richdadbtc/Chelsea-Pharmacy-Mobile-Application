@@ -13,33 +13,31 @@ class AuthController extends GetxController {
   final showConfirmPassword = false.obs;
   Timer? _timer;
 
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-
-  final firstNameController = TextEditingController();
-  final lastNameController = TextEditingController();
-  final phoneController = TextEditingController();
-  final dobController = TextEditingController();
-  final otpController = TextEditingController();
-  final forgotEmailController = TextEditingController();
-  final newPasswordController = TextEditingController();
-  final confirmPasswordController = TextEditingController();
+  late TextEditingController emailController;
+  late TextEditingController passwordController;
+  late TextEditingController firstNameController;
+  late TextEditingController lastNameController;
+  late TextEditingController phoneController;
+  late TextEditingController dobController;
+  late TextEditingController otpController;
+  late TextEditingController forgotEmailController;
+  late TextEditingController newPasswordController;
+  late TextEditingController confirmPasswordController;
 
   @override
   void onInit() {
     super.onInit();
     
-    // Add listeners to track typing
-    emailController.addListener(_updateTypingStatus);
-    passwordController.addListener(_updateTypingStatus);
-    firstNameController.addListener(_updateTypingStatus);
-    lastNameController.addListener(_updateTypingStatus);
-    phoneController.addListener(_updateTypingStatus);
-    dobController.addListener(_updateTypingStatus);
-    otpController.addListener(_updateTypingStatus);
-    forgotEmailController.addListener(_updateTypingStatus);
-    newPasswordController.addListener(_updateTypingStatus);
-    confirmPasswordController.addListener(_updateTypingStatus);
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+    firstNameController = TextEditingController();
+    lastNameController = TextEditingController();
+    phoneController = TextEditingController();
+    dobController = TextEditingController();
+    otpController = TextEditingController();
+    forgotEmailController = TextEditingController();
+    newPasswordController = TextEditingController();
+    confirmPasswordController = TextEditingController();
 
     // For Splash Screen
     if (Get.currentRoute == AppRoutes.splash) {
@@ -49,16 +47,6 @@ class AuthController extends GetxController {
 
   @override
   void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-    firstNameController.dispose();
-    lastNameController.dispose();
-    phoneController.dispose();
-    dobController.dispose();
-    otpController.dispose();
-    forgotEmailController.dispose();
-    newPasswordController.dispose();
-    confirmPasswordController.dispose();
     _timer?.cancel();
     super.onClose();
   }
@@ -89,7 +77,7 @@ class AuthController extends GetxController {
     }
   }
 
-  void _updateTypingStatus() {
+  void updateTypingStatus() {
     bool typing = emailController.text.isNotEmpty || 
                   passwordController.text.isNotEmpty ||
                   firstNameController.text.isNotEmpty ||
@@ -191,7 +179,7 @@ class AuthController extends GetxController {
     if (picked != null) {
       // Format: DD/MM/YYYY
       dobController.text = "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
-      _updateTypingStatus(); // Manually trigger update since text changed programmatically
+      updateTypingStatus(); // Manually trigger update since text changed programmatically
     }
   }
 }

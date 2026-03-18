@@ -20,7 +20,7 @@ class ChelseaPharmacyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) {
         return GetMaterialApp(
-          title: 'Chelsea Pharmacy',
+          title: 'Chelsea',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           initialRoute: AppRoutes.splash,

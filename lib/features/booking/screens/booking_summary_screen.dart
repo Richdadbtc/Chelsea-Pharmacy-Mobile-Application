@@ -101,7 +101,7 @@ class BookingSummaryScreen extends GetView<BookingController> {
           ),
           SizedBox(height: 24.h),
           _buildDetailItem('Service', controller.selectedService.value?['title'] ?? ''),
-          _buildDetailItem('Pharmacy', 'Chelsea Pharmacy'),
+          _buildDetailItem('Pharmacy', 'Chelsea'),
           _buildDetailItem(
             'Date & Time',
             '${DateFormat('MMM dd, yyyy').format(controller.selectedDate.value ?? DateTime.now())} at ${controller.selectedTime.value} GMT',

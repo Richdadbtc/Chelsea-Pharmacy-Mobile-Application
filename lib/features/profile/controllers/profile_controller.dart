@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class Address {
@@ -83,6 +84,54 @@ class ProfileController extends GetxController {
   final userName = "Ernest Cruz".obs;
   final userEmail = "ernest.cruz@example.com".obs;
   final userProfileImage = "assets/images/profile_avatar.png".obs;
+
+  // Form Controllers
+  final firstNameController = TextEditingController(text: 'Ernest');
+  final lastNameController = TextEditingController(text: 'Ben');
+  final emailController = TextEditingController(text: 'est@gmail.com');
+  final phoneController = TextEditingController(text: '+44 5858 895 5');
+  final dobController = TextEditingController(text: '09/2/1992');
+  
+  // Password Form Controllers
+  final currentPasswordController = TextEditingController();
+  final newPasswordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+  
+  final isTyping = true.obs; // Default to true since personal info fields are pre-filled
+  final isPasswordTyping = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    firstNameController.addListener(_updateTypingStatus);
+    lastNameController.addListener(_updateTypingStatus);
+    emailController.addListener(_updateTypingStatus);
+    phoneController.addListener(_updateTypingStatus);
+    dobController.addListener(_updateTypingStatus);
+    
+    currentPasswordController.addListener(_updatePasswordTypingStatus);
+    newPasswordController.addListener(_updatePasswordTypingStatus);
+    confirmPasswordController.addListener(_updatePasswordTypingStatus);
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+  }
+
+  void _updateTypingStatus() {
+    isTyping.value = firstNameController.text.isNotEmpty ||
+        lastNameController.text.isNotEmpty ||
+        emailController.text.isNotEmpty ||
+        phoneController.text.isNotEmpty ||
+        dobController.text.isNotEmpty;
+  }
+
+  void _updatePasswordTypingStatus() {
+    isPasswordTyping.value = currentPasswordController.text.isNotEmpty ||
+        newPasswordController.text.isNotEmpty ||
+        confirmPasswordController.text.isNotEmpty;
+  }
 
   // Addresses
   final addresses = <Address>[

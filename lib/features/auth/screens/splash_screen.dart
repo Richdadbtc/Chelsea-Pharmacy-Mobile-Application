@@ -9,9 +9,6 @@ class SplashScreen extends GetView<AuthController> {
 
   @override
   Widget build(BuildContext context) {
-    // Ensuring the controller is put if not already
-    Get.put(AuthController());
-    
     return Scaffold(
       body: Stack(
         children: [
@@ -33,12 +30,9 @@ class SplashScreen extends GetView<AuthController> {
               duration: const Duration(milliseconds: 1500),
               curve: Curves.easeOutBack,
               builder: (context, value, child) {
-                return Opacity(
-                  opacity: value,
-                  child: Transform.scale(
-                    scale: 0.5 + (0.5 * value), // Scales from 0.5 to 1.0
-                    child: child,
-                  ),
+                return Transform.scale(
+                  scale: 0.5 + (0.5 * value.clamp(0.0, 1.0)), // Scales from 0.5 to 1.0
+                  child: child,
                 );
               },
               child: Column(
@@ -46,8 +40,8 @@ class SplashScreen extends GetView<AuthController> {
                 children: [
                   Image.asset(
                     AppAssets.logo,
-                    width: 250.w,
-                    height: 250.h,
+                    width: 150.w,
+                    height: 150.h,
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) => Container(
                       width: 250.w,
@@ -57,12 +51,21 @@ class SplashScreen extends GetView<AuthController> {
                         'CHELSEA\nPHARMACY',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Colors.white,
+                          color: const Color.fromARGB(255, 175, 227, 240),
                           fontSize: 32.sp,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 2,
                         ),
                       ),
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    'Chelsea Pharmacy',
+                    style: TextStyle(
+                      fontSize: 35.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color.fromARGB(255, 159, 207, 215),
                     ),
                   ),
                   SizedBox(height: 20.h),

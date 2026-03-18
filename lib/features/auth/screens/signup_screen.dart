@@ -43,7 +43,7 @@ class SignupScreen extends GetView<AuthController> {
               SizedBox(height: 10.h),
               Text(
                 'Chelsea Pharmacy',
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                style: TextStyle(
                   fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
@@ -57,7 +57,7 @@ class SignupScreen extends GetView<AuthController> {
                 label: 'First Name',
                 hint: 'Enter first name',
                 prefixIcon: Icons.person_outline,
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               SizedBox(height: 20.h),
               CustomTextField(
@@ -65,7 +65,7 @@ class SignupScreen extends GetView<AuthController> {
                 label: 'Last Name',
                 hint: 'Enter last name',
                 prefixIcon: Icons.person_outline,
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               SizedBox(height: 20.h),
               
@@ -76,7 +76,7 @@ class SignupScreen extends GetView<AuthController> {
                 hint: 'you@example.com',
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: Icons.email_outlined,
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               SizedBox(height: 20.h),
               
@@ -87,7 +87,7 @@ class SignupScreen extends GetView<AuthController> {
                 hint: '+44 5858 895 5',
                 keyboardType: TextInputType.phone,
                 prefixIcon: Icons.phone_outlined,
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               SizedBox(height: 20.h),
 
@@ -99,7 +99,7 @@ class SignupScreen extends GetView<AuthController> {
                 prefixIcon: Icons.calendar_today_outlined,
                 readOnly: true,
                 onTap: () => controller.selectDateOfBirth(context),
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               SizedBox(height: 20.h),
               
@@ -111,7 +111,7 @@ class SignupScreen extends GetView<AuthController> {
                 isPassword: true,
                 prefixIcon: Icons.lock_outline,
                 suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
-                onChanged: (_) => controller.isTyping.refresh(),
+                onChanged: (_) => controller.updateTypingStatus(),
               ),
               
               SizedBox(height: 16.h),

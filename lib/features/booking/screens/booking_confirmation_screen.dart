@@ -184,7 +184,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
           SizedBox(height: 24.h),
           // Service Details
           _buildDetailItem('Service', controller.selectedService.value?['title'] ?? '', alignLeft: true, maxLines: 2),
-          _buildDetailItem('Pharmacy', 'Chelsea Pharmacy', alignLeft: true),
+          _buildDetailItem('Pharmacy', 'Chelsea', alignLeft: true),
           _buildDetailItem(
             'Date & Time',
             '${DateFormat('MMM dd, yyyy').format(controller.selectedDate.value ?? DateTime.now())} at ${controller.selectedTime.value} GMT',

@@ -22,7 +22,7 @@ class NotificationController extends GetxController {
     {
       'id': '3',
       'title': 'Prescription Ready',
-      'message': 'Your prescription for Amoxicillin 500mg is ready for collection at Chelsea Pharmacy.',
+      'message': 'Your prescription for Amoxicillin 500mg is ready for collection at Chelsea.',
       'time': '2:00pm',
       'type': 'prescription',
       'isRead': true,
