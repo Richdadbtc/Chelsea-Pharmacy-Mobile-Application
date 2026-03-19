@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controllers/store_controller.dart';
@@ -76,10 +77,11 @@ class StoreScreen extends GetView<StoreController> {
                       ),
                     ],
                   ),
-                  child: Icon(
-                    Icons.shopping_cart_outlined,
-                    size: 24.sp,
-                    color: const Color(0xFF1E232C),
+                  child: SvgPicture.asset(
+                    AppAssets.cartIcon,
+                    width: 24.sp,
+                    height: 24.sp,
+                    colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
                   ),
                 ),
                 Obx(() => controller.cartCount.value > 0
@@ -242,7 +244,12 @@ class StoreScreen extends GetView<StoreController> {
                 color: Colors.white.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.shopping_bag_outlined, color: Colors.white, size: 40.sp),
+              child: SvgPicture.asset(
+                AppAssets.cartIcon,
+                width: 40.sp,
+                height: 40.sp,
+                colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              ),
             ),
           ),
         ],

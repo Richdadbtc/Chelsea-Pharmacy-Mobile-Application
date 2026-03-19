@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
@@ -241,6 +242,12 @@ class ProductDetailScreen extends GetView<StoreController> {
             ),
             SizedBox(height: 24.h),
             CustomButton(
+              icon: SvgPicture.asset(
+                AppAssets.cartIcon,
+                width: 20.sp,
+                height: 20.sp,
+                colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              ),
               text: 'Add to cart - £${product['price'].toStringAsFixed(2)}',
               onPressed: controller.addToCart,
               backgroundImage: AppAssets.mainButton,

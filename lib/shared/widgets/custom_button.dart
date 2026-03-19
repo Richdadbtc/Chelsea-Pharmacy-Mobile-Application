@@ -11,6 +11,7 @@ class CustomButton extends StatelessWidget {
   final Color? textColor;
   final double? width;
   final double? height;
+  final Widget? icon;
 
   const CustomButton({
     super.key,
@@ -23,6 +24,7 @@ class CustomButton extends StatelessWidget {
     this.textColor,
     this.width,
     this.height,
+    this.icon,
   });
 
   @override
@@ -76,13 +78,23 @@ class CustomButton extends StatelessWidget {
                     strokeWidth: 2,
                   ),
                 )
-              : Text(
-                  text,
-                  style: TextStyle(
-                    color: textColor ?? Colors.white,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (icon != null) ...[
+                      icon!,
+                      SizedBox(width: 10.w),
+                    ],
+                    Text(
+                      text,
+                      style: TextStyle(
+                        color: textColor ?? Colors.white,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
         ),
       ),

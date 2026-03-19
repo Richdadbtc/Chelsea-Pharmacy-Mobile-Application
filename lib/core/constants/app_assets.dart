@@ -25,4 +25,5 @@ class AppAssets {
   static const String storeIcon = '$_iconsPath/store.svg';
   static const String appointmentIcon = '$_iconsPath/appointment.svg';
   static const String profileIcon = '$_iconsPath/profile.svg';
+  static const String cartIcon = '$_iconsPath/cart icon.svg';
 }

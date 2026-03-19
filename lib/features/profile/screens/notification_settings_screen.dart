@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../controllers/profile_controller.dart';
 import '../../../shared/widgets/custom_back_button.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 
 class NotificationSettingsScreen extends GetView<ProfileController> {
@@ -58,7 +60,12 @@ class NotificationSettingsScreen extends GetView<ProfileController> {
                     )),
                 _buildDivider(),
                 Obx(() => _buildNotificationToggle(
-                      icon: Icons.shopping_cart_outlined,
+                      iconWidget: SvgPicture.asset(
+                        AppAssets.cartIcon,
+                        width: 24.sp,
+                        height: 24.sp,
+                        colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                      ),
                       title: 'Order Updates',
                       subtitle: 'Track your order status changes',
                       value: controller.orderUpdates.value,
@@ -81,7 +88,8 @@ class NotificationSettingsScreen extends GetView<ProfileController> {
   }
 
   Widget _buildNotificationToggle({
-    required IconData icon,
+    IconData? icon,
+    Widget? iconWidget,
     required String title,
     required String subtitle,
     required bool value,
@@ -97,11 +105,11 @@ class NotificationSettingsScreen extends GetView<ProfileController> {
               color: AppColors.primary.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              icon,
-              color: AppColors.primary,
-              size: 24.sp,
-            ),
+            child: iconWidget ?? Icon(
+            icon!,
+            color: AppColors.primary,
+            size: 22.sp,
+          ),
           ),
           SizedBox(width: 16.w),
           Expanded(

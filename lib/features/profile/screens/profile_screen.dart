@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../controllers/profile_controller.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 
@@ -56,6 +58,17 @@ class ProfileScreen extends GetView<ProfileController> {
                 title: 'Payment Method',
                 subtitle: 'Manage your cards',
                 onTap: () => Get.toNamed(AppRoutes.paymentMethods),
+              ),
+              _buildDivider(),
+              _buildProfileItem(
+                iconWidget: SvgPicture.asset(
+                  AppAssets.cartIcon,
+                  width: 24.sp,
+                  height: 24.sp,
+                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                ),
+                title: 'My Cart',
+                onTap: () => Get.toNamed(AppRoutes.cart),
               ),
               SizedBox(height: 16.h),
               _buildSectionTitle('ACTIVITY'),
@@ -212,7 +225,8 @@ class ProfileScreen extends GetView<ProfileController> {
   }
 
   Widget _buildProfileItem({
-    required IconData icon,
+    IconData? icon,
+    Widget? iconWidget,
     required String title,
     String? subtitle,
     required VoidCallback onTap,
@@ -229,8 +243,8 @@ class ProfileScreen extends GetView<ProfileController> {
             color: AppColors.primary.withValues(alpha: 0.1),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            icon,
+          child: iconWidget ?? Icon(
+            icon!,
             color: AppColors.primary,
             size: 22.sp,
           ),
