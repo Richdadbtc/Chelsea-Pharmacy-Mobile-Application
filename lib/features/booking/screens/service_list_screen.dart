@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../shared/widgets/custom_back_button.dart';
 import '../../home/controllers/home_controller.dart';
 import '../controllers/booking_controller.dart';
 
@@ -11,109 +12,34 @@ class ServiceListScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     final bookingController = Get.find<BookingController>();
+    final Map<String, dynamic> arguments = Get.arguments ?? {};
+    final String title = arguments['title'] ?? 'Services';
+    final List<Map<String, dynamic>> services = arguments['services'] ?? controller.recommendedServices;
+
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(context),
-            _buildSearchBar(),
-            _buildCategories(),
-            Expanded(
-              child: ListView.builder(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-                itemCount: controller.popularServices.length, // Using popular services as mock data
-                itemBuilder: (context, index) {
-                  final service = controller.popularServices[index];
-                  return _buildServiceItem(service, bookingController);
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-      child: Text(
-        'Services',
-        style: TextStyle(
-          fontSize: 28.sp,
-          fontWeight: FontWeight.bold,
-          color: const Color(0xFF1E232C),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: Colors.grey.shade200),
-        ),
-        child: TextField(
-          decoration: InputDecoration(
-            icon: Icon(Icons.search, color: Colors.grey, size: 20.sp),
-            hintText: 'Search services...',
-            hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
-            border: InputBorder.none,
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        elevation: 0,
+        backgroundColor: AppColors.background,
+        leading: const CustomBackButton(),
+        title: Text(
+          title,
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 20.sp,
+            fontWeight: FontWeight.bold,
           ),
         ),
+        centerTitle: false,
       ),
-    );
-  }
-
-  Widget _buildCategories() {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.h),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Row(
-          children: controller.categories.map((category) {
-            return Obx(() {
-              final isSelected = controller.selectedCategory.value == category;
-              return Padding(
-                padding: EdgeInsets.only(right: 12.w),
-                child: InkWell(
-                  onTap: () => controller.selectedCategory.value = category,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-                    decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Colors.white,
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(
-                        color: isSelected ? AppColors.primary : Colors.grey.shade100,
-                      ),
-                      boxShadow: isSelected ? null : [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.03),
-                          blurRadius: 5,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Text(
-                      category,
-                      style: TextStyle(
-                        color: isSelected ? Colors.white : Colors.grey.shade600,
-                        fontSize: 14.sp,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            });
-          }).toList(),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+          itemCount: services.length, 
+          itemBuilder: (context, index) {
+            final service = services[index];
+            return _buildServiceItem(service, bookingController);
+          },
         ),
       ),
     );
@@ -130,7 +56,13 @@ class ServiceListScreen extends GetView<HomeController> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: Colors.grey.shade100),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.02),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
           child: Row(
             children: [
@@ -138,9 +70,15 @@ class ServiceListScreen extends GetView<HomeController> {
                 borderRadius: BorderRadius.circular(12.r),
                 child: Image.asset(
                   service['image'],
-                  height: 80.h,
-                  width: 80.w,
+                  height: 90.h,
+                  width: 90.w,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    height: 90.h,
+                    width: 90.w,
+                    color: Colors.grey.shade100,
+                    child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
+                  ),
                 ),
               ),
               SizedBox(width: 16.w),
@@ -155,43 +93,40 @@ class ServiceListScreen extends GetView<HomeController> {
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF1E232C),
+                        color: Colors.black,
                       ),
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      service['category'],
+                      service['category'].toString().toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 10.sp,
                         color: Colors.grey,
+                        letterSpacing: 0.5,
                       ),
                     ),
                     SizedBox(height: 12.h),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           service['price'],
                           style: TextStyle(
-                            fontSize: 16.sp,
+                            fontSize: 18.sp,
                             fontWeight: FontWeight.bold,
                             color: AppColors.primary,
                           ),
                         ),
-                        Row(
-                          children: [
-                            Icon(Icons.access_time, color: Colors.grey, size: 16.sp),
-                            SizedBox(width: 4.w),
-                            Text(
-                              service['duration'],
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: Colors.grey,
-                              ),
-                            ),
-                          ],
+                        SizedBox(width: 16.w),
+                        Icon(Icons.access_time, color: Colors.grey, size: 16.sp),
+                        SizedBox(width: 4.w),
+                        Text(
+                          service['duration'],
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: Colors.grey,
+                          ),
                         ),
                       ],
                     ),

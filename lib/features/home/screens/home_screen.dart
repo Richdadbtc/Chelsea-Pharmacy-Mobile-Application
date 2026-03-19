@@ -22,10 +22,18 @@ class HomeScreen extends GetView<HomeController> {
               _buildSearchBar(),
               _buildBanner(),
               _buildCategories(),
-              _buildUpcomingAppointments(context),
-              _buildRecommendedServices(context),
-              _buildPopularServices(context),
-              _buildTopServices(context),
+              Obx(() => Column(
+                children: [
+                  if (controller.upcomingAppointments.isNotEmpty)
+                    _buildUpcomingAppointments(context),
+                  if (controller.recommendedServices.isNotEmpty)
+                    _buildRecommendedServices(context),
+                  if (controller.popularServices.isNotEmpty)
+                    _buildPopularServices(context),
+                  if (controller.topServices.isNotEmpty)
+                    _buildTopServices(context),
+                ],
+              )),
               SizedBox(height: 20.h),
             ],
           ),
@@ -110,24 +118,22 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildSearchBar() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-      child: GestureDetector(
-        onTap: () => Get.toNamed(AppRoutes.services),
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey.shade200),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.search, color: Colors.grey, size: 20.sp),
-              SizedBox(width: 12.w),
-              Text(
-                'Search services, products...',
-                style: TextStyle(color: Colors.grey, fontSize: 14.sp),
-              ),
-            ],
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(color: Colors.grey.shade200),
+        ),
+        child: TextField(
+          controller: controller.searchController,
+          decoration: InputDecoration(
+            hintText: 'Search services, products...',
+            hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
+            prefixIcon: Icon(Icons.search, color: Colors.grey, size: 20.sp),
+            border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           ),
         ),
       ),
@@ -142,6 +148,7 @@ class HomeScreen extends GetView<HomeController> {
           SizedBox(
             height: 150.h,
             child: PageView.builder(
+              controller: controller.pageController,
               itemCount: controller.banners.length,
               onPageChanged: (index) => controller.currentBannerIndex.value = index,
               itemBuilder: (context, index) {
@@ -416,14 +423,26 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildRecommendedServices(BuildContext context) {
     return Column(
       children: [
-        _buildSectionHeader('Recommended Services'),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Row(
-            children: controller.recommendedServices.map((service) {
+        _buildSectionHeader(
+          'Recommended',
+          onSeeAll: () => Get.toNamed(
+            AppRoutes.services,
+            arguments: {
+              'title': 'Recommended Services',
+              'services': controller.recommendedServices,
+            },
+          ),
+        ),
+        SizedBox(
+          height: 200.h,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            itemCount: controller.recommendedServices.length,
+            itemBuilder: (context, index) {
+              final service = controller.recommendedServices[index];
               return _buildServiceCard(service);
-            }).toList(),
+            },
           ),
         ),
       ],
@@ -433,10 +452,28 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildPopularServices(BuildContext context) {
     return Column(
       children: [
-        _buildSectionHeader('Popular Services'),
-        ...controller.popularServices.map((service) {
-          return _buildPopularServiceItem(service);
-        }),
+        _buildSectionHeader(
+          'Popular Services',
+          onSeeAll: () => Get.toNamed(
+            AppRoutes.services,
+            arguments: {
+              'title': 'Popular Services',
+              'services': controller.popularServices,
+            },
+          ),
+        ),
+        SizedBox(
+          height: 200.h,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            itemCount: controller.popularServices.length,
+            itemBuilder: (context, index) {
+              final service = controller.popularServices[index];
+              return _buildServiceCard(service);
+            },
+          ),
+        ),
       ],
     );
   }
@@ -444,14 +481,26 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildTopServices(BuildContext context) {
     return Column(
       children: [
-        _buildSectionHeader('Top Services'),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Row(
-            children: controller.topServices.map((service) {
+        _buildSectionHeader(
+          'Top Services',
+          onSeeAll: () => Get.toNamed(
+            AppRoutes.services,
+            arguments: {
+              'title': 'Top Services',
+              'services': controller.topServices,
+            },
+          ),
+        ),
+        SizedBox(
+          height: 220.h,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            itemCount: controller.topServices.length,
+            itemBuilder: (context, index) {
+              final service = controller.topServices[index];
               return _buildServiceCard(service, isLarge: true);
-            }).toList(),
+            },
           ),
         ),
       ],
@@ -546,6 +595,8 @@ class HomeScreen extends GetView<HomeController> {
                 children: [
                   Text(
                     service['title'],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
@@ -554,6 +605,8 @@ class HomeScreen extends GetView<HomeController> {
                   ),
                   Text(
                     service['category'],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10.sp,
                       color: Colors.grey,
