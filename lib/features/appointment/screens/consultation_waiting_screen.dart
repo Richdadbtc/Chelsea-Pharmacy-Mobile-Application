@@ -12,7 +12,7 @@ class ConsultationWaitingScreen extends GetView<AppointmentController> {
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A), // Dark navy background
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
             children: [
@@ -89,7 +89,7 @@ class ConsultationWaitingScreen extends GetView<AppointmentController> {
                   _buildTimeBox('58', 'mins'),
                 ],
               ),
-              const Spacer(),
+              SizedBox(height: 40.h),
               // Appointment Info Card
               Container(
                 width: double.infinity,

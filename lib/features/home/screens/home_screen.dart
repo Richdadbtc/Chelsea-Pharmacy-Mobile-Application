@@ -169,7 +169,7 @@ class HomeScreen extends GetView<HomeController> {
                                 begin: Alignment.centerLeft,
                                 end: Alignment.centerRight,
                                 colors: [
-                                  Colors.black.withValues(alpha: 0.6),
+                                  Colors.black.withOpacity(0.6),
                                   Colors.transparent,
                                 ],
                               ),
@@ -177,46 +177,50 @@ class HomeScreen extends GetView<HomeController> {
                           ),
                           Padding(
                             padding: EdgeInsets.all(20.w),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(8.r),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withOpacity(0.2),
+                                      borderRadius: BorderRadius.circular(8.r),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
+                                        SizedBox(width: 4.w),
+                                        Text(
+                                          banner['tag'],
+                                          style: TextStyle(color: Colors.white, fontSize: 12.sp),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        banner['tag'],
-                                        style: TextStyle(color: Colors.white, fontSize: 12.sp),
-                                      ),
-                                    ],
+                                  SizedBox(height: 12.h),
+                                  Text(
+                                    banner['title'],
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                                SizedBox(height: 12.h),
-                                Text(
-                                  banner['title'],
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 18.sp,
-                                    fontWeight: FontWeight.bold,
+                                  SizedBox(height: 4.h),
+                                  Text(
+                                    banner['subtitle'],
+                                    style: TextStyle(
+                                      color: Colors.white.withOpacity(0.8),
+                                      fontSize: 12.sp,
+                                    ),
                                   ),
-                                ),
-                                SizedBox(height: 4.h),
-                                Text(
-                                  banner['subtitle'],
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.8),
-                                    fontSize: 12.sp,
-                                  ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -273,7 +277,7 @@ class HomeScreen extends GetView<HomeController> {
                       ),
                       boxShadow: isSelected ? null : [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.03),
+                          color: Colors.black.withOpacity(0.03),
                           blurRadius: 5,
                           offset: const Offset(0, 2),
                         ),
@@ -319,7 +323,7 @@ class HomeScreen extends GetView<HomeController> {
                   border: Border.all(color: Colors.grey.shade100),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
+                      color: Colors.black.withOpacity(0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 5),
                     ),

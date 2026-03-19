@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
 import '../controllers/auth_controller.dart';
 
 class SplashScreen extends GetView<AuthController> {
@@ -19,7 +20,7 @@ class SplashScreen extends GetView<AuthController> {
               AppAssets.splashBg,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => Container(
-                color: const Color(0xFF2FA6A8),
+                color: AppColors.primary,
               ),
             ),
           ),

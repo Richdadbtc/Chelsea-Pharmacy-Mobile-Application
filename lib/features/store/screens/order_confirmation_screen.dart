@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/store_controller.dart';
 import '../../../routes/app_routes.dart';
@@ -21,11 +22,15 @@ class OrderConfirmationScreen extends GetView<StoreController> {
               Container(
                 width: 80.w,
                 height: 80.w,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF2FA6A8),
-                  shape: BoxShape.circle,
+                decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.1),
+                    shape: BoxShape.circle,
+                  ),
+                child: Icon(
+                  Icons.check,
+                  color: AppColors.primary,
+                  size: 40.sp,
                 ),
-                child: Icon(Icons.check, color: Colors.white, size: 40.sp),
               ),
               SizedBox(height: 24.h),
               // Title

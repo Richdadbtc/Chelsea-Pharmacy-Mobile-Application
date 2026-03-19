@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class NotificationController extends GetxController {
   final notifications = <Map<String, dynamic>>[
     {
@@ -73,7 +75,7 @@ class NotificationController extends GetxController {
       case 'payment':
         return const Color(0xFF9333EA);
       case 'prescription':
-        return const Color(0xFF2FA6A8);
+        return AppColors.primary;
       default:
         return Colors.grey;
     }

@@ -5,19 +5,19 @@ import '../constants/app_colors.dart';
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
     primaryColor: AppColors.primary,
+    scaffoldBackgroundColor: AppColors.background,
     
-    // Apply Google Fonts (using AG fonts family like Antic or Arvo)
-    // Antic is a clean sans-serif often used in healthcare/minimalist designs
-    fontFamily: GoogleFonts.antic().fontFamily,
+    // Apply Inter font globally
+    fontFamily: GoogleFonts.inter().fontFamily,
     
-    textTheme: GoogleFonts.anticTextTheme(const TextTheme(
-      headlineLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.dark),
-      headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.dark),
-      bodyLarge: TextStyle(fontSize: 16, color: AppColors.dark),
-      bodyMedium: TextStyle(fontSize: 14, color: AppColors.dark),
+    textTheme: GoogleFonts.interTextTheme(const TextTheme(
+      headlineLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.black),
+      headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.black),
+      bodyLarge: TextStyle(fontSize: 16, color: AppColors.text),
+      bodyMedium: TextStyle(fontSize: 14, color: AppColors.text),
     )),
     
-    primaryTextTheme: GoogleFonts.anticTextTheme(const TextTheme(
+    primaryTextTheme: GoogleFonts.interTextTheme(const TextTheme(
       headlineLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.white),
       headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.white),
       bodyLarge: TextStyle(fontSize: 16, color: AppColors.white),
@@ -28,30 +28,43 @@ class AppTheme {
       backgroundColor: AppColors.background,
       foregroundColor: AppColors.black,
       elevation: 0,
+      iconTheme: IconThemeData(color: AppColors.icons),
     ),
+    
+    dividerTheme: const DividerThemeData(
+      color: AppColors.divider,
+      thickness: 1,
+    ),
+    
+    iconTheme: const IconThemeData(
+      color: AppColors.icons,
+    ),
+    
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
+        elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
     ),
+    
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.white,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.divider, width: 1),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.divider, width: 1),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: AppColors.primary),
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     ),

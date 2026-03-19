@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
@@ -82,7 +83,7 @@ class LoginScreen extends GetView<AuthController> {
                   child: Text(
                     'Forgot Password?',
                     style: TextStyle(
-                      color: const Color(0xFF2FA6A8),
+                      color: AppColors.primary,
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w600,
                     ),
@@ -167,7 +168,7 @@ class LoginScreen extends GetView<AuthController> {
                     child: Text(
                       'Sign Up',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: const Color(0xFF2FA6A8),
+                        color: AppColors.primary,
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
                       ),

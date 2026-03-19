@@ -63,7 +63,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                   Get.back();
                   Get.toNamed(AppRoutes.signup);
                 },
-                gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
+                gradientColors: const [Color(0xFF2B578E), AppColors.primary],
               ),
               SizedBox(height: 16.h),
               CustomButton(

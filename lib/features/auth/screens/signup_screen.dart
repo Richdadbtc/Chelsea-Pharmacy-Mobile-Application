@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_assets.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
@@ -124,26 +125,26 @@ class SignupScreen extends GetView<AuthController> {
                     width: 24.w,
                     child: Checkbox(
                       value: controller.isTermsAccepted.value,
-                      onChanged: (val) => controller.isTermsAccepted.value = val ?? false,
+                      onChanged: (value) => controller.isTermsAccepted.value = value!,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.r)),
-                      activeColor: const Color(0xFF2FA6A8),
+                      activeColor: AppColors.primary,
                     ),
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
                     child: Text.rich(
                       TextSpan(
-                        style: TextStyle(color: Colors.black54, fontSize: 12.sp),
+                        text: 'I agree to the ',
+                        style: TextStyle(fontSize: 14.sp, color: Colors.grey[600]),
                         children: [
-                          const TextSpan(text: 'I agree to the '),
                           TextSpan(
                             text: 'Terms of Service',
-                            style: TextStyle(color: const Color(0xFF2FA6A8), fontWeight: FontWeight.w600),
+                            style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
                           ),
                           const TextSpan(text: ' and '),
                           TextSpan(
                             text: 'Privacy Policy',
-                            style: TextStyle(color: const Color(0xFF2FA6A8), fontWeight: FontWeight.w600),
+                            style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -154,87 +155,40 @@ class SignupScreen extends GetView<AuthController> {
               
               SizedBox(height: 30.h),
               
-              // Create Account Button
+              // Sign Up Button
               Obx(() {
-                final isEnabled = controller.isTermsAccepted.value;
-                final isTyping = controller.isTyping.value;
                 final isLoading = controller.isLoading.value;
+                final isTyping = controller.isTyping.value;
                 return CustomButton(
                   text: 'Create Account',
                   onPressed: controller.signup,
                   isLoading: isLoading,
-                  backgroundImage: isTyping && isEnabled ? AppAssets.mainButton : null,
-                  backgroundColor: isEnabled ? null : Colors.grey.shade400,
-                  gradientColors: isEnabled && !isTyping ? const [
-                    Color(0xFF86A8C4),
-                    Color(0xFFA1D1D2),
-                  ] : null,
+                  backgroundImage: isTyping ? AppAssets.mainButton : null,
+                  gradientColors: isTyping ? null : [
+                    const Color(0xFF2B578E).withOpacity(0.4),
+                    AppColors.primary.withOpacity(0.4),
+                  ],
                 );
               }),
               
-              SizedBox(height: 30.h),
-              
-              // Divider
-              Row(
-                children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10.w),
-                    child: Text(
-                      'or continue with',
-                      style: TextStyle(color: Colors.grey, fontSize: 12.sp),
-                    ),
-                  ),
-                  const Expanded(child: Divider()),
-                ],
-              ),
-              
-              SizedBox(height: 30.h),
-              
-              // Social Signup
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildSocialButton(
-                      context: context,
-                      icon: const Icon(IonIcons.logo_google, color: Colors.red),
-                      label: 'Google',
-                      onPressed: () {},
-                    ),
-                  ),
-                  SizedBox(width: 16.w),
-                  Expanded(
-                    child: _buildSocialButton(
-                      context: context,
-                      icon: const Icon(IonIcons.logo_apple, color: Colors.black),
-                      label: 'Apple',
-                      onPressed: () {},
-                    ),
-                  ),
-                ],
-              ),
-              
-              SizedBox(height: 40.h),
+              SizedBox(height: 24.h),
               
               // Footer
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Don't have an account? ",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.black,
-                      fontSize: 14.sp,
-                    ),
+                    'Already have an account? ',
+                    style: TextStyle(fontSize: 14.sp, color: Colors.black),
                   ),
-                  InkWell(
+                  GestureDetector(
                     onTap: () => Get.back(),
                     child: Text(
                       'Sign In',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: const Color(0xFF2FA6A8),
+                      style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
                       ),
                     ),
                   ),

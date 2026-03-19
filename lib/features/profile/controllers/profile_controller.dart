@@ -83,7 +83,7 @@ class ProfileController extends GetxController {
   // User Profile
   final userName = "Ernest Cruz".obs;
   final userEmail = "ernest.cruz@example.com".obs;
-  final userProfileImage = "assets/images/profile_avatar.png".obs;
+  final userProfileImage = "".obs; // Set to empty as asset is missing
 
   // Form Controllers
   final firstNameController = TextEditingController(text: 'Ernest');

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../widgets/account_created_modal.dart';
 
@@ -71,7 +72,7 @@ class AuthController extends GetxController {
         'Code Resent',
         'A new verification code has been sent to your email.',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF2FA6A8),
+        backgroundColor: AppColors.primary,
         colorText: Colors.white,
       );
     }
@@ -161,13 +162,13 @@ class AuthController extends GetxController {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF2FA6A8), // Header background color
+              primary: AppColors.primary, // Header background color
               onPrimary: Colors.white, // Header text color
               onSurface: Colors.black, // Body text color
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF2FA6A8), // Button text color
+                foregroundColor: AppColors.primary, // Button text color
               ),
             ),
           ),

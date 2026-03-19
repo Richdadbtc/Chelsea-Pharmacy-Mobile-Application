@@ -92,7 +92,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
                   backgroundImage: isTyping ? AppAssets.mainButton : null,
                   gradientColors: isTyping ? null : [
                     const Color(0xFF2B578E).withOpacity(0.4),
-                    const Color(0xFF2FA6A8).withOpacity(0.4),
+                    AppColors.primary.withOpacity(0.4),
                   ],
                 );
               }),

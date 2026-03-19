@@ -137,13 +137,15 @@ class ProfileScreen extends GetView<ProfileController> {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(40.r),
-                  child: Image.asset(
-                    'assets/images/profile_avatar.png',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Icon(Icons.person, size: 40.sp, color: Colors.white);
-                    },
-                  ),
+                  child: controller.userProfileImage.value.isEmpty 
+                    ? Icon(Icons.person, size: 40.sp, color: Colors.white)
+                    : Image.asset(
+                        controller.userProfileImage.value,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(Icons.person, size: 40.sp, color: Colors.white);
+                        },
+                      ),
                 ),
               ),
               Positioned(

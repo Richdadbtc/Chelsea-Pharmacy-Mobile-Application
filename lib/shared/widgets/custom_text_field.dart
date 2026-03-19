@@ -77,7 +77,7 @@ class CustomTextField extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(color: Color(0xFF2FA6A8)),
+              borderSide: const BorderSide(color: AppColors.primary),
             ),
           ),
         ),

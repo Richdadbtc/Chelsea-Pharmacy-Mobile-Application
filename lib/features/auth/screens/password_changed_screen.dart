@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 
@@ -22,7 +23,7 @@ class PasswordChangedScreen extends StatelessWidget {
                 height: 100.h,
                 width: 100.w,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2FA6A8).withOpacity(0.1),
+                  color: AppColors.primary.withOpacity(0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -30,7 +31,7 @@ class PasswordChangedScreen extends StatelessWidget {
                     height: 80.h,
                     width: 80.w,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF2FA6A8),
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -69,7 +70,7 @@ class PasswordChangedScreen extends StatelessWidget {
               CustomButton(
                 text: 'Login',
                 onPressed: () => Get.offAllNamed(AppRoutes.login),
-                gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
+                gradientColors: [const Color(0xFF2B578E), AppColors.primary],
               ),
               SizedBox(height: 24.h),
             ],
