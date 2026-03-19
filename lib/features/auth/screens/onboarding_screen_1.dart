@@ -1,114 +1,156 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:video_player/video_player.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/auth_controller.dart';
 import '../../../routes/app_routes.dart';
 
-class OnboardingScreen1 extends GetView<AuthController> {
+class OnboardingScreen1 extends StatefulWidget {
   const OnboardingScreen1({super.key});
+
+  @override
+  State<OnboardingScreen1> createState() => _OnboardingScreen1State();
+}
+
+class _OnboardingScreen1State extends State<OnboardingScreen1> {
+  late VideoPlayerController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = VideoPlayerController.asset(AppAssets.onboardingVideo)
+      ..initialize().then((_) {
+        _controller.play();
+        _controller.setLooping(true);
+        setState(() {});
+      });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _showGetStartedModal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Get Started',
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              CustomButton(
+                text: 'Create Account',
+                onPressed: () {
+                  Get.back();
+                  Get.toNamed(AppRoutes.signup);
+                },
+                gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
+              ),
+              SizedBox(height: 16.h),
+              CustomButton(
+                text: 'Continue as Guest',
+                onPressed: () {
+                  Get.back();
+                  Get.offAllNamed(AppRoutes.main);
+                },
+                gradientColors: [
+                  Colors.grey.shade400,
+                  Colors.grey.shade600,
+                ],
+              ),
+              SizedBox(height: 16.h),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-          // Background Image
-          Positioned.fill(
-            child: Image.asset(
-              AppAssets.onboarding1,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                color: const Color(0xFF86A8C4),
-              ),
-            ),
-          ),
-          
-          // Skip Button
-          SafeArea(
-            child: Align(
-              alignment: Alignment.topRight,
-              child: Padding(
-                padding: EdgeInsets.only(right: 20.w, top: 10.h),
-                child: TextButton(
-                  onPressed: () => Get.offAllNamed(AppRoutes.login),
-                  style: TextButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20.r),
-                    ),
-                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-                  ),
-                  child: Text(
-                    'Skip',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.dark,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+          // Video Background
+          if (_controller.value.isInitialized)
+            Positioned.fill(
+              child: FittedBox(
+                fit: BoxFit.cover,
+                child: SizedBox(
+                  width: _controller.value.size.width,
+                  height: _controller.value.size.height,
+                  child: VideoPlayer(_controller),
                 ),
               ),
+            )
+          else
+            // Placeholder while loading
+            Positioned.fill(
+              child: Container(color: Colors.black),
+            ),
+          
+          // Dark Overlay
+          Positioned.fill(
+            child: Container(
+              color: Colors.black.withOpacity(0.4),
             ),
           ),
 
-          // Content Card at Bottom
+          // Content at Bottom
           Align(
             alignment: Alignment.bottomCenter,
-            child: Container(
-              width: 354.w,
-              height: 184.h,
-              margin: EdgeInsets.only(bottom: 120.h),
-              padding: EdgeInsets.all(20.w),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 20,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
+            child: Padding(
+              padding: EdgeInsets.all(24.w),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Healthcare made\nsimple',
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      fontSize: 25.sp,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 32.sp,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: Colors.white,
                       height: 1.2,
                     ),
                   ),
                   SizedBox(height: 12.h),
                   Text(
                     'Book in person services or consult a licensed pharmacist online quickly and securely.',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
                       fontSize: 16.sp,
-                      color: Colors.black54,
+                      color: Colors.white70,
                       height: 1.4,
                     ),
                   ),
+                  SizedBox(height: 48.h),
+                  CustomButton(
+                    text: 'Get Started',
+                    onPressed: () => _showGetStartedModal(context),
+                    backgroundImage: AppAssets.mainButton,
+                  ),
+                  SizedBox(height: 40.h),
                 ],
-              ),
-            ),
-          ),
-
-          // Next Button below card
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
-              child: CustomButton(
-                text: 'Next',
-                onPressed: () => Get.toNamed(AppRoutes.onboarding2),
-                backgroundImage: AppAssets.mainButton,
               ),
             ),
           ),

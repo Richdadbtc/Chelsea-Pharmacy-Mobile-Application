@@ -10,7 +10,6 @@ import '../features/auth/bindings/auth_binding.dart';
 import '../features/auth/screens/forgot_password_screen.dart';
 import '../features/auth/screens/login_screen.dart';
 import '../features/auth/screens/onboarding_screen_1.dart';
-import '../features/auth/screens/onboarding_screen_2.dart';
 import '../features/auth/screens/otp_verification_screen.dart';
 import '../features/auth/screens/password_changed_screen.dart';
 import '../features/auth/screens/reset_password_screen.dart';
@@ -50,7 +49,6 @@ import '../features/store/screens/product_detail_screen.dart';
 class AppRoutes {
   static const String splash = '/splash';
   static const String onboarding1 = '/onboarding1';
-  static const String onboarding2 = '/onboarding2';
   static const String login = '/login';
   static const String signup = '/signup';
   static const String otp = '/otp';
@@ -96,11 +94,6 @@ class AppRoutes {
     GetPage(
       name: onboarding1,
       page: () => const OnboardingScreen1(),
-      binding: AuthBinding(),
-    ),
-    GetPage(
-      name: onboarding2,
-      page: () => const OnboardingScreen2(),
       binding: AuthBinding(),
     ),
     GetPage(

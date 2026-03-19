@@ -42,6 +42,7 @@ dependencies:
   icons_plus: ^5.0.0
   google_fonts: ^8.0.2
   flutter_svg: ^2.2.4
+  video_player: ^2.9.2
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,7 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - assets/video/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

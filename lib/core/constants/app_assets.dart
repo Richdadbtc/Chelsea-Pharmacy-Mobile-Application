@@ -2,6 +2,7 @@ class AppAssets {
   // Base paths
   static const String _imagesPath = 'assets/images';
   static const String _iconsPath = 'assets/icons';
+  static const String _videoPath = 'assets/video';
 
   // Images
   static const String logo = '$_imagesPath/Logo-chelsea.svg';
@@ -12,6 +13,9 @@ class AppAssets {
   static const String bannerBg2 = '$_imagesPath/slide_background_3.jpg';
   static const String fluVaccination1 = '$_imagesPath/flu_vaccination_1.png';
   static const String fluVaccination2 = '$_imagesPath/flu_vaccination_2.png';
+  
+  // Video
+  static const String onboardingVideo = '$_videoPath/Video-onbording.mp4';
   
   // Icons
   static const String mainButton = '$_iconsPath/main_button.png';
