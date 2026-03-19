@@ -5,6 +5,7 @@ import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
+import '../../auth/controllers/auth_controller.dart';
 
 class StoreController extends GetxController {
   final isLoading = false.obs;
@@ -351,8 +352,65 @@ class StoreController extends GetxController {
   }
 
   void removeCartItem(int index) {
-    cartItems.removeAt(index);
-    _updateCartCount();
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Remove Item',
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Are you sure you want to remove this item from your cart?',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade600,
+                ),
+              ),
+              SizedBox(height: 32.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Get.back(),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 16.w),
+                  Expanded(
+                    child: CustomButton(
+                      text: 'Remove',
+                      onPressed: () {
+                        cartItems.removeAt(index);
+                        _updateCartCount();
+                        Get.back();
+                      },
+                      backgroundColor: Colors.red,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void selectProduct(Map<String, dynamic> product) {
@@ -466,6 +524,19 @@ class StoreController extends GetxController {
   }
 
   void addToCart() {
+    final authController = Get.find<AuthController>();
+    if (!authController.isLoggedIn.value) {
+      Get.toNamed(AppRoutes.login);
+      Get.snackbar(
+        'Login Required',
+        'Please login to add products to your cart',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.orange,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     if (selectedProduct.value != null) {
       cartItems.add({
         'name': selectedProduct.value!['name'],

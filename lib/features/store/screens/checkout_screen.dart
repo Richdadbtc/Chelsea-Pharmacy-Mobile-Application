@@ -85,26 +85,30 @@ class CheckoutScreen extends GetView<StoreController> {
     return Column(
       children: [
         Container(
-          padding: EdgeInsets.all(8.w),
+          padding: EdgeInsets.all(10.w),
           decoration: BoxDecoration(
             color: isCompleted 
                 ? AppColors.primary 
-                : (isActive ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade50),
+                : (isActive ? AppColors.primary.withOpacity(0.1) : const Color(0xFFF9FAFB)),
             shape: BoxShape.circle,
+            border: isCompleted ? null : Border.all(
+              color: isActive ? AppColors.primary.withOpacity(0.2) : Colors.transparent,
+              width: 1,
+            ),
           ),
           child: Icon(
             icon,
-            color: isCompleted ? Colors.white : (isActive ? AppColors.primary : Colors.grey.shade400),
-            size: 20.sp,
+            color: isCompleted ? Colors.white : (isActive ? AppColors.primary : Colors.grey.shade300),
+            size: 22.sp,
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: 12.h),
         Text(
           label,
           style: TextStyle(
             fontSize: 12.sp,
-            color: isActive ? AppColors.primary : Colors.grey,
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+            color: isActive ? const Color(0xFF1E232C) : Colors.grey.shade400,
+            fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
           ),
         ),
       ],
@@ -114,8 +118,11 @@ class CheckoutScreen extends GetView<StoreController> {
   Widget _buildStepLine({bool isActive = false}) {
     return Container(
       width: 40.w,
-      height: 1,
-      color: isActive ? AppColors.primary : Colors.grey.shade200,
+      height: 2.h,
+      decoration: BoxDecoration(
+        color: isActive ? AppColors.primary : Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(2.r),
+      ),
     );
   }
 

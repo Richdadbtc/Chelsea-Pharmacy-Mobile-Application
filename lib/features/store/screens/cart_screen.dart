@@ -68,6 +68,13 @@ class CartScreen extends GetView<StoreController> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.02),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
           children: [
@@ -75,12 +82,12 @@ class CartScreen extends GetView<StoreController> {
               borderRadius: BorderRadius.circular(12.r),
               child: Image.asset(
                 item['image'],
-                width: 80.w,
-                height: 80.w,
+                width: 85.w,
+                height: 85.w,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => Container(
-                  width: 80.w,
-                  height: 80.w,
+                  width: 85.w,
+                  height: 85.w,
                   color: Colors.grey.shade100,
                   child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
                 ),
@@ -97,7 +104,7 @@ class CartScreen extends GetView<StoreController> {
                       Expanded(
                         child: Text(
                           item['name'],
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 16.sp,
@@ -114,32 +121,50 @@ class CartScreen extends GetView<StoreController> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 4.h),
+                  Text(
+                    'PHARMACY STORE',
+                    style: TextStyle(
+                      fontSize: 10.sp,
+                      color: Colors.grey,
+                      letterSpacing: 0.5,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         '£${item['price']}',
                         style: TextStyle(
-                          fontSize: 16.sp,
+                          fontSize: 18.sp,
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,
                         ),
                       ),
-                      Row(
-                        children: [
-                          _buildQuantityButton(Icons.remove, () => controller.decrementCartItemQuantity(index)),
-                          SizedBox(width: 16.w),
-                          Text(
-                            item['quantity'].toString(),
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.bold,
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF9FAFB),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: Row(
+                          children: [
+                            _buildQuantityButton(Icons.remove, () => controller.decrementCartItemQuantity(index)),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12.w),
+                              child: Text(
+                                item['quantity'].toString(),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 16.w),
-                          _buildQuantityButton(Icons.add, () => controller.incrementCartItemQuantity(index)),
-                        ],
+                            _buildQuantityButton(Icons.add, () => controller.incrementCartItemQuantity(index)),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -155,13 +180,21 @@ class CartScreen extends GetView<StoreController> {
   Widget _buildQuantityButton(IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(6.r),
       child: Container(
-        padding: EdgeInsets.all(6.w),
+        padding: EdgeInsets.all(4.w),
         decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(8.r),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(6.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
-        child: Icon(icon, size: 16.sp, color: AppColors.primary),
+        child: Icon(icon, size: 14.sp, color: AppColors.primary),
       ),
     );
   }

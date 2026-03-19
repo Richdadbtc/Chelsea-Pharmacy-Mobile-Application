@@ -16,18 +16,21 @@ class StoreScreen extends GetView<StoreController> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(),
-            _buildSearchBar(),
-            _buildCategories(),
-            Expanded(
-              child: Obx(() {
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildHeader(),
+              _buildSearchBar(),
+              _buildCategories(),
+              Obx(() {
                 if (controller.filteredProducts.isEmpty) {
-                  return _buildEmptyState();
+                  return SizedBox(
+                    height: 0.5.sh, // Take half the screen height for empty state
+                    child: _buildEmptyState(),
+                  );
                 }
-                return SingleChildScrollView(
+                return Padding(
                   padding: EdgeInsets.symmetric(horizontal: 24.w),
                   child: Column(
                     children: [
@@ -40,8 +43,8 @@ class StoreScreen extends GetView<StoreController> {
                   ),
                 );
               }),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
