@@ -126,16 +126,9 @@ class StoreController extends GetxController {
 
   @override
   void onClose() {
-    searchController.dispose();
-    requestProductNameController.dispose();
-    requestDescriptionController.dispose();
-    discountController.dispose();
-    firstNameController.dispose();
-    lastNameController.dispose();
-    phoneController.dispose();
-    addressController.dispose();
-    cityController.dispose();
-    postcodeController.dispose();
+    // Note: Manual disposal of TextEditingControllers in GetX onClose can cause 
+    // "Used after being disposed" errors during widget tree teardown or hot reload.
+    // GetX handles the lifecycle of the controller instance itself.
     super.onClose();
   }
 

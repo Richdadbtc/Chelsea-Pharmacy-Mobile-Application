@@ -89,7 +89,7 @@ class CheckoutScreen extends GetView<StoreController> {
           decoration: BoxDecoration(
             color: isCompleted 
                 ? AppColors.primary 
-                : (isActive ? AppColors.primary.withValues(alpha: 0.1) : Colors.grey.shade50),
+                : (isActive ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade50),
             shape: BoxShape.circle,
           ),
           child: Icon(
@@ -103,7 +103,7 @@ class CheckoutScreen extends GetView<StoreController> {
           label,
           style: TextStyle(
             fontSize: 12.sp,
-            color: isActive ? const Color(0xFF2FA6A8) : Colors.grey,
+            color: isActive ? AppColors.primary : Colors.grey,
             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -148,7 +148,7 @@ class CheckoutScreen extends GetView<StoreController> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.1),
+                            color: AppColors.primary.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
@@ -460,7 +460,7 @@ class CheckoutScreen extends GetView<StoreController> {
                               Container(
                                 padding: EdgeInsets.all(12.w),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(alpha: 0.1),
+                                  color: AppColors.primary.withOpacity(0.1),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -520,7 +520,7 @@ class CheckoutScreen extends GetView<StoreController> {
             Container(
               padding: EdgeInsets.all(10.w),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.grey.shade50,
+                color: isSelected ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade50,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Icon(
@@ -551,7 +551,7 @@ class CheckoutScreen extends GetView<StoreController> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.1),
+                            color: AppColors.primary.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
@@ -667,7 +667,7 @@ class CheckoutScreen extends GetView<StoreController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

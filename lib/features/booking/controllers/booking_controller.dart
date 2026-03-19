@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
+import '../../../shared/widgets/custom_button.dart';
+import '../../auth/controllers/auth_controller.dart';
 
 class BookingController extends GetxController {
   final isLoading = false.obs;
@@ -34,6 +36,8 @@ class BookingController extends GetxController {
   final selectedConsultationType = ''.obs;
   final selectedDate = Rxn<DateTime>();
   final selectedTime = ''.obs;
+  final isGuestFlow = false.obs;
+  final paymentMethod = ''.obs;
 
   final List<DateTime> availableDates = List.generate(
     14,
@@ -249,8 +253,136 @@ class BookingController extends GetxController {
 
   void selectConsultationType(String type) {
     selectedConsultationType.value = type;
-    Get.back(); // Close bottom sheet
-    Get.toNamed(AppRoutes.bookingDateTime);
+    Get.back(); // Close consultation type bottom sheet
+    
+    final authController = Get.find<AuthController>();
+    
+    if (type == 'Online Video') {
+      if (authController.isLoggedIn.value) {
+        Get.toNamed(AppRoutes.bookingDateTime);
+      } else {
+        Get.toNamed(AppRoutes.login);
+      }
+    } else {
+      // In-Person
+      _showAccountPromptModal();
+    }
+  }
+
+  void _showAccountPromptModal() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Create an account?',
+                    style: TextStyle(
+                      fontSize: 22.sp,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => Get.back(),
+                    child: Container(
+                      padding: EdgeInsets.all(8.w),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(Icons.close, size: 20.sp, color: Colors.black),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                'Get more from Chelsea Pharmacy with a free account.',
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.grey.shade600,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              const Divider(),
+              SizedBox(height: 24.h),
+              Container(
+                padding: EdgeInsets.all(20.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF9FAFB),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Column(
+                  children: [
+                    _buildBenefitItem('Manage appointments easily'),
+                    SizedBox(height: 16.h),
+                    _buildBenefitItem('Access medical records'),
+                    SizedBox(height: 16.h),
+                    _buildBenefitItem('Faster booking next time'),
+                  ],
+                ),
+              ),
+              SizedBox(height: 32.h),
+              CustomButton(
+                text: 'Create account',
+                onPressed: () {
+                  Get.back();
+                  Get.toNamed(AppRoutes.signup);
+                },
+                gradientColors: const [Color(0xFF2B578E), AppColors.primary],
+              ),
+              SizedBox(height: 16.h),
+              Center(
+                child: TextButton(
+                  onPressed: () {
+                    isGuestFlow.value = true;
+                    Get.back();
+                    Get.toNamed(AppRoutes.bookingDateTime);
+                  },
+                  child: Text(
+                    'Continue without account',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 16.h),
+            ],
+          ),
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  Widget _buildBenefitItem(String text) {
+    return Row(
+      children: [
+        Icon(Icons.check_circle_outline, color: AppColors.primary, size: 22.sp),
+        SizedBox(width: 12.w),
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: 16.sp,
+            color: Colors.black,
+          ),
+        ),
+      ],
+    );
   }
 
   void confirmBooking() {
@@ -258,8 +390,12 @@ class BookingController extends GetxController {
   }
 
   void submitBookingDetails() {
-    startBookingTimer();
-    Get.toNamed(AppRoutes.bookingVerification);
+    if (isGuestFlow.value) {
+      startBookingTimer();
+      Get.toNamed(AppRoutes.bookingVerification);
+    } else {
+      Get.toNamed(AppRoutes.bookingSummary);
+    }
   }
 
   void startBookingTimer() {
@@ -296,6 +432,7 @@ class BookingController extends GetxController {
   }
 
   void showPaymentTypeSelection() {
+    final isInPerson = selectedConsultationType.value == 'In-Person';
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
@@ -333,21 +470,23 @@ class BookingController extends GetxController {
             SizedBox(height: 32.h),
             _buildSelectionOption(
               icon: Icons.credit_card_outlined,
-              iconColor: const Color(0xFF2FA6A8),
+              iconColor: AppColors.primary,
               iconBgColor: const Color(0xFFE7F6F6),
               title: 'Pay Now',
               subtitle: 'Pay with your card',
               onTap: () => processPayment('Pay Now'),
             ),
-            SizedBox(height: 16.h),
-            _buildSelectionOption(
-              icon: Icons.store_outlined,
-              iconColor: AppColors.primary,
-              iconBgColor: const Color(0xFFE7F6F6),
-              title: 'Pay at Pharmacy',
-              subtitle: 'Visit our store',
-              onTap: () => processPayment('Pay at Pharmacy'),
-            ),
+            if (isInPerson) ...[
+              SizedBox(height: 16.h),
+              _buildSelectionOption(
+                icon: Icons.store_outlined,
+                iconColor: AppColors.primary,
+                iconBgColor: const Color(0xFFE7F6F6),
+                title: 'Pay at Pharmacy',
+                subtitle: 'Visit our store',
+                onTap: () => processPayment('Pay at Pharmacy'),
+              ),
+            ],
             SizedBox(height: 24.h),
           ],
         ),
@@ -357,6 +496,7 @@ class BookingController extends GetxController {
   }
 
   void processPayment(String method) {
+    paymentMethod.value = method;
     Get.back(); // Close bottom sheet
     isLoading.value = true;
     Future.delayed(const Duration(seconds: 2), () {

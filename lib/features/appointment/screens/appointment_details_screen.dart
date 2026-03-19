@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/appointment_controller.dart';
 
@@ -98,7 +99,7 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
       decoration: BoxDecoration(
         color: const Color(0xFFE7F6F6),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: const Color(0xFF2FA6A8).withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.primary.withOpacity(0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,7 +109,7 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.bold,
-              color: const Color(0xFF2FA6A8),
+              color: AppColors.primary,
             ),
           ),
           SizedBox(height: 12.h),

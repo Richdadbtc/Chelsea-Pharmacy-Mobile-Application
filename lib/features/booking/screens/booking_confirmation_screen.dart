@@ -28,7 +28,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
                     width: 100.w,
                     height: 100.w,
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.1),
+                      color: AppColors.primary.withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
                     child: Center(
@@ -79,6 +79,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
   }
 
   Widget _buildDetailsCard(BuildContext context) {
+    final isInPerson = controller.selectedConsultationType.value == 'In-Person';
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
@@ -87,7 +88,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: Colors.black.withOpacity(0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -96,36 +97,38 @@ class BookingConfirmationScreen extends GetView<BookingController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // QR Code Section
-          Container(
-            padding: EdgeInsets.all(16.w),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Colors.grey.shade200,
-                width: 1,
-                style: BorderStyle.solid, // Simplified for now, would use a custom painter for dashed
+          // QR Code Section (Only for In-Person)
+          if (isInPerson) ...[
+            Container(
+              padding: EdgeInsets.all(16.w),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Colors.grey.shade200,
+                  width: 1,
+                  style: BorderStyle.solid,
+                ),
+                borderRadius: BorderRadius.circular(16.r),
               ),
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: Column(
-              children: [
-                Icon(
-                  Icons.qr_code_2_rounded,
-                  size: 120.sp,
-                  color: AppColors.primary,
-                ),
-                SizedBox(height: 8.h),
-                Text(
-                  'Scan at reception',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: Colors.grey,
+              child: Column(
+                children: [
+                  Icon(
+                    Icons.qr_code_2_rounded,
+                    size: 120.sp,
+                    color: AppColors.primary,
                   ),
-                ),
-              ],
+                  SizedBox(height: 8.h),
+                  Text(
+                    'Scan at reception',
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          SizedBox(height: 24.h),
+            SizedBox(height: 24.h),
+          ],
           // Booking Code Section
           Container(
             padding: EdgeInsets.all(16.w),
@@ -256,7 +259,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

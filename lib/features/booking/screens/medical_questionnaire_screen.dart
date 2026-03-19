@@ -79,7 +79,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.05),
+        color: AppColors.primary.withOpacity(0.05),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -111,7 +111,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: Colors.black.withOpacity(0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -223,7 +223,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 decoration: BoxDecoration(
-                  color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.grey.shade50,
+                  color: isSelected ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade50,
                   borderRadius: BorderRadius.circular(20.r),
                   border: Border.all(
                     color: isSelected ? AppColors.primary : Colors.transparent,
@@ -263,7 +263,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
         child: Obx(() {
           final isTyping = controller.isTyping.value;
           return CustomButton(
-            text: 'Book a Service',
+            text: 'Next',
             onPressed: controller.submitQuestionnaire,
             backgroundImage: isTyping ? AppAssets.mainButton : null,
             gradientColors: isTyping ? null : const [

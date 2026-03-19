@@ -9,6 +9,7 @@ class AuthController extends GetxController {
   final isLoading = false.obs;
   final isTyping = false.obs;
   final isTermsAccepted = false.obs;
+  final isLoggedIn = false.obs;
   final countdown = 52.obs;
   final showNewPassword = false.obs;
   final showConfirmPassword = false.obs;

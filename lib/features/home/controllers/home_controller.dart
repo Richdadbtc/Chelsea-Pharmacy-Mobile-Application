@@ -142,7 +142,9 @@ class HomeController extends GetxController {
   @override
   void onClose() {
     _bannerTimer?.cancel();
-    searchController.dispose();
+    // Note: Manual disposal of TextEditingControllers in GetX onClose can cause 
+    // "Used after being disposed" errors during widget tree teardown or hot reload.
+    // GetX handles the lifecycle of the controller instance itself.
     pageController.dispose();
     super.onClose();
   }

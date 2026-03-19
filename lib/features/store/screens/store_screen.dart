@@ -118,7 +118,7 @@ class StoreScreen extends GetView<StoreController> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withOpacity(0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -260,7 +260,7 @@ class StoreScreen extends GetView<StoreController> {
           end: Alignment.bottomRight,
           colors: [
             Color(0xFF2E5B9A),
-            Color(0xFF2FA6A8),
+            AppColors.primary,
           ],
         ),
       ),
@@ -283,7 +283,7 @@ class StoreScreen extends GetView<StoreController> {
                 Text(
                   'Browse treatments or request a product directly from our pharmacy team.',
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.8),
+                    color: Colors.white.withOpacity(0.8),
                     fontSize: 12.sp,
                     height: 1.4,
                   ),
@@ -301,7 +301,7 @@ class StoreScreen extends GetView<StoreController> {
               width: 80.w,
               height: 80.w,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
+                color: Colors.white.withOpacity(0.2),
                 shape: BoxShape.circle,
               ),
               child: SvgPicture.asset(
