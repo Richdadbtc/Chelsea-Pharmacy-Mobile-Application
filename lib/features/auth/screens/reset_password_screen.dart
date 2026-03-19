@@ -116,8 +116,8 @@ class ResetPasswordScreen extends GetView<AuthController> {
                 final isLoading = controller.isLoading.value;
                 final isTyping = controller.isTyping.value;
                 return CustomButton(
-                  text: 'Reset Password',
-                  onPressed: () => Get.toNamed(AppRoutes.passwordChanged),
+                  text: 'Update Password',
+                  onPressed: controller.completeAccountCreation,
                   isLoading: isLoading,
                   backgroundImage: isTyping ? AppAssets.mainButton : null,
                   gradientColors: isTyping ? null : [

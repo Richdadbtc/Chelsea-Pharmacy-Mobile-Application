@@ -6,7 +6,8 @@ import '../../../shared/widgets/custom_button.dart';
 import '../../../routes/app_routes.dart';
 
 class AccountCreatedModal extends StatelessWidget {
-  const AccountCreatedModal({super.key});
+  final bool isReset;
+  const AccountCreatedModal({super.key, this.isReset = false});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +48,7 @@ class AccountCreatedModal extends StatelessWidget {
             
             // Title
             Text(
-              'Account Created!',
+              isReset ? 'Password Updated!' : 'Account Created!',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
@@ -58,7 +59,9 @@ class AccountCreatedModal extends StatelessWidget {
             
             // Description
             Text(
-              'Your account has been successfully created and verified.',
+              isReset 
+                ? 'Your password has been successfully reset. Please login with your new password.'
+                : 'Your account has been successfully created and verified.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontSize: 14.sp,
@@ -70,11 +73,11 @@ class AccountCreatedModal extends StatelessWidget {
             
             // Done Button
             CustomButton(
-              text: 'Done',
-              onPressed: () => Get.offAllNamed(AppRoutes.main),
+              text: isReset ? 'Go to Login' : 'Go to Home',
+              onPressed: () => Get.offAllNamed(isReset ? AppRoutes.login : AppRoutes.main),
               gradientColors: const [
-                Color(0xFF86A8C4),
-                Color(0xFFA1D1D2),
+                Color(0xFF2B578E),
+                AppColors.primary,
               ],
             ),
           ],
@@ -85,9 +88,9 @@ class AccountCreatedModal extends StatelessWidget {
 }
 
 // Helper function to show the modal
-void showAccountCreatedModal() {
+void showAccountCreatedModal({bool isReset = false}) {
   Get.dialog(
-    const AccountCreatedModal(),
+    AccountCreatedModal(isReset: isReset),
     barrierDismissible: false,
   );
 }

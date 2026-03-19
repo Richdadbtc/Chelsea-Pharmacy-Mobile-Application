@@ -98,15 +98,6 @@ class AuthController extends GetxController {
     Get.offNamed(AppRoutes.onboarding1);
   }
 
-  void login() {
-    isLoading.value = true;
-    // Simulate login
-    Future.delayed(const Duration(seconds: 2), () {
-      isLoading.value = false;
-      Get.offAllNamed(AppRoutes.main);
-    });
-  }
-
   void signup() {
     if (!isTermsAccepted.value) {
       Get.snackbar(
@@ -118,8 +109,20 @@ class AuthController extends GetxController {
       );
       return;
     }
+    
+    if (emailController.text.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter your email address',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     isLoading.value = true;
-    // Simulate signup
+    // Simulate sending OTP to email
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
       startTimer(); // Start OTP timer
@@ -128,26 +131,111 @@ class AuthController extends GetxController {
   }
 
   void verifyOTP() {
+    if (otpController.text.isEmpty || otpController.text.length < 4) {
+      Get.snackbar(
+        'Error',
+        'Please enter a valid verification code',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     isLoading.value = true;
     // Simulate OTP verification
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
       
-      // If we are in the forgot password flow, go to reset password
-      // Otherwise (signup flow), show account created modal
-      if (Get.previousRoute == AppRoutes.forgotPassword) {
-        Get.toNamed(AppRoutes.resetPassword);
+      // If we are in the forgot password flow OR signup flow, go to reset/create password
+      Get.toNamed(AppRoutes.resetPassword);
+    });
+  }
+
+  void completeAccountCreation() {
+    if (newPasswordController.text.isEmpty || confirmPasswordController.text.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter and confirm your password',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
+    if (newPasswordController.text != confirmPasswordController.text) {
+      Get.snackbar(
+        'Error',
+        'Passwords do not match',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
+    isLoading.value = true;
+    // Simulate account creation or password reset
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      
+      // Determine if this was a password reset or account creation
+      bool isReset = forgotEmailController.text.isNotEmpty;
+      showAccountCreatedModal(isReset: isReset);
+    });
+  }
+
+  void login() {
+    if (emailController.text.isEmpty || passwordController.text.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter both email and password',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
+    isLoading.value = true;
+    // Simulate login
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      
+      // Basic simulation of "wrong" password
+      if (passwordController.text == "error") {
+        Get.snackbar(
+          'Login Failed',
+          'Invalid email or password. Please try again.',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       } else {
-        showAccountCreatedModal();
+        Get.offAllNamed(AppRoutes.main);
       }
     });
   }
 
   void forgotPassword() {
+    if (forgotEmailController.text.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter your email address',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     isLoading.value = true;
     Future.delayed(const Duration(seconds: 1), () {
       isLoading.value = false;
       startTimer();
+      // Use the forgotEmailController email for the OTP screen context if needed
+      emailController.text = forgotEmailController.text;
       Get.toNamed(AppRoutes.otp);
     });
   }
