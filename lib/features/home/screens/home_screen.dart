@@ -261,48 +261,117 @@ class HomeScreen extends GetView<HomeController> {
   }
 
   Widget _buildCategories() {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.h),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Row(
-          children: controller.categories.map((category) {
-            return Obx(() {
-              final isSelected = controller.selectedCategory.value == category;
-              return Padding(
-                padding: EdgeInsets.only(right: 12.w),
-                child: InkWell(
-                  onTap: () => controller.selectedCategory.value = category,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-                    decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Colors.white,
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(
-                        color: isSelected ? AppColors.primary : Colors.grey.shade100,
-                      ),
-                      boxShadow: isSelected ? null : [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.03),
-                          blurRadius: 5,
-                          offset: const Offset(0, 2),
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 8.h),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Row(
+              children: controller.categories.map((category) {
+                return Obx(() {
+                  final isSelected = controller.selectedCategory.value == category;
+                  return Padding(
+                    padding: EdgeInsets.only(right: 12.w),
+                    child: InkWell(
+                      onTap: () => controller.selectedCategory.value = category,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                        decoration: BoxDecoration(
+                          color: isSelected ? AppColors.primary : Colors.white,
+                          borderRadius: BorderRadius.circular(20.r),
+                          border: Border.all(
+                            color: isSelected ? AppColors.primary : Colors.grey.shade100,
+                          ),
+                          boxShadow: isSelected ? null : [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.03),
+                              blurRadius: 5,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Text(
-                      category,
-                      style: TextStyle(
-                        color: isSelected ? Colors.white : Colors.grey.shade600,
-                        fontSize: 14.sp,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                        child: Text(
+                          category,
+                          style: TextStyle(
+                            color: isSelected ? Colors.white : Colors.grey.shade600,
+                            fontSize: 14.sp,
+                            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  );
+                });
+              }).toList(),
+            ),
+          ),
+        ),
+        _buildPrescriptionBanner(),
+      ],
+    );
+  }
+
+  Widget _buildPrescriptionBanner() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+      child: InkWell(
+        onTap: () => Get.toNamed(AppRoutes.prescription),
+        borderRadius: BorderRadius.circular(16.r),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(20.w),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF2B578E), AppColors.primary],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(16.r),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withOpacity(0.2),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Upload Prescription',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      'NHS or Private prescriptions',
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.8),
+                        fontSize: 12.sp,
+                      ),
+                    ),
+                  ],
                 ),
-              );
-            });
-          }).toList(),
+              ),
+              Container(
+                padding: EdgeInsets.all(8.w),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.cloud_upload_outlined, color: Colors.white, size: 24.sp),
+              ),
+            ],
+          ),
         ),
       ),
     );
