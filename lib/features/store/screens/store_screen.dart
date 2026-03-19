@@ -78,10 +78,6 @@ class StoreScreen extends GetView<StoreController> {
             CustomButton(
               text: 'Request this product',
               onPressed: () => Get.toNamed(AppRoutes.requestProduct),
-              gradientColors: const [
-                Color(0xFF2B578E),
-                AppColors.primary,
-              ],
               width: 250.w,
             ),
           ],

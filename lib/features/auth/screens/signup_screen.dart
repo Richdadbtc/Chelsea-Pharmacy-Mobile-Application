@@ -165,11 +165,7 @@ class SignupScreen extends GetView<AuthController> {
                     return CustomButton(
                       text: 'Create Account',
                       onPressed: controller.signup,
-                      backgroundImage: isTyping ? AppAssets.mainButton : null,
-                      gradientColors: isTyping ? null : [
-                        const Color(0xFF2B578E).withOpacity(0.4),
-                        AppColors.primary.withOpacity(0.4),
-                      ],
+                      isActive: isTyping,
                     );
                   }),
                   

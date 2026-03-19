@@ -91,11 +91,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
                     return CustomButton(
                       text: 'Verify Code',
                       onPressed: controller.verifyOTP,
-                      backgroundImage: isTyping ? AppAssets.mainButton : null,
-                      gradientColors: isTyping ? null : [
-                        const Color(0xFF2B578E).withOpacity(0.4),
-                        AppColors.primary.withOpacity(0.4),
-                      ],
+                      isActive: isTyping,
                     );
                   }),
                   SizedBox(height: 20.h),

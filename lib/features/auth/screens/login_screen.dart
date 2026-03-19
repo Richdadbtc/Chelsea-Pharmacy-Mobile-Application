@@ -102,11 +102,7 @@ class LoginScreen extends GetView<AuthController> {
                     return CustomButton(
                       text: 'Sign In',
                       onPressed: controller.login,
-                      backgroundImage: isTyping ? AppAssets.mainButton : null,
-                      gradientColors: isTyping ? null : const [
-                        Color(0xFF86A8C4),
-                        Color(0xFFA1D1D2),
-                      ],
+                      isActive: isTyping,
                     );
                   }),
                   

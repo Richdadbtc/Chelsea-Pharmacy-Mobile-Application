@@ -58,17 +58,25 @@ class BookingController extends GetxController {
     conditionsController.addListener(_updateTypingStatus);
     medicationsController.addListener(_updateTypingStatus);
     allergiesController.addListener(_updateTypingStatus);
+    reactionController.addListener(_updateTypingStatus);
     
     fullNameController.addListener(_updateTypingStatus);
     bookingEmailController.addListener(_updateTypingStatus);
     bookingPhoneController.addListener(_updateTypingStatus);
     bookingDobController.addListener(_updateTypingStatus);
     bookingOtpController.addListener(_updateTypingStatus);
+
+    // Also listen to Rx variables that affect the questionnaire's completion status
+    ever(hasAllergies, (_) => _updateTypingStatus());
+    ever(unwellDuration, (_) => _updateTypingStatus());
+    ever(isPregnant, (_) => _updateTypingStatus());
   }
 
   @override
   void onClose() {
     _bookingTimer?.cancel();
+    // Manual disposal not needed for GetX-managed TextEditingControllers as per project rule 
+    // to avoid "used after being disposed" errors during hot reload/navigation.
     super.onClose();
   }
 
@@ -76,11 +84,15 @@ class BookingController extends GetxController {
     isTyping.value = conditionsController.text.isNotEmpty ||
                     medicationsController.text.isNotEmpty ||
                     allergiesController.text.isNotEmpty ||
+                    reactionController.text.isNotEmpty ||
                     fullNameController.text.isNotEmpty ||
                     bookingEmailController.text.isNotEmpty ||
                     bookingPhoneController.text.isNotEmpty ||
                     bookingDobController.text.isNotEmpty ||
-                    bookingOtpController.text.isNotEmpty;
+                    bookingOtpController.text.isNotEmpty ||
+                    hasAllergies.value != null ||
+                    unwellDuration.value.isNotEmpty ||
+                    isPregnant.value != null;
   }
 
   final List<Map<String, dynamic>> services = [

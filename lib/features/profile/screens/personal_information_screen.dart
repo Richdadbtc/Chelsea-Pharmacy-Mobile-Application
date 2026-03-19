@@ -90,14 +90,10 @@ class PersonalInformationScreen extends GetView<ProfileController> {
                 final isTyping = controller.isTyping.value;
                 return CustomButton(
                   text: 'Save Changes',
-                  onPressed: () {
-                    Get.back();
-                  },
-                  backgroundImage: isTyping ? AppAssets.mainButton : null,
-                  gradientColors: isTyping ? null : const [
-                    Color(0xFF86A8C4),
-                    Color(0xFFA1D1D2),
-                  ],
+                   onPressed: () {
+                     Get.back();
+                   },
+                   isActive: isTyping,
                 );
               }),
             ),

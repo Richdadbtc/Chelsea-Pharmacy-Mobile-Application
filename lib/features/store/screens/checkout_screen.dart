@@ -698,7 +698,6 @@ class CheckoutScreen extends GetView<StoreController> {
             Obx(() => CustomButton(
               text: 'Pay £${controller.total.toStringAsFixed(2)}',
               onPressed: controller.completeOrder,
-              backgroundImage: AppAssets.mainButton,
             )),
           ],
         ),

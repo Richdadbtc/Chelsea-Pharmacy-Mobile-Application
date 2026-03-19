@@ -100,16 +100,12 @@ class PasswordScreen extends GetView<ProfileController> {
               child: Obx(() {
                 final isTyping = controller.isPasswordTyping.value;
                 return CustomButton(
-                  text: 'Update Password',
-                  onPressed: () {
-                    Get.back();
-                  },
-                  backgroundImage: isTyping ? AppAssets.mainButton : null,
-                  gradientColors: isTyping ? null : [
-                    const Color(0xFF2B578E).withOpacity(0.4),
-                    const Color(0xFF2FA6A8).withOpacity(0.4),
-                  ],
-                );
+                      text: 'Update Password',
+                      onPressed: () {
+                        Get.back();
+                      },
+                      isActive: isTyping,
+                    );
               }),
             ),
           ],

@@ -137,18 +137,10 @@ class BookingDetailsScreen extends GetView<BookingController> {
         top: false,
         child: Obx(() {
           final isTyping = controller.isTyping.value;
-          final isLoading = controller.isLoading.value;
           return CustomButton(
-            text: 'Proceed',
-            onPressed: isTyping ? controller.submitBookingDetails : () {},
-            isLoading: isLoading,
-            backgroundImage: isTyping ? AppAssets.mainButton : null,
-            gradientColors: isTyping
-                ? null
-                : const [
-                    Color(0xFF86A8C4),
-                    Color(0xFFA1D1D2),
-                  ],
+            text: 'Submit',
+            onPressed: controller.submitBookingDetails,
+            isActive: isTyping,
           );
         }),
       ),

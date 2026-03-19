@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../core/constants/app_assets.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
   final bool isLoading;
+  final bool isActive;
   final Color? backgroundColor;
   final List<Color>? gradientColors;
   final String? backgroundImage;
@@ -18,6 +20,7 @@ class CustomButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.isLoading = false,
+    this.isActive = true,
     this.backgroundColor,
     this.gradientColors,
     this.backgroundImage,
@@ -29,19 +32,32 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Determine the effective background
+    String? effectiveBackgroundImage = backgroundImage;
+    List<Color>? effectiveGradientColors = gradientColors;
+    
+    // Default logic based on isActive
+    if (backgroundImage == null && gradientColors == null && backgroundColor == null) {
+      if (isActive) {
+        effectiveBackgroundImage = AppAssets.mainButton;
+      } else {
+        effectiveGradientColors = const [Color(0xFF86A8C4), Color(0xFFA1D1D2)];
+      }
+    }
+
     return GestureDetector(
-      onTap: isLoading ? null : onPressed,
+      onTap: (isLoading || !isActive) ? null : onPressed,
       child: Container(
         width: width ?? double.infinity,
         height: height ?? 55.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
-          // Always set a fallback color or gradient
-          gradient: backgroundImage != null 
+          // Gradient or background image
+          gradient: effectiveBackgroundImage != null 
               ? null 
-              : (gradientColors != null
+              : (effectiveGradientColors != null
                   ? LinearGradient(
-                      colors: gradientColors!,
+                      colors: effectiveGradientColors,
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                     )
@@ -52,11 +68,11 @@ class CustomButton extends StatelessWidget {
                           end: Alignment.centerRight,
                         )
                       : null)),
-          color: gradientColors == null && backgroundColor != null ? backgroundColor : null,
+          color: effectiveGradientColors == null && backgroundColor != null ? backgroundColor : null,
           // Image on top of the background color/gradient
-          image: backgroundImage != null
+          image: effectiveBackgroundImage != null
               ? DecorationImage(
-                  image: AssetImage(backgroundImage!),
+                  image: AssetImage(effectiveBackgroundImage),
                   fit: BoxFit.fill,
                 )
               : null,

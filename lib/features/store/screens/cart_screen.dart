@@ -276,7 +276,6 @@ class CartScreen extends GetView<StoreController> {
             CustomButton(
               text: 'Continue to Payment',
               onPressed: controller.proceedToCheckout,
-              backgroundImage: AppAssets.mainButton,
             ),
           ],
         ),

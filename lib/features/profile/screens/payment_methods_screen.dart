@@ -179,16 +179,11 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
               ),
               SizedBox(height: 32.h),
               Obx(() => CustomButton(
-                text: 'Add Card',
+                text: 'Add Payment Method',
                 onPressed: () {
-                  // Add logic to save card in controller
                   Get.back();
                 },
-                backgroundImage: isTyping.value ? AppAssets.mainButton : null,
-                gradientColors: isTyping.value ? null : const [
-                  Color(0xFF86A8C4),
-                  Color(0xFFA1D1D2),
-                ],
+                isActive: isTyping.value,
               )),
               SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
             ],

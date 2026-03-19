@@ -250,7 +250,6 @@ class ProductDetailScreen extends GetView<StoreController> {
               ),
               text: 'Add to cart - £${product['price'].toStringAsFixed(2)}',
               onPressed: controller.addToCart,
-              backgroundImage: AppAssets.mainButton,
             ),
           ],
         ),

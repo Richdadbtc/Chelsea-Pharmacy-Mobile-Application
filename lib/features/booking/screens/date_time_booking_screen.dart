@@ -113,7 +113,7 @@ class DateTimeBookingScreen extends GetView<BookingController> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.02),
+                        color: Colors.black.withOpacity(0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -212,36 +212,36 @@ class DateTimeBookingScreen extends GetView<BookingController> {
           borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Appointment Type',
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: Colors.grey,
-              ),
-            ),
-            SizedBox(height: 8.h),
-            Obx(() => Text(
-              '${controller.selectedConsultationType.value} Consultation',
-              style: TextStyle(
-                fontSize: 16.sp,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF1E232C),
-              ),
-            )),
-          ],
-        ),
+            color: Colors.black.withOpacity(0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-    );
-  }
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Appointment Type',
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey,
+            ),
+          ),
+          SizedBox(height: 8.h),
+          Obx(() => Text(
+            '${controller.selectedConsultationType.value} Consultation',
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1E232C),
+            ),
+          )),
+        ],
+      ),
+    ),
+  );
+}
 
   Widget _buildBottomAction() {
     return Container(
@@ -250,7 +250,7 @@ class DateTimeBookingScreen extends GetView<BookingController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -262,9 +262,8 @@ class DateTimeBookingScreen extends GetView<BookingController> {
           final isEnabled = controller.selectedDate.value != null && controller.selectedTime.value.isNotEmpty;
           return CustomButton(
             text: 'Continue',
-            onPressed: isEnabled ? controller.confirmBooking : () {},
-            backgroundImage: isEnabled ? AppAssets.mainButton : null,
-            backgroundColor: isEnabled ? null : Colors.grey.shade400,
+            onPressed: controller.confirmBooking,
+            isActive: isEnabled,
           );
         }),
       ),

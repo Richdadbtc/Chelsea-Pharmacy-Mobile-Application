@@ -89,15 +89,10 @@ class ForgotPasswordScreen extends GetView<AuthController> {
                 final isLoading = controller.isLoading.value;
                 final isTyping = controller.isTyping.value;
                 return CustomButton(
-                  text: 'Send Code',
-                  onPressed: controller.forgotPassword,
-                  isLoading: isLoading,
-                  backgroundImage: isTyping ? AppAssets.mainButton : null,
-                  gradientColors: isTyping ? null : [
-                    const Color(0xFF2B578E).withOpacity(0.4),
-                    AppColors.primary.withOpacity(0.4),
-                  ],
-                );
+                      text: 'Send Code',
+                      onPressed: controller.forgotPassword,
+                      isActive: isTyping,
+                    );
               }),
               SizedBox(height: 20.h),
               GestureDetector(

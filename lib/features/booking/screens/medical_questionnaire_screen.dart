@@ -265,11 +265,7 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
           return CustomButton(
             text: 'Next',
             onPressed: controller.submitQuestionnaire,
-            backgroundImage: isTyping ? AppAssets.mainButton : null,
-            gradientColors: isTyping ? null : const [
-              Color(0xFF86A8C4),
-              Color(0xFFA1D1D2),
-            ],
+            isActive: isTyping,
           );
         }),
       ),

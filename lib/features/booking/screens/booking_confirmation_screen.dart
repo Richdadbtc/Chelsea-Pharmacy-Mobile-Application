@@ -273,7 +273,6 @@ class BookingConfirmationScreen extends GetView<BookingController> {
             CustomButton(
               text: 'Back to Home',
               onPressed: () => Get.offAllNamed(AppRoutes.main),
-              backgroundImage: AppAssets.mainButton,
             ),
             SizedBox(height: 16.h),
             TextButton(

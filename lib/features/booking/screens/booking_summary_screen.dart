@@ -59,7 +59,6 @@ class BookingSummaryScreen extends GetView<BookingController> {
                         color: AppColors.primary,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
-                        decoration: TextDecoration.underline,
                       ),
                     ),
                   ),
@@ -82,7 +81,7 @@ class BookingSummaryScreen extends GetView<BookingController> {
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: Colors.black.withOpacity(0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -169,7 +168,7 @@ class BookingSummaryScreen extends GetView<BookingController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -180,7 +179,6 @@ class BookingSummaryScreen extends GetView<BookingController> {
         child: CustomButton(
           text: 'Book a Service',
           onPressed: controller.showPaymentTypeSelection,
-          backgroundImage: AppAssets.mainButton,
         ),
       ),
     );
