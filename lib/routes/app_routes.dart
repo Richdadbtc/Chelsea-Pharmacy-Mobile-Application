@@ -45,6 +45,8 @@ import '../features/store/screens/cart_screen.dart';
 import '../features/store/screens/checkout_screen.dart';
 import '../features/store/screens/order_confirmation_screen.dart';
 import '../features/store/screens/product_detail_screen.dart';
+import '../features/store/screens/request_product_screen.dart';
+import '../features/store/screens/store_screen.dart';
 
 class AppRoutes {
   static const String splash = '/splash';
@@ -75,6 +77,7 @@ class AppRoutes {
   static const String cart = '/cart';
   static const String checkout = '/checkout';
   static const String orderConfirmation = '/order-confirmation';
+  static const String requestProduct = '/request-product';
   static const String profile = '/profile';
   static const String personalInfo = '/personal-info';
   static const String addresses = '/addresses';
@@ -276,6 +279,11 @@ class AppRoutes {
     GetPage(
       name: orderConfirmation,
       page: () => const OrderConfirmationScreen(),
+      binding: StoreBinding(),
+    ),
+    GetPage(
+      name: requestProduct,
+      page: () => const RequestProductScreen(),
       binding: StoreBinding(),
     ),
   ];

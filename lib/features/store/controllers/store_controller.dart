@@ -11,6 +11,51 @@ class StoreController extends GetxController {
   final cartCount = 0.obs;
   final selectedCategory = 'All'.obs;
 
+  // Search State
+  final searchQuery = ''.obs;
+  late TextEditingController searchController;
+  final filteredProducts = <Map<String, dynamic>>[].obs;
+
+  // Mock Products
+  final List<Map<String, dynamic>> allProducts = [
+    {
+      'id': '1',
+      'name': 'Panadol Advance 500mg',
+      'category': 'Pain Relief',
+      'price': 4.99,
+      'image': AppAssets.fluVaccination1,
+      'description': 'Effective pain relief for headaches and more.',
+    },
+    {
+      'id': '2',
+      'name': 'Vitamin C 1000mg',
+      'category': 'Vitamins',
+      'price': 8.50,
+      'image': AppAssets.fluVaccination2,
+      'description': 'Support your immune system with Vitamin C.',
+    },
+    {
+      'id': '3',
+      'name': 'Clarityn Allergy Relief',
+      'category': 'Allergy',
+      'price': 6.99,
+      'image': AppAssets.fluVaccination1,
+      'description': 'Fast relief from hayfever and allergy symptoms.',
+    },
+  ];
+
+  final List<String> categories = [
+    'All',
+    'Pain Relief',
+    'Vitamins',
+    'Allergy',
+    'Wellness',
+  ];
+
+  // Request Product State
+  final requestProductNameController = TextEditingController();
+  final requestDescriptionController = TextEditingController();
+
   // Product Detail State
   final selectedProduct = Rxn<Map<String, dynamic>>();
   final quantity = 1.obs;
@@ -44,6 +89,17 @@ class StoreController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    searchController = TextEditingController();
+    
+    // Initial products
+    filteredProducts.assignAll(allProducts);
+
+    // Search listener
+    searchController.addListener(() {
+      searchQuery.value = searchController.text;
+      _filterProducts();
+    });
+
     // Initialize with more items for the UI demo as seen in the image
     cartItems.addAll([
       {
@@ -70,7 +126,70 @@ class StoreController extends GetxController {
 
   @override
   void onClose() {
+    searchController.dispose();
+    requestProductNameController.dispose();
+    requestDescriptionController.dispose();
+    discountController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
+    phoneController.dispose();
+    addressController.dispose();
+    cityController.dispose();
+    postcodeController.dispose();
     super.onClose();
+  }
+
+  void _filterProducts() {
+    final query = searchQuery.value.toLowerCase();
+    final category = selectedCategory.value;
+
+    filteredProducts.assignAll(allProducts.where((product) {
+      final matchesQuery = product['name'].toString().toLowerCase().contains(query);
+      final matchesCategory = category == 'All' || product['category'] == category;
+      return matchesQuery && matchesCategory;
+    }).toList());
+  }
+
+  void setCategory(String category) {
+    selectedCategory.value = category;
+    _filterProducts();
+  }
+
+  void clearSearch() {
+    searchController.clear();
+  }
+
+  void submitProductRequest() {
+    if (requestProductNameController.text.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter a product name',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+
+    isLoading.value = true;
+    // Simulate API call
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      Get.back(); // Close Request screen
+      
+      // Show success modal or snackbar
+      Get.snackbar(
+        'Success',
+        'Your product request has been submitted successfully!',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.primary,
+        colorText: Colors.white,
+      );
+      
+      // Clear controllers
+      requestProductNameController.clear();
+      requestDescriptionController.clear();
+    });
   }
 
   double get subtotal => cartItems.fold(0, (sum, item) => sum + (item['price'] * item['quantity']));
@@ -242,59 +361,6 @@ class StoreController extends GetxController {
     cartItems.removeAt(index);
     _updateCartCount();
   }
-
-  final List<String> categories = [
-    'All',
-    'Pain Relief',
-    'Vitamins',
-    'Allergy',
-    'Wellness',
-  ];
-
-  final List<Map<String, dynamic>> products = [
-    {
-      'name': 'Paracetamol 500mg Tablets',
-      'category': 'VACCINATIONS',
-      'price': 3.99,
-      'image': AppAssets.fluVaccination1,
-      'details': 'Effective pain relief for headaches, toothaches, and fever reduction.',
-      'howToUse': 'Take 1-2 tablets every 4-6 hours as needed. Do not exceed 8 tablets in 24 hours.',
-      'safetyInfo': 'Do not take with other paracetamol-containing products. Consult a doctor if symptoms persist.',
-    },
-    {
-      'name': 'Ibuprofen 400mg Tablets',
-      'category': 'PAIN RELIEF',
-      'price': 3.99,
-      'image': AppAssets.fluVaccination2,
-      'details': 'Effective pain relief for headaches, toothaches, and fever reduction.',
-      'howToUse': 'Take 1-2 tablets every 4-6 hours as needed. Do not exceed 8 tablets in 24 hours.',
-      'safetyInfo': 'Do not take with other paracetamol-containing products. Consult a doctor if symptoms persist.',
-    },
-    {
-      'name': 'Paracetamol 500mg Tablets',
-      'category': 'PAIN RELIEF',
-      'price': 234.0,
-      'image': AppAssets.onboarding1,
-    },
-    {
-      'name': 'Paracetamol 500mg Tablets',
-      'category': 'PAIN RELIEF',
-      'price': 234.0,
-      'image': AppAssets.onboarding2,
-    },
-    {
-      'name': 'Paracetamol 500mg Tablets',
-      'category': 'PAIN RELIEF',
-      'price': 234.0,
-      'image': AppAssets.fluVaccination1,
-    },
-    {
-      'name': 'Paracetamol 500mg Tablets',
-      'category': 'PAIN RELIEF',
-      'price': 234.0,
-      'image': AppAssets.fluVaccination2,
-    },
-  ];
 
   void selectProduct(Map<String, dynamic> product) {
     selectedProduct.value = product;

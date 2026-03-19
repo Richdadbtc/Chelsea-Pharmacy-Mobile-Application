@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../shared/widgets/custom_button.dart';
 import '../controllers/store_controller.dart';
 import '../../../routes/app_routes.dart';
 
@@ -13,6 +14,7 @@ class StoreScreen extends GetView<StoreController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -21,18 +23,63 @@ class StoreScreen extends GetView<StoreController> {
             _buildSearchBar(),
             _buildCategories(),
             Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
-                child: Column(
-                  children: [
-                    SizedBox(height: 16.h),
-                    _buildPromoBanner(),
-                    SizedBox(height: 24.h),
-                    _buildProductGrid(),
-                    SizedBox(height: 24.h),
-                  ],
-                ),
+              child: Obx(() {
+                if (controller.filteredProducts.isEmpty) {
+                  return _buildEmptyState();
+                }
+                return SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 16.h),
+                      _buildPromoBanner(),
+                      SizedBox(height: 24.h),
+                      _buildProductGrid(),
+                      SizedBox(height: 24.h),
+                    ],
+                  ),
+                );
+              }),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 40.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'No product found',
+              style: TextStyle(
+                fontSize: 22.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
               ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              "We couldn't find what you're looking for.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16.sp,
+                color: Colors.grey,
+              ),
+            ),
+            SizedBox(height: 40.h),
+            CustomButton(
+              text: 'Request this product',
+              onPressed: () => Get.toNamed(AppRoutes.requestProduct),
+              gradientColors: const [
+                Color(0xFF2B578E),
+                AppColors.primary,
+              ],
+              width: 250.w,
             ),
           ],
         ),
@@ -71,7 +118,7 @@ class StoreScreen extends GetView<StoreController> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: Colors.black.withOpacity(0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -94,12 +141,12 @@ class StoreScreen extends GetView<StoreController> {
                           child: Container(
                             padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF2FA6A8),
+                              color: AppColors.primary,
                               borderRadius: BorderRadius.circular(10.r),
                               border: Border.all(color: Colors.white, width: 2),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.1),
+                                  color: Colors.black.withOpacity(0.1),
                                   blurRadius: 4,
                                   offset: const Offset(0, 2),
                                 ),
@@ -130,18 +177,27 @@ class StoreScreen extends GetView<StoreController> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: Colors.grey.shade200),
+          border: Border.all(color: AppColors.primary.withOpacity(0.5)),
         ),
         child: TextField(
+          controller: controller.searchController,
           decoration: InputDecoration(
-            icon: Icon(Icons.search, color: Colors.grey, size: 20.sp),
             hintText: 'Search products...',
             hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
+            prefixIcon: Icon(Icons.search, color: Colors.grey, size: 22.sp),
+            suffixIcon: Obx(() => controller.searchQuery.value.isNotEmpty
+                ? IconButton(
+                    icon: Icon(Icons.cancel, color: AppColors.primary, size: 20.sp),
+                    onPressed: controller.clearSearch,
+                  )
+                : const SizedBox.shrink()),
             border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           ),
         ),
       ),
@@ -150,7 +206,7 @@ class StoreScreen extends GetView<StoreController> {
 
   Widget _buildCategories() {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 16.h),
+      padding: EdgeInsets.symmetric(vertical: 8.h),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -161,15 +217,19 @@ class StoreScreen extends GetView<StoreController> {
               return Padding(
                 padding: EdgeInsets.only(right: 12.w),
                 child: InkWell(
-                  onTap: () => controller.selectedCategory.value = category,
+                  onTap: () => controller.setCategory(category),
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
                     decoration: BoxDecoration(
                       color: isSelected ? AppColors.primary : Colors.white,
                       borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(
-                        color: isSelected ? AppColors.primary : Colors.grey.shade100,
-                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 5,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: Text(
                       category,
@@ -267,9 +327,9 @@ class StoreScreen extends GetView<StoreController> {
         mainAxisSpacing: 16.h,
         childAspectRatio: 0.75,
       ),
-      itemCount: controller.products.length,
+      itemCount: controller.filteredProducts.length,
       itemBuilder: (context, index) {
-        final product = controller.products[index];
+        final product = controller.filteredProducts[index];
         return InkWell(
           onTap: () => controller.selectProduct(product),
           borderRadius: BorderRadius.circular(16.r),
