@@ -10,6 +10,7 @@ import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class LoginScreen extends GetView<AuthController> {
   const LoginScreen({super.key});
@@ -31,154 +32,158 @@ class LoginScreen extends GetView<AuthController> {
         centerTitle: false,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(height: 20.h),
-              // Logo
-              SvgPicture.asset(
-                AppAssets.logo,
-                height: 120.h,
-              ),
-              SizedBox(height: 10.h),
-              Text(
-                'Chelsea Pharmacy',
-                style: TextStyle(
-                  fontSize: 22.sp,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              SizedBox(height: 40.h),
-              
-              // Email Field
-              CustomTextField(
-                controller: controller.emailController,
-                label: 'Email Address',
-                hint: 'you@example.com',
-                keyboardType: TextInputType.emailAddress,
-                prefixIcon: Icons.email_outlined,
-                onChanged: (_) => controller.updateTypingStatus(),
-              ),
-              SizedBox(height: 20.h),
-              
-              // Password Field
-              CustomTextField(
-                controller: controller.passwordController,
-                label: 'Password',
-                hint: 'Enter your password',
-                isPassword: true,
-                prefixIcon: Icons.lock_outline,
-                suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
-                onChanged: (_) => controller.updateTypingStatus(),
-              ),
-              
-              // Forgot Password
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () => Get.toNamed(AppRoutes.forgotPassword),
-                  child: Text(
-                    'Forgot Password?',
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: 20.h),
-              
-              // Sign In Button
-              Obx(() {
-                final isTyping = controller.isTyping.value;
-                final isLoading = controller.isLoading.value;
-                return CustomButton(
-                  text: 'Sign In',
-                  onPressed: controller.login,
-                  isLoading: isLoading,
-                  backgroundImage: isTyping ? AppAssets.mainButton : null,
-                  gradientColors: isTyping ? null : const [
-                    Color(0xFF86A8C4),
-                    Color(0xFFA1D1D2),
-                  ],
-                );
-              }),
-              
-              SizedBox(height: 30.h),
-              
-              // Divider
-              Row(
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10.w),
-                    child: Text(
-                      'or continue with',
-                      style: TextStyle(color: Colors.grey, fontSize: 12.sp),
-                    ),
+                  SizedBox(height: 20.h),
+                  // Logo
+                  SvgPicture.asset(
+                    AppAssets.logo,
+                    height: 120.h,
                   ),
-                  const Expanded(child: Divider()),
-                ],
-              ),
-              
-              SizedBox(height: 30.h),
-              
-              // Social Login
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildSocialButton(
-                      context: context,
-                      icon: const Icon(IonIcons.logo_google, color: Colors.red),
-                      label: 'Google',
-                      onPressed: () {},
-                    ),
-                  ),
-                  SizedBox(width: 16.w),
-                  Expanded(
-                    child: _buildSocialButton(
-                      context: context,
-                      icon: const Icon(IonIcons.logo_apple, color: Colors.black),
-                      label: 'Apple',
-                      onPressed: () {},
-                    ),
-                  ),
-                ],
-              ),
-              
-              SizedBox(height: 40.h),
-              
-              // Footer
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                  SizedBox(height: 10.h),
                   Text(
-                    "Don't have an account? ",
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    'Chelsea Pharmacy',
+                    style: TextStyle(
+                      fontSize: 22.sp,
+                      fontWeight: FontWeight.bold,
                       color: Colors.black,
-                      fontSize: 14.sp,
                     ),
                   ),
-                  InkWell(
-                    onTap: () => Get.toNamed(AppRoutes.signup),
-                    child: Text(
-                      'Sign Up',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.primary,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
+                  SizedBox(height: 40.h),
+                  
+                  // Email Field
+                  CustomTextField(
+                    controller: controller.emailController,
+                    label: 'Email Address',
+                    hint: 'you@example.com',
+                    keyboardType: TextInputType.emailAddress,
+                    prefixIcon: Icons.email_outlined,
+                    onChanged: (_) => controller.updateTypingStatus(),
+                  ),
+                  SizedBox(height: 20.h),
+                  
+                  // Password Field
+                  CustomTextField(
+                    controller: controller.passwordController,
+                    label: 'Password',
+                    hint: 'Enter your password',
+                    isPassword: true,
+                    prefixIcon: Icons.lock_outline,
+                    suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
+                    onChanged: (_) => controller.updateTypingStatus(),
+                  ),
+                  
+                  // Forgot Password
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => Get.toNamed(AppRoutes.forgotPassword),
+                      child: Text(
+                        'Forgot Password?',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
+                  SizedBox(height: 20.h),
+                  
+                  // Sign In Button
+                  Obx(() {
+                    final isTyping = controller.isTyping.value;
+                    final isLoading = controller.isLoading.value;
+                    return CustomButton(
+                      text: 'Sign In',
+                      onPressed: controller.login,
+                      backgroundImage: isTyping ? AppAssets.mainButton : null,
+                      gradientColors: isTyping ? null : const [
+                        Color(0xFF86A8C4),
+                        Color(0xFFA1D1D2),
+                      ],
+                    );
+                  }),
+                  
+                  SizedBox(height: 30.h),
+                  
+                  // Divider
+                  Row(
+                    children: [
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 10.w),
+                        child: Text(
+                          'or continue with',
+                          style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                        ),
+                      ),
+                      const Expanded(child: Divider()),
+                    ],
+                  ),
+                  
+                  SizedBox(height: 30.h),
+                  
+                  // Social Login
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildSocialButton(
+                          context: context,
+                          icon: const Icon(IonIcons.logo_google, color: Colors.red),
+                          label: 'Google',
+                          onPressed: () {},
+                        ),
+                      ),
+                      SizedBox(width: 16.w),
+                      Expanded(
+                        child: _buildSocialButton(
+                          context: context,
+                          icon: const Icon(IonIcons.logo_apple, color: Colors.black),
+                          label: 'Apple',
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ),
+                  
+                  SizedBox(height: 40.h),
+                  
+                  // Footer
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Don't have an account? ",
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Colors.black,
+                          fontSize: 14.sp,
+                        ),
+                      ),
+                      InkWell(
+                        onTap: () => Get.toNamed(AppRoutes.signup),
+                        child: Text(
+                          'Sign Up',
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.primary,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20.h),
                 ],
               ),
-              SizedBox(height: 20.h),
-            ],
-          ),
+            ),
+            Obx(() => controller.isLoading.value ? UIUtils.loadingSpinner() : const SizedBox.shrink()),
+          ],
         ),
       ),
     );

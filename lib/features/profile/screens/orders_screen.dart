@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../controllers/profile_controller.dart';
 import '../../../shared/widgets/custom_back_button.dart';
+import '../../../shared/widgets/custom_button.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 
@@ -32,15 +33,71 @@ class OrdersScreen extends GetView<ProfileController> {
             _buildTabFilter(),
             Expanded(
               child: Obx(
-                () => ListView.builder(
-                  padding: EdgeInsets.all(24.w),
-                  itemCount: controller.filteredOrders.length,
-                  itemBuilder: (context, index) {
-                    final order = controller.filteredOrders[index];
-                    return _buildOrderCard(order);
-                  },
-                ),
+                () {
+                  if (controller.filteredOrders.isEmpty) {
+                    return _buildEmptyState();
+                  }
+                  return ListView.builder(
+                    padding: EdgeInsets.all(24.w),
+                    itemCount: controller.filteredOrders.length,
+                    itemBuilder: (context, index) {
+                      final order = controller.filteredOrders[index];
+                      return _buildOrderCard(order);
+                    },
+                  );
+                },
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 40.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.all(24.w),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.shopping_bag_outlined,
+                size: 60.sp,
+                color: AppColors.primary,
+              ),
+            ),
+            SizedBox(height: 24.h),
+            Text(
+              'No orders found',
+              style: TextStyle(
+                fontSize: 20.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              "You haven't placed any orders yet. Start shopping to see your orders here.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey.shade600,
+                height: 1.5,
+              ),
+            ),
+            SizedBox(height: 32.h),
+            CustomButton(
+              text: 'Go to Store',
+              onPressed: () => Get.offAllNamed(AppRoutes.main, arguments: 2), // Index 2 is Store
+              gradientColors: const [Color(0xFF2B578E), AppColors.primary],
+              width: 200.w,
             ),
           ],
         ),

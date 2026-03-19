@@ -28,7 +28,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.6),
+                color: Colors.black.withOpacity(0.6),
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Column(
@@ -47,7 +47,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                   Text(
                     '05:32/30:00 mins',
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: Colors.white.withOpacity(0.8),
                       fontSize: 14.sp,
                     ),
                   ),
@@ -64,9 +64,9 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
               width: 120.w,
               height: 160.h,
               decoration: BoxDecoration(
-                color: controller.isCameraOn.value ? Colors.transparent : Colors.black.withValues(alpha: 0.8),
+                color: controller.isCameraOn.value ? Colors.transparent : Colors.black.withOpacity(0.8),
                 borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 1.w),
+                border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.w),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16.r),
@@ -78,12 +78,12 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.videocam_off_outlined, color: Colors.white.withValues(alpha: 0.6), size: 32.sp),
+                          Icon(Icons.videocam_off_outlined, color: Colors.white.withOpacity(0.6), size: 32.sp),
                           SizedBox(height: 8.h),
                           Text(
                             'Camera off',
                             style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.6),
+                              color: Colors.white.withOpacity(0.6),
                               fontSize: 12.sp,
                             ),
                           ),
@@ -106,7 +106,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.6),
+                          color: Colors.black.withOpacity(0.6),
                           borderRadius: BorderRadius.circular(30.r),
                         ),
                         child: Row(
@@ -141,22 +141,18 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
               children: [
                 _buildControlButton(
                   controller.isCameraOn.value ? Icons.camera_alt_outlined : Icons.videocam_off_outlined,
-                  controller.isCameraOn.value ? Colors.white.withValues(alpha: 0.3) : const Color(0xFFF24E4E).withValues(alpha: 0.3),
+                  controller.isCameraOn.value ? Colors.white.withOpacity(0.3) : const Color(0xFFF24E4E).withOpacity(0.3),
                   onTap: () => controller.isCameraOn.toggle(),
                 ),
                 _buildControlButton(
                   Icons.call_end,
                   const Color(0xFFF24E4E),
                   isEndCall: true,
-                  onTap: () {
-                    controller.isCameraOn.value = false;
-                    controller.isMicOn.value = false;
-                    _showCallEndedDialog();
-                  },
+                  onTap: controller.endCall,
                 ),
                 _buildControlButton(
                   controller.isMicOn.value ? Icons.mic_none_outlined : Icons.mic_off_outlined,
-                  controller.isMicOn.value ? Colors.white.withValues(alpha: 0.3) : const Color(0xFFF24E4E).withValues(alpha: 0.3),
+                  controller.isMicOn.value ? Colors.white.withOpacity(0.3) : const Color(0xFFF24E4E).withOpacity(0.3),
                   onTap: () => controller.isMicOn.toggle(),
                 ),
               ],

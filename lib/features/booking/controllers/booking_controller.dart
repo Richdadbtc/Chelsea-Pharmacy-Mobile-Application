@@ -8,6 +8,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../auth/controllers/auth_controller.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class BookingController extends GetxController {
   final isLoading = false.obs;
@@ -119,7 +120,12 @@ class BookingController extends GetxController {
   }
 
   void submitQuestionnaire() {
-    showConsultationTypeSelection();
+    isLoading.value = true;
+    Future.delayed(const Duration(seconds: 1), () {
+      isLoading.value = false;
+      UIUtils.showSuccess('Questionnaire submitted successfully');
+      showConsultationTypeSelection();
+    });
   }
 
   void showConsultationTypeSelection() {
@@ -392,6 +398,7 @@ class BookingController extends GetxController {
   void submitBookingDetails() {
     if (isGuestFlow.value) {
       startBookingTimer();
+      UIUtils.showSuccess('Verification code sent to your email');
       Get.toNamed(AppRoutes.bookingVerification);
     } else {
       Get.toNamed(AppRoutes.bookingSummary);
@@ -413,13 +420,7 @@ class BookingController extends GetxController {
   void resendBookingCode() {
     if (bookingCountdown.value == 0) {
       startBookingTimer();
-      Get.snackbar(
-        'Code Resent',
-        'A new verification code has been sent to your email.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.primary,
-        colorText: Colors.white,
-      );
+      UIUtils.showSuccess('A new verification code has been sent to your email.');
     }
   }
 
@@ -427,6 +428,7 @@ class BookingController extends GetxController {
     isLoading.value = true;
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
+      UIUtils.showSuccess('Email verified successfully');
       Get.toNamed(AppRoutes.bookingSummary);
     });
   }

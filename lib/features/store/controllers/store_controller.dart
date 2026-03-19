@@ -6,6 +6,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../auth/controllers/auth_controller.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class StoreController extends GetxController {
   final isLoading = false.obs;
@@ -155,13 +156,7 @@ class StoreController extends GetxController {
 
   void submitProductRequest() {
     if (requestProductNameController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter a product name',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please enter a product name');
       return;
     }
 
@@ -171,14 +166,7 @@ class StoreController extends GetxController {
       isLoading.value = false;
       Get.back(); // Close Request screen
       
-      // Show success modal or snackbar
-      Get.snackbar(
-        'Success',
-        'Your product request has been submitted successfully!',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.primary,
-        colorText: Colors.white,
-      );
+      UIUtils.showSuccess('Your product request has been submitted successfully!');
       
       // Clear controllers
       requestProductNameController.clear();
@@ -527,13 +515,7 @@ class StoreController extends GetxController {
     final authController = Get.find<AuthController>();
     if (!authController.isLoggedIn.value) {
       Get.toNamed(AppRoutes.login);
-      Get.snackbar(
-        'Login Required',
-        'Please login to add products to your cart',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.orange,
-        colorText: Colors.white,
-      );
+      UIUtils.showWarning('Please login to add products to your cart', title: 'Login Required');
       return;
     }
 
@@ -547,13 +529,7 @@ class StoreController extends GetxController {
       _updateCartCount();
     }
     Get.back();
-    Get.snackbar(
-      'Success',
-      'Product added to cart',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: AppColors.primary,
-      colorText: Colors.white,
-    );
+    UIUtils.showSuccess('Product added to cart');
   }
 
   void proceedToCheckout() {
@@ -562,13 +538,7 @@ class StoreController extends GetxController {
 
   void applyDiscount() {
     if (discountController.text.isNotEmpty) {
-      Get.snackbar(
-        'Success',
-        'Discount code applied successfully',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.primary,
-        colorText: Colors.white,
-      );
+      UIUtils.showSuccess('Discount code applied successfully');
     }
   }
 }

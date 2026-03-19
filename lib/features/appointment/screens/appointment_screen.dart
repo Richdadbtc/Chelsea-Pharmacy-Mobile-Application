@@ -35,6 +35,11 @@ class AppointmentScreen extends GetView<AppointmentController> {
                 final appointments = controller.selectedTab.value == 0
                     ? controller.upcomingAppointments
                     : controller.pastAppointments;
+                
+                if (appointments.isEmpty) {
+                  return _buildEmptyState();
+                }
+
                 return ListView.builder(
                   padding: EdgeInsets.all(24.w),
                   itemCount: appointments.length,
@@ -44,6 +49,63 @@ class AppointmentScreen extends GetView<AppointmentController> {
                 );
               }),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    final isUpcoming = controller.selectedTab.value == 0;
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 40.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.all(24.w),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                isUpcoming ? Icons.calendar_today_outlined : Icons.history_outlined,
+                size: 60.sp,
+                color: AppColors.primary,
+              ),
+            ),
+            SizedBox(height: 24.h),
+            Text(
+              isUpcoming ? 'No upcoming appointments' : 'No past appointments',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 20.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              isUpcoming 
+                ? "You don't have any appointments scheduled at the moment."
+                : "Your past appointment history will appear here.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey.shade600,
+                height: 1.5,
+              ),
+            ),
+            if (isUpcoming) ...[
+              SizedBox(height: 32.h),
+              CustomButton(
+                text: 'Book a Service',
+                onPressed: () => Get.toNamed(AppRoutes.services),
+                gradientColors: const [Color(0xFF2B578E), AppColors.primary],
+                width: 200.w,
+              ),
+            ],
           ],
         ),
       ),
@@ -977,8 +1039,20 @@ class AppointmentScreen extends GetView<AppointmentController> {
 
   Widget _buildActionButton(Map<String, dynamic> appointment) {
     final String action = appointment['action'];
-    final isViewDetails = action == 'View Details' || action.contains('View');
+    final bool canJoin = appointment['canJoin'] ?? false;
+    final isViewDetails = !canJoin && (action == 'View Details' || action.contains('View'));
     
+    if (canJoin) {
+      return CustomButton(
+        text: 'Join Consultation',
+        onPressed: () => controller.joinConsultation(appointment),
+        gradientColors: const [
+          Color(0xFF2B578E),
+          AppColors.primary,
+        ],
+      );
+    }
+
     if (isViewDetails) {
       return Container(
         width: double.infinity,

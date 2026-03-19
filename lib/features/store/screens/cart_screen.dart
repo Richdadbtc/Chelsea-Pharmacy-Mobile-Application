@@ -13,8 +13,10 @@ class CartScreen extends GetView<StoreController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: Colors.white,
         leading: const CustomBackButton(),
         title: Obx(() => Text.rich(
           TextSpan(
@@ -40,22 +42,66 @@ class CartScreen extends GetView<StoreController> {
         )),
         centerTitle: false,
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Obx(() => controller.cartItems.isEmpty
-                ? const Center(child: Text('Your cart is empty'))
-                : ListView.builder(
-                    padding: EdgeInsets.all(24.w),
-                    itemCount: controller.cartItems.length,
-                    itemBuilder: (context, index) {
-                      final item = controller.cartItems[index];
-                      return _buildCartItem(item, index);
-                    },
-                  )),
-          ),
-          _buildSummarySection(),
-        ],
+      body: Obx(() {
+        if (controller.cartItems.isEmpty) {
+          return _buildEmptyState();
+        }
+        return Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.all(24.w),
+                itemCount: controller.cartItems.length,
+                itemBuilder: (context, index) {
+                  final item = controller.cartItems[index];
+                  return _buildCartItem(item, index);
+                },
+              ),
+            ),
+            _buildSummarySection(),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 40.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Your cart is empty',
+              style: TextStyle(
+                fontSize: 22.sp,
+                fontWeight: FontWeight.bold,
+                color: const Color(0xFF1E232C),
+              ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              'Browse our store and add items to your cart.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16.sp,
+                color: Colors.grey.shade600,
+                height: 1.5,
+              ),
+            ),
+            SizedBox(height: 40.h),
+            CustomButton(
+              text: 'Browse Store',
+              onPressed: () => Get.back(),
+              gradientColors: const [
+                Color(0xFF2B578E),
+                AppColors.primary,
+              ],
+              width: 200.w,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -206,7 +252,7 @@ class CartScreen extends GetView<StoreController> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),

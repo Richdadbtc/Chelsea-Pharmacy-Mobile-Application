@@ -43,6 +43,9 @@ class CustomBottomNavBar extends StatelessWidget {
   Widget _buildNavItem(int index, String label, String iconPath) {
     final bool isActive = currentIndex == index;
     final Color color = isActive ? AppColors.primary : AppColors.secondary;
+    
+    // Reduce size for Appointment and Profile icons for better visual balance
+    final double iconSize = (index == 3 || index == 4) ? 20.w : 24.w;
 
     return Expanded(
       child: InkWell(
@@ -53,19 +56,19 @@ class CustomBottomNavBar extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
               decoration: BoxDecoration(
-                color: isActive ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
+                color: isActive ? AppColors.primary.withOpacity(0.1) : Colors.transparent,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: SvgPicture.asset(
                 iconPath,
                 colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-                width: 24.w,
-                height: 24.h,
+                width: iconSize,
+                height: iconSize,
                 fit: BoxFit.contain,
                 placeholderBuilder: (BuildContext context) => Icon(
                   Icons.image_not_supported_outlined,
                   color: color,
-                  size: 24.sp,
+                  size: iconSize,
                 ),
               ),
             ),

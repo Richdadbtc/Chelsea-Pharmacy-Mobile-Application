@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../widgets/account_created_modal.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class AuthController extends GetxController {
   final isLoading = false.obs;
@@ -101,24 +103,12 @@ class AuthController extends GetxController {
 
   void signup() {
     if (!isTermsAccepted.value) {
-      Get.snackbar(
-        'Error',
-        'Please accept the Terms of Service and Privacy Policy',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please accept the Terms of Service and Privacy Policy');
       return;
     }
     
     if (emailController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter your email address',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please enter your email address');
       return;
     }
 
@@ -133,13 +123,7 @@ class AuthController extends GetxController {
 
   void verifyOTP() {
     if (otpController.text.isEmpty || otpController.text.length < 4) {
-      Get.snackbar(
-        'Error',
-        'Please enter a valid verification code',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please enter a valid verification code');
       return;
     }
 
@@ -155,24 +139,12 @@ class AuthController extends GetxController {
 
   void completeAccountCreation() {
     if (newPasswordController.text.isEmpty || confirmPasswordController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter and confirm your password',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please enter and confirm your password');
       return;
     }
 
     if (newPasswordController.text != confirmPasswordController.text) {
-      Get.snackbar(
-        'Error',
-        'Passwords do not match',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Passwords do not match');
       return;
     }
 
@@ -189,13 +161,7 @@ class AuthController extends GetxController {
 
   void login() {
     if (emailController.text.isEmpty || passwordController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter both email and password',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please enter both email and password');
       return;
     }
 
@@ -206,13 +172,7 @@ class AuthController extends GetxController {
       
       // Basic simulation of "wrong" password
       if (passwordController.text == "error") {
-        Get.snackbar(
-          'Login Failed',
-          'Invalid email or password. Please try again.',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
+        UIUtils.showError('Invalid email or password. Please try again.', title: 'Login Failed');
       } else {
         Get.offAllNamed(AppRoutes.main);
       }
@@ -221,13 +181,7 @@ class AuthController extends GetxController {
 
   void forgotPassword() {
     if (forgotEmailController.text.isEmpty) {
-      Get.snackbar(
-        'Error',
-        'Please enter your email address',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
+      UIUtils.showError('Please enter your email address');
       return;
     }
 
