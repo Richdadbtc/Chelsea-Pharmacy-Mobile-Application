@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_assets.dart';
@@ -35,10 +36,9 @@ class SignupScreen extends GetView<AuthController> {
             children: [
               SizedBox(height: 20.h),
               // Logo
-              Image.asset(
+              SvgPicture.asset(
                 AppAssets.logo,
                 height: 100.h,
-                fit: BoxFit.contain,
               ),
               SizedBox(height: 10.h),
               Text(

@@ -4,7 +4,7 @@ class AppAssets {
   static const String _iconsPath = 'assets/icons';
 
   // Images
-  static const String logo = '$_imagesPath/app icon1.png';
+  static const String logo = '$_imagesPath/Logo-chelsea.svg';
   static const String splashBg = '$_imagesPath/splash_bg.png';
   static const String onboarding1 = '$_imagesPath/onboarding_1.png';
   static const String onboarding2 = '$_imagesPath/onboarding_2.png';

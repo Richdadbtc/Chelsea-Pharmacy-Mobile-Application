@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_assets.dart';
 import '../controllers/auth_controller.dart';
@@ -38,12 +39,11 @@ class SplashScreen extends GetView<AuthController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset(
+                  SvgPicture.asset(
                     AppAssets.logo,
                     width: 150.w,
                     height: 150.h,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => Container(
+                    placeholderBuilder: (context) => Container(
                       width: 250.w,
                       height: 250.h,
                       alignment: Alignment.center,
