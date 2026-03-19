@@ -176,17 +176,19 @@ class StoreScreen extends GetView<StoreController> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
       child: Container(
+        height: 52.h,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.primary.withOpacity(0.5)),
+          border: Border.all(color: Colors.grey.shade200),
         ),
         child: TextField(
           controller: controller.searchController,
+          textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
             hintText: 'Search products...',
             hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
-            prefixIcon: Icon(Icons.search, color: Colors.grey, size: 22.sp),
+            prefixIcon: Icon(Icons.search, color: Colors.grey, size: 20.sp),
             suffixIcon: Obx(() => controller.searchQuery.value.isNotEmpty
                 ? IconButton(
                     icon: Icon(Icons.cancel, color: AppColors.primary, size: 20.sp),
@@ -196,7 +198,7 @@ class StoreScreen extends GetView<StoreController> {
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
           ),
         ),
       ),

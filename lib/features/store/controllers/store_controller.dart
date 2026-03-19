@@ -57,6 +57,7 @@ class StoreController extends GetxController {
   // Request Product State
   final requestProductNameController = TextEditingController();
   final requestDescriptionController = TextEditingController();
+  final isRequestTyping = false.obs;
 
   // Product Detail State
   final selectedProduct = Rxn<Map<String, dynamic>>();
@@ -100,6 +101,11 @@ class StoreController extends GetxController {
     searchController.addListener(() {
       searchQuery.value = searchController.text;
       _filterProducts();
+    });
+
+    // Request product listener
+    requestProductNameController.addListener(() {
+      isRequestTyping.value = requestProductNameController.text.isNotEmpty;
     });
 
     // Initialize with more items for the UI demo as seen in the image

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../core/constants/app_assets.dart';
+import '../../core/constants/app_colors.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -69,6 +70,9 @@ class CustomButton extends StatelessWidget {
                         )
                       : null)),
           color: effectiveGradientColors == null && backgroundColor != null ? backgroundColor : null,
+          border: (backgroundColor == Colors.white || backgroundColor == Colors.transparent) 
+              ? Border.all(color: AppColors.primary, width: 1.w) 
+              : null,
           // Image on top of the background color/gradient
           image: effectiveBackgroundImage != null
               ? DecorationImage(

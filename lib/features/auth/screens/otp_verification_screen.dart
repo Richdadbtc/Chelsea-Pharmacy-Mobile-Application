@@ -40,6 +40,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
                   SvgPicture.asset(
                     AppAssets.logo,
                     height: 100.h,
+                    colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                     placeholderBuilder: (context) => Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary),
                   ),
                   SizedBox(height: 10.h),
@@ -48,7 +49,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: AppColors.primary,
                     ),
                   ),
                   SizedBox(height: 32.h),
@@ -65,24 +66,17 @@ class OTPVerificationScreen extends GetView<AuthController> {
                     ),
                   ),
                   SizedBox(height: 48.h),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Verification Code',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
                   CustomTextField(
                     controller: controller.otpController,
-                    label: '',
+                    label: 'Verification Code',
                     hint: 'Enter 6-digit code',
                     keyboardType: TextInputType.number,
                     onChanged: (_) => controller.updateTypingStatus(),
+                    labelStyle: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
                   ),
                   SizedBox(height: 120.h),
                   Obx(() {

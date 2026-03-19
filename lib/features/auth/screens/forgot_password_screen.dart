@@ -39,6 +39,7 @@ class ForgotPasswordScreen extends GetView<AuthController> {
               SvgPicture.asset(
                 AppAssets.logo,
                 height: 100.h,
+                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                 placeholderBuilder: (context) => Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary),
               ),
               SizedBox(height: 10.h),
@@ -47,7 +48,7 @@ class ForgotPasswordScreen extends GetView<AuthController> {
                 style: TextStyle(
                   fontSize: 22.sp,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black,
+                  color: AppColors.primary,
                 ),
               ),
               SizedBox(height: 32.h),
@@ -64,25 +65,18 @@ class ForgotPasswordScreen extends GetView<AuthController> {
                 ),
               ),
               SizedBox(height: 48.h),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Email Address',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
-              SizedBox(height: 8.h),
               CustomTextField(
                 controller: controller.forgotEmailController,
-                label: '',
+                label: 'Email Address',
                 hint: 'you@example.com',
                 prefixIcon: Icons.mail_outline,
                 keyboardType: TextInputType.emailAddress,
                 onChanged: (_) => controller.updateTypingStatus(),
+                labelStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
               ),
               SizedBox(height: 120.h),
               Obx(() {

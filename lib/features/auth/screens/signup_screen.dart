@@ -43,6 +43,7 @@ class SignupScreen extends GetView<AuthController> {
                   SvgPicture.asset(
                     AppAssets.logo,
                     height: 100.h,
+                    colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                   ),
                   SizedBox(height: 10.h),
                   Text(
@@ -50,7 +51,7 @@ class SignupScreen extends GetView<AuthController> {
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: AppColors.primary,
                     ),
                   ),
                   SizedBox(height: 30.h),

@@ -44,6 +44,7 @@ class LoginScreen extends GetView<AuthController> {
                   SvgPicture.asset(
                     AppAssets.logo,
                     height: 120.h,
+                    colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                   ),
                   SizedBox(height: 10.h),
                   Text(
@@ -51,7 +52,7 @@ class LoginScreen extends GetView<AuthController> {
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: AppColors.primary,
                     ),
                   ),
                   SizedBox(height: 40.h),

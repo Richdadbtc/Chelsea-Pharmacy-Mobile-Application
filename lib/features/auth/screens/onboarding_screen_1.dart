@@ -17,6 +17,8 @@ class OnboardingScreen1 extends StatefulWidget {
 
 class _OnboardingScreen1State extends State<OnboardingScreen1> {
   late VideoPlayerController _controller;
+  final PageController _pageController = PageController();
+  final RxInt _currentPage = 0.obs;
 
   @override
   void initState() {
@@ -32,6 +34,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
   @override
   void dispose() {
     _controller.dispose();
+    _pageController.dispose();
     super.dispose();
   }
 
@@ -40,30 +43,45 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
       context: context,
       backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
       ),
       builder: (context) {
         return Padding(
-          padding: EdgeInsets.all(24.w),
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Get Started',
+                'Create an account to\ncontinue',
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 20.sp,
+                  fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
+                  height: 1.2,
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: 16.h),
+              Text(
+                'Manage your appointments, access your records,\nand enjoy a faster checkout experience.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade500,
+                  height: 1.5,
+                ),
+              ),
+              SizedBox(height: 32.h),
               CustomButton(
                 text: 'Create Account',
                 onPressed: () {
                   Get.back();
                   Get.toNamed(AppRoutes.signup);
                 },
-                gradientColors: const [Color(0xFF2B578E), AppColors.primary],
+                gradientColors: const [
+                  Color(0xFF2B578E),
+                  AppColors.primary,
+                ],
               ),
               SizedBox(height: 16.h),
               CustomButton(
@@ -72,9 +90,35 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                   Get.back();
                   Get.offAllNamed(AppRoutes.main);
                 },
-                gradientColors: [
-                  Colors.grey.shade400,
-                  Colors.grey.shade600,
+                backgroundColor: Colors.white,
+                gradientColors: null,
+                textColor: AppColors.primary,
+              ),
+              SizedBox(height: 24.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don't have an account? ",
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      Get.back();
+                      Get.toNamed(AppRoutes.login);
+                    },
+                    child: Text(
+                      'Sign In',
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               SizedBox(height: 16.h),
@@ -90,7 +134,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
     return Scaffold(
       body: Stack(
         children: [
-          // Video Background
+          // Shared Video Background
           if (_controller.value.isInitialized)
             Positioned.fill(
               child: FittedBox(
@@ -103,57 +147,101 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
               ),
             )
           else
-            // Placeholder while loading
             Positioned.fill(
               child: Container(color: Colors.black),
             ),
           
-          // Dark Overlay
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withOpacity(0.45),
             ),
           ),
 
-          // Content at Bottom
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.all(24.w),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Healthcare made\nsimple',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 32.sp,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      height: 1.2,
-                    ),
-                  ),
-                  SizedBox(height: 12.h),
-                  Text(
-                    'Book in person services or consult a licensed pharmacist online quickly and securely.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      color: Colors.white70,
-                      height: 1.4,
-                    ),
-                  ),
-                  SizedBox(height: 48.h),
-                  CustomButton(
-                    text: 'Get Started',
-                    onPressed: () => _showGetStartedModal(context),
-                    backgroundImage: AppAssets.mainButton,
-                  ),
-                  SizedBox(height: 40.h),
-                ],
+          // PageView for content
+          PageView(
+            controller: _pageController,
+            onPageChanged: (index) => _currentPage.value = index,
+            children: [
+              _buildPage(
+                title: 'Healthcare made\nsimple',
+                subtitle: 'Book in person services or consult a licensed pharmacist online quickly and securely.',
+                buttonText: 'NEXT',
+                onPressed: () {
+                  _pageController.nextPage(
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.easeInOut,
+                  );
+                },
               ),
+              _buildPage(
+                title: 'Expert Care\nat your fingertips',
+                subtitle: 'Access professional medical advice and pharmacy services from the comfort of your home.',
+                buttonText: 'Get Started',
+                onPressed: () => _showGetStartedModal(context),
+              ),
+            ],
+          ),
+
+          // Page Indicators
+          Positioned(
+            bottom: 160.h,
+            left: 0,
+            right: 0,
+            child: Obx(() => Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(2, (index) => Container(
+                width: 8.w,
+                height: 8.w,
+                margin: EdgeInsets.symmetric(horizontal: 4.w),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: _currentPage.value == index ? Colors.white : Colors.white.withOpacity(0.3),
+                ),
+              )),
+            )),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPage({
+    required String title,
+    required String subtitle,
+    required String buttonText,
+    required VoidCallback onPressed,
+  }) {
+    return Padding(
+      padding: EdgeInsets.all(24.w),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 32.sp,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              height: 1.2,
             ),
           ),
+          SizedBox(height: 12.h),
+          Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 16.sp,
+              color: Colors.white.withOpacity(0.8),
+              height: 1.4,
+            ),
+          ),
+          SizedBox(height: 64.h),
+          CustomButton(
+            text: buttonText,
+            onPressed: onPressed,
+          ),
+          SizedBox(height: 40.h),
         ],
       ),
     );
