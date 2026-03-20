@@ -36,22 +36,11 @@ class ForgotPasswordScreen extends GetView<AuthController> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(height: 20.h),
-              SvgPicture.asset(
-                AppAssets.logo,
-                height: 100.h,
-                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-                placeholderBuilder: (context) => Icon(Icons.medical_services_outlined, size: 80.sp, color: AppColors.primary),
-              ),
-              SizedBox(height: 10.h),
-              Text(
-                'Chelsea Pharmacy',
-                style: TextStyle(
-                  fontSize: 22.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+              Image.asset(
+                  AppAssets.authLogo,
+                  width: 220.w,
                 ),
-              ),
-              SizedBox(height: 32.h),
+                SizedBox(height: 20.h),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(

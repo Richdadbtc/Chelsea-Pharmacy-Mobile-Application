@@ -5,7 +5,9 @@ class AppAssets {
   static const String _videoPath = 'assets/video';
 
   // Images
-  static const String logo = '$_imagesPath/Logo-chelsea.svg';
+  static const String logo = '$_imagesPath/app icon1.png';
+  static const String authLogo = '$_imagesPath/auth logo.png';
+  static const String splashLogo = '$_imagesPath/logo.png';
   static const String splashBg = '$_imagesPath/splash_bg.png';
   static const String onboarding1 = '$_imagesPath/onboarding_1.png';
   static const String onboarding2 = '$_imagesPath/onboarding_2.png';

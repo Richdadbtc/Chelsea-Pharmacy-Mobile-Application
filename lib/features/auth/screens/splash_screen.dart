@@ -40,39 +40,9 @@ class SplashScreen extends GetView<AuthController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SvgPicture.asset(
-                    AppAssets.logo,
-                    width: 150.w,
-                    height: 150.h,
-                    placeholderBuilder: (context) => Container(
-                      width: 250.w,
-                      height: 250.h,
-                      alignment: Alignment.center,
-                      child: Text(
-                        'CHELSEA\nPHARMACY',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: const Color.fromARGB(255, 175, 227, 240),
-                          fontSize: 32.sp,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 2,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 10.h),
-                  Text(
-                    'Chelsea Pharmacy',
-                    style: TextStyle(
-                      fontSize: 35.sp,
-                      fontWeight: FontWeight.bold,
-                      color: const Color.fromARGB(255, 159, 207, 215),
-                    ),
-                  ),
-                  SizedBox(height: 20.h),
-                  const CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.blueAccent),
+                  Image.asset(
+                    AppAssets.splashLogo,
+                    width: 250.w,
                   ),
                 ],
               ),

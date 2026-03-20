@@ -40,21 +40,11 @@ class SignupScreen extends GetView<AuthController> {
                 children: [
                   SizedBox(height: 20.h),
                   // Logo
-                  SvgPicture.asset(
-                    AppAssets.logo,
-                    height: 100.h,
-                    colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                  Image.asset(
+                    AppAssets.authLogo,
+                    width: 220.w,
                   ),
-                  SizedBox(height: 10.h),
-                  Text(
-                    'Chelsea Pharmacy',
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  SizedBox(height: 30.h),
+                  SizedBox(height: 20.h),
                   
                   // First Name & Last Name
                   CustomTextField(

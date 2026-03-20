@@ -41,21 +41,11 @@ class LoginScreen extends GetView<AuthController> {
                 children: [
                   SizedBox(height: 20.h),
                   // Logo
-                  SvgPicture.asset(
-                    AppAssets.logo,
-                    height: 120.h,
-                    colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                  Image.asset(
+                    AppAssets.authLogo,
+                    width: 250.w,
                   ),
-                  SizedBox(height: 10.h),
-                  Text(
-                    'Chelsea Pharmacy',
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  SizedBox(height: 40.h),
+                  SizedBox(height: 30.h),
                   
                   // Email Field
                   CustomTextField(
