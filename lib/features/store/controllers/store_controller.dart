@@ -32,11 +32,11 @@ class StoreController extends GetxController {
     {
       'id': '2',
       'name': 'Ibuprofen 400mg Tablets',
-      'category': 'Pain Relief',
-      'price': 234.00,
+      'category': 'Vacinations',
+      'price': 3.99,
       'image': AppAssets.fluVaccination2,
-      'description': 'Effective pain relief and anti-inflammatory.',
-      'requiresPrescription': true,
+      'description': 'Effective pain relief for headaches, toothaches, and fever reduction.',
+      'requiresPrescription': false,
     },
     {
       'id': '3',
@@ -475,7 +475,22 @@ class StoreController extends GetxController {
     quantity.value = 1;
     selectedIntakeType.value = '';
     hasUploadedPrescription.value = false;
-    Get.toNamed(AppRoutes.productDetail);
+    
+    if (product['requiresPrescription'] == true) {
+      Get.toNamed(AppRoutes.productDetail);
+    } else {
+      Get.toNamed(AppRoutes.standardProductDetail);
+    }
+  }
+
+  void updateQuantity(bool increment) {
+    if (increment) {
+      quantity.value++;
+    } else {
+      if (quantity.value > 1) {
+        quantity.value--;
+      }
+    }
   }
 
   void uploadPrescription() {

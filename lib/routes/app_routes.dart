@@ -46,6 +46,7 @@ import '../features/store/screens/checkout_screen.dart';
 import '../features/store/screens/order_confirmation_screen.dart';
 import '../features/store/screens/prescription_screen.dart';
 import '../features/store/screens/product_detail_screen.dart';
+import '../features/store/screens/standard_product_detail_screen.dart';
 import '../features/store/screens/request_product_screen.dart';
 import '../features/store/screens/store_screen.dart';
 import '../features/store/controllers/prescription_controller.dart';
@@ -76,6 +77,7 @@ class AppRoutes {
   static const String bookingSummary = '/booking-summary';
   static const String bookingConfirmation = '/booking-confirmation';
   static const String productDetail = '/product-detail';
+  static const String standardProductDetail = '/standard-product-detail';
   static const String cart = '/cart';
   static const String checkout = '/checkout';
   static const String orderConfirmation = '/order-confirmation';
@@ -267,6 +269,11 @@ class AppRoutes {
     GetPage(
       name: productDetail,
       page: () => const ProductDetailScreen(),
+      binding: StoreBinding(),
+    ),
+    GetPage(
+      name: standardProductDetail,
+      page: () => const StandardProductDetailScreen(),
       binding: StoreBinding(),
     ),
     GetPage(
