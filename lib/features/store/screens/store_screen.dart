@@ -341,6 +341,7 @@ class StoreScreen extends GetView<StoreController> {
   }
 
   Widget _buildProductCard(Map<String, dynamic> product) {
+    final bool requiresPrescription = product['requiresPrescription'] ?? false;
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -351,18 +352,42 @@ class StoreScreen extends GetView<StoreController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
-              child: Image.asset(
-                product['image'],
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  width: double.infinity,
-                  color: Colors.grey.shade100,
-                  child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 32.sp),
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
+                  child: Image.asset(
+                    product['image'],
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      width: double.infinity,
+                      color: Colors.grey.shade100,
+                      child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 32.sp),
+                    ),
+                  ),
                 ),
-              ),
+                if (requiresPrescription)
+                  Positioned(
+                    top: 12.h,
+                    right: 12.w,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE0F2F1).withOpacity(0.9),
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        'Prescription',
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
           Padding(

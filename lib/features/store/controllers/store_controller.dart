@@ -22,27 +22,75 @@ class StoreController extends GetxController {
   final List<Map<String, dynamic>> allProducts = [
     {
       'id': '1',
-      'name': 'Panadol Advance 500mg',
+      'name': 'Paracetamol 500mg Tablets',
       'category': 'Pain Relief',
-      'price': 4.99,
+      'price': 234.00,
       'image': AppAssets.fluVaccination1,
       'description': 'Effective pain relief for headaches and more.',
+      'requiresPrescription': true,
     },
     {
       'id': '2',
-      'name': 'Vitamin C 1000mg',
-      'category': 'Vitamins',
-      'price': 8.50,
+      'name': 'Ibuprofen 400mg Tablets',
+      'category': 'Pain Relief',
+      'price': 234.00,
       'image': AppAssets.fluVaccination2,
-      'description': 'Support your immune system with Vitamin C.',
+      'description': 'Effective pain relief and anti-inflammatory.',
+      'requiresPrescription': true,
     },
     {
       'id': '3',
-      'name': 'Clarityn Allergy Relief',
-      'category': 'Allergy',
-      'price': 6.99,
+      'name': 'Vitamin C 1000mg',
+      'category': 'Vitamins',
+      'price': 8.50,
       'image': AppAssets.fluVaccination1,
-      'description': 'Fast relief from hayfever and allergy symptoms.',
+      'description': 'Support your immune system with Vitamin C.',
+      'requiresPrescription': false,
+    },
+    {
+      'id': '4',
+      'name': 'Amoxicillin 500mg Capsules',
+      'category': 'Antibiotics',
+      'price': 15.99,
+      'image': AppAssets.fluVaccination2,
+      'description': 'Broad-spectrum antibiotic for bacterial infections.',
+      'requiresPrescription': true,
+    },
+    {
+      'id': '5',
+      'name': 'Ventolin Evohaler',
+      'category': 'Asthma',
+      'price': 9.50,
+      'image': AppAssets.fluVaccination1,
+      'description': 'Relief for asthma and breathing difficulties.',
+      'requiresPrescription': true,
+    },
+    {
+      'id': '6',
+      'name': 'Loratadine 10mg Tablets',
+      'category': 'Allergy',
+      'price': 5.49,
+      'image': AppAssets.fluVaccination2,
+      'description': 'Non-drowsy relief from hayfever and allergies.',
+      'requiresPrescription': false,
+    },
+    {
+      'id': '7',
+      'name': 'Omega-3 Fish Oil 1000mg',
+      'category': 'Vitamins',
+      'price': 12.00,
+      'image': AppAssets.fluVaccination1,
+      'description': 'Supports heart, brain, and eye health.',
+      'requiresPrescription': false,
+    },
+    {
+      'id': '8',
+      'name': 'Metformin 500mg Tablets',
+      'category': 'Diabetes',
+      'price': 10.25,
+      'image': AppAssets.fluVaccination2,
+      'description': 'Helps control blood sugar levels in type 2 diabetes.',
+      'requiresPrescription': true,
     },
   ];
 
@@ -51,6 +99,9 @@ class StoreController extends GetxController {
     'Pain Relief',
     'Vitamins',
     'Allergy',
+    'Antibiotics',
+    'Asthma',
+    'Diabetes',
     'Wellness',
   ];
 
@@ -59,10 +110,17 @@ class StoreController extends GetxController {
   final requestDescriptionController = TextEditingController();
   final isRequestTyping = false.obs;
 
+  // Prescription State
+  final prescriptionCodeController = TextEditingController();
+  final isPrescriptionCodeEntered = false.obs;
+
   // Product Detail State
   final selectedProduct = Rxn<Map<String, dynamic>>();
   final quantity = 1.obs;
   final selectedIntakeType = ''.obs;
+  final hasUploadedPrescription = false.obs;
+  final selectedPrescriptionType = ''.obs;
+  final isFileSelected = false.obs;
 
   // Cart State
   final cartItems = <Map<String, dynamic>>[].obs;
@@ -106,6 +164,11 @@ class StoreController extends GetxController {
     // Request product listener
     requestProductNameController.addListener(() {
       isRequestTyping.value = requestProductNameController.text.isNotEmpty;
+    });
+
+    // Prescription code listener
+    prescriptionCodeController.addListener(() {
+      isPrescriptionCodeEntered.value = prescriptionCodeController.text.isNotEmpty;
     });
 
     // Initialize with more items for the UI demo as seen in the image
@@ -411,7 +474,347 @@ class StoreController extends GetxController {
     selectedProduct.value = product;
     quantity.value = 1;
     selectedIntakeType.value = '';
+    hasUploadedPrescription.value = false;
     Get.toNamed(AppRoutes.productDetail);
+  }
+
+  void uploadPrescription() {
+    isLoading.value = true;
+    // Simulate API call
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      hasUploadedPrescription.value = true;
+      Get.back(); // Close upload modal
+      UIUtils.showSuccess('Prescription uploaded successfully');
+      
+      // Clear prescription state
+      prescriptionCodeController.clear();
+      isFileSelected.value = false;
+    });
+  }
+
+  void showUploadPrescriptionModal(String type) {
+    selectedPrescriptionType.value = type;
+    isFileSelected.value = false;
+    prescriptionCodeController.clear();
+    
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Upload $type Prescription',
+                    style: TextStyle(
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Get.back(),
+                    icon: Container(
+                      padding: EdgeInsets.all(4.w),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(Icons.close, size: 20.sp, color: Colors.black),
+                    ),
+                  ),
+                ],
+              ),
+              const Divider(),
+              if (type == 'Private') ...[
+                SizedBox(height: 24.h),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Prescription Code',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 12.h),
+                Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF9FAFB),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
+                  child: TextField(
+                    controller: prescriptionCodeController,
+                    decoration: InputDecoration(
+                      hintText: 'Enter Prescription Code',
+                      hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.all(16.w),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 24.h),
+                Row(
+                  children: [
+                    const Expanded(child: Divider()),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Text(
+                        'or choose file',
+                        style: TextStyle(
+                          color: Colors.grey.shade400,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ),
+                    const Expanded(child: Divider()),
+                  ],
+                ),
+              ],
+              SizedBox(height: 24.h),
+              Obx(() => InkWell(
+                onTap: () => isFileSelected.value = true,
+                borderRadius: BorderRadius.circular(16.r),
+                child: Container(
+                  padding: EdgeInsets.all(16.w),
+                  decoration: BoxDecoration(
+                    color: isFileSelected.value 
+                        ? AppColors.primary.withOpacity(0.05) 
+                        : const Color(0xFFF9FAFB),
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: isFileSelected.value ? AppColors.primary : Colors.transparent,
+                      width: 1.w,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 48.w,
+                        height: 48.w,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.02),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          isFileSelected.value ? Icons.check_circle : Icons.image_outlined,
+                          color: isFileSelected.value ? AppColors.primary : Colors.black,
+                          size: 24.sp,
+                        ),
+                      ),
+                      SizedBox(width: 16.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isFileSelected.value 
+                                  ? 'Prescription_rx.pdf' 
+                                  : 'Choose from files',
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: const Color(0xFF1E232C),
+                              ),
+                            ),
+                            SizedBox(height: 4.h),
+                            Text(
+                              isFileSelected.value 
+                                  ? 'Document uploaded · Ready to submit' 
+                                  : 'Upload ${selectedPrescriptionType.value == 'Private' ? 'RX' : 'NHS'} prescription',
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: Colors.grey.shade500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (isFileSelected.value)
+                        IconButton(
+                          onPressed: () => isFileSelected.value = false,
+                          icon: Container(
+                            padding: EdgeInsets.all(4.w),
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade100,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(Icons.close, size: 14.sp, color: Colors.grey),
+                          ),
+                        )
+                      else
+                        Icon(Icons.chevron_right, color: Colors.grey.shade400),
+                    ],
+                  ),
+                ),
+              )),
+              SizedBox(height: 32.h),
+              Obx(() {
+                final bool isReady = isFileSelected.value || isPrescriptionCodeEntered.value;
+                return CustomButton(
+                  text: 'Confirm Prescription',
+                  onPressed: isReady ? uploadPrescription : () {},
+                  isActive: isReady,
+                );
+              }),
+              SizedBox(height: 24.h),
+            ],
+          ),
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  void showPrescriptionTypeSelection() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Add Prescription',
+                  style: TextStyle(
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => Get.back(),
+                  icon: Container(
+                    padding: EdgeInsets.all(4.w),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(Icons.close, size: 20.sp, color: Colors.black),
+                  ),
+                ),
+              ],
+            ),
+            const Divider(),
+            SizedBox(height: 24.h),
+            _buildPrescriptionOption(
+              title: 'NHS Prescription',
+              subtitle: 'Provided by your GP or NHS service',
+              iconText: 'NHS',
+              iconColor: const Color(0xFF005EB8), // NHS Blue
+              onTap: () {
+                Get.back();
+                showUploadPrescriptionModal('NHS');
+              },
+            ),
+            SizedBox(height: 16.h),
+            _buildPrescriptionOption(
+              title: 'Private Prescription',
+              subtitle: 'From a private doctor or specialist',
+              iconText: 'RX',
+              iconColor: AppColors.primary,
+              onTap: () {
+                Get.back();
+                showUploadPrescriptionModal('Private');
+              },
+            ),
+            SizedBox(height: 24.h),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  Widget _buildPrescriptionOption({
+    required String title,
+    required String subtitle,
+    required String iconText,
+    required Color iconColor,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Container(
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF9FAFB),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 48.w,
+              height: 48.w,
+              decoration: BoxDecoration(
+                color: iconColor,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Text(
+                  iconText,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                  SizedBox(height: 4.h),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: Colors.grey.shade500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: Colors.grey.shade400),
+          ],
+        ),
+      ),
+    );
   }
 
   void incrementQuantity() => quantity.value++;

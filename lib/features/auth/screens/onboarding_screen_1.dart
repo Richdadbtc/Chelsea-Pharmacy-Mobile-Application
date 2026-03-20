@@ -5,7 +5,6 @@ import 'package:video_player/video_player.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
-import '../controllers/auth_controller.dart';
 import '../../../routes/app_routes.dart';
 
 class OnboardingScreen1 extends StatefulWidget {

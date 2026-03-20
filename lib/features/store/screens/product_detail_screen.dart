@@ -7,6 +7,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/store_controller.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class ProductDetailScreen extends GetView<StoreController> {
   const ProductDetailScreen({super.key});
@@ -19,25 +20,128 @@ class ProductDetailScreen extends GetView<StoreController> {
     }
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeader(product),
-                  _buildProductInfo(product),
-                  _buildIntakeSelector(),
-                  _buildSection('Product Details', product['details']),
-                  _buildSection('How to Use', product['howToUse']),
-                  _buildSection('Safety Information', product['safetyInfo']),
-                  SizedBox(height: 32.h),
-                ],
+          Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildHeader(product),
+                      _buildProductInfo(product),
+                      if (product['requiresPrescription'] == true) 
+                        _buildPrescriptionSection(),
+                      _buildIntakeSelector(),
+                      _buildSection('Product Details', product['description']),
+                      _buildSection('How to Use', 'Take 1-2 tablets every 4-6 hours as needed. Do not exceed 8 tablets in 24 hours.'),
+                      _buildSection('Safety Information', 'Do not take with other paracetamol-containing products. Consult a doctor if symptoms persist.'),
+                      SizedBox(height: 32.h),
+                    ],
+                  ),
+                ),
               ),
+              _buildBottomAction(product),
+            ],
+          ),
+          Obx(() => controller.isLoading.value 
+              ? UIUtils.loadingSpinner() 
+              : const SizedBox.shrink()),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPrescriptionSection() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Divider(),
+          SizedBox(height: 16.h),
+          Text(
+            'Prescription Required',
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1E232C),
             ),
           ),
-          _buildBottomAction(product),
+          SizedBox(height: 8.h),
+          Text(
+            'This medicine requires a valid prescription before purchase.',
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey.shade500,
+              height: 1.4,
+            ),
+          ),
+          SizedBox(height: 20.h),
+          Obx(() {
+            if (controller.hasUploadedPrescription.value) {
+              return Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(8.w),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withOpacity(0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.check,
+                      color: AppColors.primary,
+                      size: 20.sp,
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Prescription added',
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1E232C),
+                          ),
+                        ),
+                        Text(
+                          '${controller.selectedPrescriptionType.value} Prescription',
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            color: Colors.grey.shade500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: controller.showPrescriptionTypeSelection,
+                    child: Text(
+                      'Change',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }
+            return CustomButton(
+              text: 'Add Prescription',
+              onPressed: controller.showPrescriptionTypeSelection,
+              backgroundColor: Colors.white,
+              textColor: AppColors.primary,
+              isActive: true,
+            );
+          }),
+          SizedBox(height: 16.h),
+          const Divider(),
         ],
       ),
     );
@@ -241,16 +345,22 @@ class ProductDetailScreen extends GetView<StoreController> {
               ],
             ),
             SizedBox(height: 24.h),
-            CustomButton(
-              icon: SvgPicture.asset(
-                AppAssets.cartIcon,
-                width: 20.sp,
-                height: 20.sp,
-                colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-              ),
-              text: 'Add to cart - £${product['price'].toStringAsFixed(2)}',
-              onPressed: controller.addToCart,
-            ),
+            Obx(() {
+              final bool requiresPrescription = product['requiresPrescription'] ?? false;
+              final bool canAddToCart = !requiresPrescription || controller.hasUploadedPrescription.value;
+              
+              return CustomButton(
+                icon: SvgPicture.asset(
+                  AppAssets.cartIcon,
+                  width: 20.sp,
+                  height: 20.sp,
+                  colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                ),
+                text: 'Add to cart - £${product['price'].toStringAsFixed(2)}',
+                onPressed: controller.addToCart,
+                isActive: canAddToCart,
+              );
+            }),
           ],
         ),
       ),
