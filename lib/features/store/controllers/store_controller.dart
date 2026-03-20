@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
@@ -25,7 +24,7 @@ class StoreController extends GetxController {
       'name': 'Paracetamol 500mg Tablets',
       'category': 'Pain Relief',
       'price': 234.00,
-      'image': AppAssets.fluVaccination1,
+      'image': 'assets/images/flu_vaccination_1.png',
       'description': 'Effective pain relief for headaches and more.',
       'requiresPrescription': true,
     },
@@ -34,7 +33,7 @@ class StoreController extends GetxController {
       'name': 'Ibuprofen 400mg Tablets',
       'category': 'Vacinations',
       'price': 3.99,
-      'image': AppAssets.fluVaccination2,
+      'image': 'assets/images/flu_vaccination_2.png',
       'description': 'Effective pain relief for headaches, toothaches, and fever reduction.',
       'requiresPrescription': false,
     },
@@ -43,7 +42,7 @@ class StoreController extends GetxController {
       'name': 'Vitamin C 1000mg',
       'category': 'Vitamins',
       'price': 8.50,
-      'image': AppAssets.fluVaccination1,
+      'image': 'assets/images/flu_vaccination_1.png',
       'description': 'Support your immune system with Vitamin C.',
       'requiresPrescription': false,
     },
@@ -52,7 +51,7 @@ class StoreController extends GetxController {
       'name': 'Amoxicillin 500mg Capsules',
       'category': 'Antibiotics',
       'price': 15.99,
-      'image': AppAssets.fluVaccination2,
+      'image': 'assets/images/flu_vaccination_2.png',
       'description': 'Broad-spectrum antibiotic for bacterial infections.',
       'requiresPrescription': true,
     },
@@ -61,7 +60,7 @@ class StoreController extends GetxController {
       'name': 'Ventolin Evohaler',
       'category': 'Asthma',
       'price': 9.50,
-      'image': AppAssets.fluVaccination1,
+      'image': 'assets/images/flu_vaccination_1.png',
       'description': 'Relief for asthma and breathing difficulties.',
       'requiresPrescription': true,
     },
@@ -70,7 +69,7 @@ class StoreController extends GetxController {
       'name': 'Loratadine 10mg Tablets',
       'category': 'Allergy',
       'price': 5.49,
-      'image': AppAssets.fluVaccination2,
+      'image': 'assets/images/flu_vaccination_2.png',
       'description': 'Non-drowsy relief from hayfever and allergies.',
       'requiresPrescription': false,
     },
@@ -79,7 +78,7 @@ class StoreController extends GetxController {
       'name': 'Omega-3 Fish Oil 1000mg',
       'category': 'Vitamins',
       'price': 12.00,
-      'image': AppAssets.fluVaccination1,
+      'image': 'assets/images/flu_vaccination_1.png',
       'description': 'Supports heart, brain, and eye health.',
       'requiresPrescription': false,
     },
@@ -88,7 +87,7 @@ class StoreController extends GetxController {
       'name': 'Metformin 500mg Tablets',
       'category': 'Diabetes',
       'price': 10.25,
-      'image': AppAssets.fluVaccination2,
+      'image': 'assets/images/flu_vaccination_2.png',
       'description': 'Helps control blood sugar levels in type 2 diabetes.',
       'requiresPrescription': true,
     },
@@ -177,19 +176,19 @@ class StoreController extends GetxController {
         'name': 'Paracetamol 500mg Tablets',
         'price': 3.99,
         'quantity': 2,
-        'image': AppAssets.fluVaccination1,
+        'image': 'assets/images/flu_vaccination_1.png',
       },
       {
         'name': 'Paracetamol 500mg Tablets',
         'price': 3.99,
         'quantity': 2,
-        'image': AppAssets.fluVaccination1,
+        'image': 'assets/images/flu_vaccination_1.png',
       },
       {
         'name': 'Paracetamol 500mg Tablets',
         'price': 3.99,
         'quantity': 2,
-        'image': AppAssets.fluVaccination1,
+        'image': 'assets/images/flu_vaccination_1.png',
       },
     ]);
     _updateCartCount();
@@ -336,7 +335,7 @@ class StoreController extends GetxController {
                     Get.back();
                   }
                 },
-                backgroundImage: AppAssets.mainButton,
+                backgroundImage: 'assets/icons/main_button.png',
               ),
               SizedBox(height: 24.h),
             ],

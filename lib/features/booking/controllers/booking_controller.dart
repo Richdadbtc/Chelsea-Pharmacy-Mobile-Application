@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
@@ -102,7 +101,7 @@ class BookingController extends GetxController {
       'description': 'Consult with our experienced pharmacists for general health advice.',
       'price': 25.0,
       'duration': '15 mins',
-      'image': AppAssets.fluVaccination1
+      'image': 'assets/images/flu_vaccination_1.png'
     },
     {
       'id': '2',
@@ -110,7 +109,7 @@ class BookingController extends GetxController {
       'description': 'Book your flu shot or other essential vaccinations.',
       'price': 40.0,
       'duration': '20 mins',
-      'image': AppAssets.fluVaccination2
+      'image': 'assets/images/flu_vaccination_2.png'
     },
     {
       'id': '3',
@@ -118,7 +117,7 @@ class BookingController extends GetxController {
       'description': 'Comprehensive health check-up including blood pressure and glucose.',
       'price': 60.0,
       'duration': '30 mins',
-      'image': AppAssets.fluVaccination1
+      'image': 'assets/images/flu_vaccination_1.png'
     },
   ];
 

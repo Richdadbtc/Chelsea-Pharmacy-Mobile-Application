@@ -52,7 +52,7 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: "assets/images/app icon1.png"
+  image_path: "assets/images/app_icon1.png"
   min_sdk_android: 21 # flutter_launcher_icons requires this for some features
 
 dependency_overrides:
@@ -72,6 +72,9 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/images/auth_logo.png
+    - assets/images/app_icon1.png
+    - assets/images/logo.png
     - assets/icons/
     - assets/video/
 

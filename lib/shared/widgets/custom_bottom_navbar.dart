@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../core/constants/app_assets.dart';
-import '../../core/constants/app_colors.dart';
+import 'package:get/get.dart';
+import '../../../core/constants/app_colors.dart';
+import '../../../routes/app_routes.dart';
 
-class CustomBottomNavBar extends StatelessWidget {
+class CustomBottomNavbar extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;
 
-  const CustomBottomNavBar({
+  const CustomBottomNavbar({
     super.key,
     required this.currentIndex,
     required this.onTap,
@@ -17,30 +18,31 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 80.h,
+      height: 85.h,
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
         ],
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(0, 'Home', AppAssets.homeIcon),
-          _buildNavItem(1, 'Services', AppAssets.servicesIcon),
-          _buildNavItem(2, 'Store', AppAssets.storeIcon),
-          _buildNavItem(3, 'Appointment', AppAssets.appointmentIcon),
-          _buildNavItem(4, 'Profile', AppAssets.profileIcon),
+          _buildNavItem(0, 'assets/icons/home.svg', 'Home'),
+          _buildNavItem(1, 'assets/icons/services.svg', 'Services'),
+          _buildNavItem(2, 'assets/icons/store.svg', 'Store'),
+          _buildNavItem(3, 'assets/icons/appointment.svg', 'Appointments'),
+          _buildNavItem(4, 'assets/icons/profile.svg', 'Profile'),
         ],
       ),
     );
   }
 
-  Widget _buildNavItem(int index, String label, String iconPath) {
+  Widget _buildNavItem(int index, String iconPath, String label) {
     final bool isActive = currentIndex == index;
     final Color color = isActive ? AppColors.primary : AppColors.secondary;
     

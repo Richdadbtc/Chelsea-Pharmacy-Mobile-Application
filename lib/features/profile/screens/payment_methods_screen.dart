@@ -6,7 +6,6 @@ import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_assets.dart';
 
 class PaymentMethodsScreen extends GetView<ProfileController> {
   const PaymentMethodsScreen({super.key});

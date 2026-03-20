@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
-import '../../../routes/app_routes.dart';
 import '../../../core/utils/ui_utils.dart';
 
 class LoginScreen extends GetView<AuthController> {
@@ -42,7 +40,7 @@ class LoginScreen extends GetView<AuthController> {
                   SizedBox(height: 20.h),
                   // Logo
                   Image.asset(
-                    AppAssets.authLogo,
+                    'assets/images/auth_logo.png',
                     width: 250.w,
                   ),
                   SizedBox(height: 30.h),

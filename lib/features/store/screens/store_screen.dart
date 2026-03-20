@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../core/constants/app_assets.dart';
+import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../shared/widgets/custom_button.dart';
-import '../controllers/store_controller.dart';
 import '../../../routes/app_routes.dart';
+import '../../../shared/widgets/custom_bottom_navbar.dart';
+import '../controllers/store_controller.dart';
 
 class StoreScreen extends GetView<StoreController> {
   const StoreScreen({super.key});
@@ -16,69 +15,12 @@ class StoreScreen extends GetView<StoreController> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              _buildSearchBar(),
-              _buildCategories(),
-              Obx(() {
-                if (controller.filteredProducts.isEmpty) {
-                  return SizedBox(
-                    height: 0.5.sh, // Take half the screen height for empty state
-                    child: _buildEmptyState(),
-                  );
-                }
-                return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  child: Column(
-                    children: [
-                      SizedBox(height: 16.h),
-                      _buildPromoBanner(),
-                      SizedBox(height: 24.h),
-                      _buildProductGrid(),
-                      SizedBox(height: 24.h),
-                    ],
-                  ),
-                );
-              }),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState() {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 40.w),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'No product found',
-              style: TextStyle(
-                fontSize: 22.sp,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
-            SizedBox(height: 12.h),
-            Text(
-              "We couldn't find what you're looking for.",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16.sp,
-                color: Colors.grey,
-              ),
-            ),
-            SizedBox(height: 40.h),
-            CustomButton(
-              text: 'Request this product',
-              onPressed: () => Get.toNamed(AppRoutes.requestProduct),
-              width: 250.w,
+            _buildHeader(),
+            _buildCategories(),
+            Expanded(
+              child: _buildProductGrid(),
             ),
           ],
         ),
@@ -88,84 +30,89 @@ class StoreScreen extends GetView<StoreController> {
 
   Widget _buildHeader() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+      padding: EdgeInsets.all(24.w),
       child: Row(
         children: [
-          Expanded(
-            child: Text(
-              'Pharmacy Store',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 24.sp,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFF1E232C),
-              ),
-            ),
-          ),
-          SizedBox(width: 16.w),
-          InkWell(
-            onTap: () => Get.toNamed(AppRoutes.cart),
-            borderRadius: BorderRadius.circular(24.r),
-            child: Stack(
-              clipBehavior: Clip.none,
+          Expanded(child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: EdgeInsets.all(10.w),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.02),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: SvgPicture.asset(
-                    AppAssets.cartIcon,
-                    width: 24.sp,
-                    height: 24.sp,
-                    colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
+                Text(
+                  'Pharmacy Store',
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
                   ),
                 ),
-                Obx(() => controller.cartCount.value > 0
-                    ? Positioned(
-                        right: -4.w,
-                        top: -4.h,
-                        child: AnimatedScale(
-                          scale: 1.0,
-                          duration: const Duration(milliseconds: 300),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(10.r),
-                              border: Border.all(color: Colors.white, width: 2),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
-                                  blurRadius: 4,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Text(
-                              controller.cartCount.value.toString(),
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.bold,
-                                height: 1,
-                              ),
-                            ),
-                          ),
-                        ),
-                      )
-                    : const SizedBox.shrink()),
+                SizedBox(height: 4.h),
+                Text(
+                  'Find your medications and wellness products',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
               ],
             ),
+          ),
+          _buildCartBadge(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCartBadge() {
+    return GestureDetector(
+      onTap: () => Get.toNamed(AppRoutes.cart),
+      child: Stack(
+        children: [
+          Container(
+            padding: EdgeInsets.all(10.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.grey.shade100),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.02),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: SvgPicture.asset(
+              'assets/icons/cart_icon.svg',
+              width: 24.sp,
+              height: 24.sp,
+              colorFilter: const ColorFilter.mode(Color(0xFF1E232C), BlendMode.srcIn),
+            ),
+          ),
+          Positioned(
+            right: 0,
+            top: 0,
+            child: Obx(() => controller.cartCount.value > 0
+                ? Container(
+                    padding: EdgeInsets.all(4.w),
+                    decoration: const BoxDecoration(
+                      color: AppColors.primary,
+                      shape: BoxShape.circle,
+                    ),
+                    constraints: BoxConstraints(
+                      minWidth: 18.w,
+                      minHeight: 18.w,
+                    ),
+                    child: Center(
+                      child: Text(
+                        '${controller.cartCount.value}',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink()),
           ),
         ],
       ),
@@ -294,7 +241,7 @@ class StoreScreen extends GetView<StoreController> {
           ),
           SizedBox(width: 16.w),
           Image.asset(
-            AppAssets.storeBannerIcon,
+            'assets/icons/store_banner_icon.png',
             width: 80.w,
             height: 80.w,
             fit: BoxFit.contain,
@@ -306,7 +253,7 @@ class StoreScreen extends GetView<StoreController> {
                 shape: BoxShape.circle,
               ),
               child: SvgPicture.asset(
-                AppAssets.cartIcon,
+                'assets/icons/cart_icon.svg',
                 width: 40.sp,
                 height: 40.sp,
                 colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),

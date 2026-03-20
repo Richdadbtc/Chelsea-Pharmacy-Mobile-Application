@@ -24,7 +24,7 @@ class MainScreen extends GetView<MainController> {
           ProfileScreen(),
         ],
       )),
-      bottomNavigationBar: Obx(() => CustomBottomNavBar(
+      bottomNavigationBar: Obx(() => CustomBottomNavbar(
         currentIndex: controller.currentIndex,
         onTap: controller.changeTabIndex,
       )),

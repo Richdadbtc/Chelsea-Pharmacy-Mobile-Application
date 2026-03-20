@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:icons_plus/icons_plus.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
@@ -41,7 +38,7 @@ class SignupScreen extends GetView<AuthController> {
                   SizedBox(height: 20.h),
                   // Logo
                   Image.asset(
-                    AppAssets.authLogo,
+                    'assets/images/auth_logo.png',
                     width: 220.w,
                   ),
                   SizedBox(height: 20.h),

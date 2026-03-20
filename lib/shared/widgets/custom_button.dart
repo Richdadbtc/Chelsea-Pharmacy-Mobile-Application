@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../core/constants/app_assets.dart';
 import '../../core/constants/app_colors.dart';
 
 class CustomButton extends StatelessWidget {
@@ -40,7 +39,7 @@ class CustomButton extends StatelessWidget {
     // Default logic based on isActive
     if (backgroundImage == null && gradientColors == null && backgroundColor == null) {
       if (isActive) {
-        effectiveBackgroundImage = AppAssets.mainButton;
+        effectiveBackgroundImage = 'assets/icons/main_button.png';
       } else {
         effectiveGradientColors = const [Color(0xFF86A8C4), Color(0xFFA1D1D2)];
       }

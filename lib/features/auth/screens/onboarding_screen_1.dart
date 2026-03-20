@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:video_player/video_player.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../routes/app_routes.dart';
+import '../controllers/auth_controller.dart';
 
 class OnboardingScreen1 extends StatefulWidget {
   const OnboardingScreen1({super.key});
@@ -15,24 +15,24 @@ class OnboardingScreen1 extends StatefulWidget {
 }
 
 class _OnboardingScreen1State extends State<OnboardingScreen1> {
-  late VideoPlayerController _controller;
+  late VideoPlayerController _videoController;
   final PageController _pageController = PageController();
-  final RxInt _currentPage = 0.obs;
+  int _currentPage = 0;
 
   @override
   void initState() {
     super.initState();
-    _controller = VideoPlayerController.asset(AppAssets.onboardingVideo)
+    _videoController = VideoPlayerController.asset('assets/video/Video-onbording.mp4')
       ..initialize().then((_) {
-        _controller.play();
-        _controller.setLooping(true);
+        _videoController.setLooping(true);
+        _videoController.play();
         setState(() {});
       });
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _videoController.dispose();
     _pageController.dispose();
     super.dispose();
   }
@@ -134,14 +134,14 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
       body: Stack(
         children: [
           // Shared Video Background
-          if (_controller.value.isInitialized)
+          if (_videoController.value.isInitialized)
             Positioned.fill(
               child: FittedBox(
                 fit: BoxFit.cover,
                 child: SizedBox(
-                  width: _controller.value.size.width,
-                  height: _controller.value.size.height,
-                  child: VideoPlayer(_controller),
+                  width: _videoController.value.size.width,
+                  height: _videoController.value.size.height,
+                  child: VideoPlayer(_videoController),
                 ),
               ),
             )
@@ -159,7 +159,11 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
           // PageView for content
           PageView(
             controller: _pageController,
-            onPageChanged: (index) => _currentPage.value = index,
+            onPageChanged: (index) {
+              setState(() {
+                _currentPage = index;
+              });
+            },
             children: [
               _buildPage(
                 title: 'Healthcare made\nsimple',
@@ -186,7 +190,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
             bottom: 160.h,
             left: 0,
             right: 0,
-            child: Obx(() => Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(2, (index) => Container(
                 width: 8.w,
@@ -194,10 +198,10 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                 margin: EdgeInsets.symmetric(horizontal: 4.w),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: _currentPage.value == index ? Colors.white : Colors.white.withOpacity(0.3),
+                  color: _currentPage == index ? Colors.white : Colors.white.withOpacity(0.3),
                 ),
               )),
-            )),
+            ),
           ),
         ],
       ),

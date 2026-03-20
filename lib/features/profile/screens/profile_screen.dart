@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../controllers/profile_controller.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 
@@ -62,7 +61,7 @@ class ProfileScreen extends GetView<ProfileController> {
               _buildDivider(),
               _buildProfileItem(
                 iconWidget: SvgPicture.asset(
-                  AppAssets.cartIcon,
+                  'assets/icons/cart_icon.svg',
                   width: 24.sp,
                   height: 24.sp,
                   colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
@@ -74,7 +73,7 @@ class ProfileScreen extends GetView<ProfileController> {
               _buildSectionTitle('ACTIVITY'),
               Obx(() => _buildProfileItem(
                 iconWidget: SvgPicture.asset(
-                  AppAssets.cartIcon,
+                  'assets/icons/cart_icon.svg',
                   width: 24.sp,
                   height: 24.sp,
                   colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),

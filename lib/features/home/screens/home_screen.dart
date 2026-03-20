@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
+import '../../../shared/widgets/custom_bottom_navbar.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/home_controller.dart';
 
@@ -13,28 +14,21 @@ class HomeScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(context),
+              _buildHeader(),
               _buildSearchBar(),
               _buildBanner(),
+              _buildSectionHeader('Shop by Category', onSeeAll: controller.goToStore),
               _buildCategories(),
-              Obx(() => Column(
-                children: [
-                  if (controller.upcomingAppointments.isNotEmpty)
-                    _buildUpcomingAppointments(context),
-                  if (controller.recommendedServices.isNotEmpty)
-                    _buildRecommendedServices(context),
-                  if (controller.popularServices.isNotEmpty)
-                    _buildPopularServices(context),
-                  if (controller.topServices.isNotEmpty)
-                    _buildTopServices(context),
-                ],
-              )),
-              SizedBox(height: 20.h),
+              _buildUpcomingAppointments(context),
+              _buildSectionHeader('Popular Services', onSeeAll: controller.goToServices),
+              _buildPopularServices(context),
+              SizedBox(height: 24.h),
             ],
           ),
         ),
@@ -42,7 +36,7 @@ class HomeScreen extends GetView<HomeController> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
       child: Row(
@@ -412,7 +406,7 @@ class HomeScreen extends GetView<HomeController> {
                     CustomButton(
                       text: 'Join Consultation',
                       onPressed: () => Get.toNamed(AppRoutes.consultationWaiting),
-                      backgroundImage: AppAssets.mainButton,
+                      backgroundImage: 'assets/icons/main_button.png',
                     ),
                   ],
                 ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/store_controller.dart';
@@ -194,7 +193,7 @@ class OrderConfirmationScreen extends GetView<StoreController> {
                     // Navigate to order status or just go home for now
                     Get.offAllNamed(AppRoutes.main);
                   },
-                  backgroundImage: AppAssets.mainButton,
+                  backgroundImage: 'assets/icons/main_button.png',
                 ),
               ),
             ],

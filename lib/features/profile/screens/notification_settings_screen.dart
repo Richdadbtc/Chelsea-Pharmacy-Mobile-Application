@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import '../controllers/profile_controller.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 
 class NotificationSettingsScreen extends GetView<ProfileController> {
@@ -61,7 +60,7 @@ class NotificationSettingsScreen extends GetView<ProfileController> {
                 _buildDivider(),
                 Obx(() => _buildNotificationToggle(
                       iconWidget: SvgPicture.asset(
-                        AppAssets.cartIcon,
+                        'assets/icons/cart_icon.svg',
                         width: 24.sp,
                         height: 24.sp,
                         colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),

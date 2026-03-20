@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/appointment_controller.dart';
 
@@ -16,8 +15,14 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
           // Doctor's Video (Main background)
           Positioned.fill(
             child: Image.network(
-              'https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=1000&auto=format&fit=crop', // Professional doctor image
+              'https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=1000&auto=format&fit=crop', // Professional doctor image
               fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => Container(
+                color: Colors.grey.shade900,
+                child: Center(
+                  child: Icon(Icons.person, color: Colors.white.withOpacity(0.1), size: 100.sp),
+                ),
+              ),
             ),
           ),
           
@@ -74,6 +79,12 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                     ? Image.network(
                         'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop',
                         fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          color: Colors.grey.shade800,
+                          child: Center(
+                            child: Icon(Icons.person, color: Colors.white.withOpacity(0.5), size: 40.sp),
+                          ),
+                        ),
                       )
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -237,7 +248,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                   Get.back(); // Close dialog
                   Get.back(); // Exit call
                 },
-                backgroundImage: AppAssets.mainButton,
+                backgroundImage: 'assets/icons/main_button.png',
               ),
             ],
           ),

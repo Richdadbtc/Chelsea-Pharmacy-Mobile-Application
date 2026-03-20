@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
@@ -491,7 +490,7 @@ class CheckoutScreen extends GetView<StoreController> {
                         CustomButton(
                           text: 'Add Address',
                           onPressed: controller.showAddAddressBottomSheet,
-                          backgroundImage: AppAssets.mainButton,
+                          backgroundImage: 'assets/icons/main_button.png',
                         ),
                       ],
                     )),

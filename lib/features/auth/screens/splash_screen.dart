@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controllers/auth_controller.dart';
 
@@ -17,7 +15,7 @@ class SplashScreen extends GetView<AuthController> {
           // Background Image
           Positioned.fill(
             child: Image.asset(
-              AppAssets.splashBg,
+              'assets/images/splash_bg.png',
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => Container(
                 color: AppColors.primary,
@@ -41,7 +39,7 @@ class SplashScreen extends GetView<AuthController> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Image.asset(
-                    AppAssets.splashLogo,
+                    'assets/images/logo.png',
                     width: 250.w,
                   ),
                 ],

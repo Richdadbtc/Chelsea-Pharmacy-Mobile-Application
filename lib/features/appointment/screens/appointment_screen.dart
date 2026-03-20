@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../routes/app_routes.dart';
@@ -490,7 +489,7 @@ class AppointmentScreen extends GetView<AppointmentController> {
             CustomButton(
               text: 'Done',
               onPressed: () => Get.back(),
-              backgroundImage: AppAssets.mainButton,
+              backgroundImage: 'assets/icons/main_button.png',
             ),
             SizedBox(height: 16.h),
           ],
@@ -564,7 +563,7 @@ class AppointmentScreen extends GetView<AppointmentController> {
                 Get.back();
                 // Handle actual update
               },
-              backgroundImage: AppAssets.mainButton,
+              backgroundImage: 'assets/icons/main_button.png',
             ),
             SizedBox(height: 16.h),
             Center(
@@ -769,7 +768,7 @@ class AppointmentScreen extends GetView<AppointmentController> {
                 Get.back();
                 _showConfirmRescheduleSheet();
               },
-              backgroundImage: AppAssets.mainButton,
+              backgroundImage: 'assets/icons/main_button.png',
             ),
             SizedBox(height: 16.h),
           ],
@@ -1086,7 +1085,7 @@ class AppointmentScreen extends GetView<AppointmentController> {
           // Other actions
         }
       },
-      backgroundImage: AppAssets.mainButton,
+      backgroundImage: 'assets/icons/main_button.png',
     );
   }
 }
