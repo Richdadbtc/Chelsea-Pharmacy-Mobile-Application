@@ -61,40 +61,43 @@ class HomeScreen extends GetView<HomeController> {
               ),
             ],
           ),
-          Stack(
-            children: [
-              Container(
-                padding: EdgeInsets.all(8.w),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.grey.shade200),
-                ),
-                child: Icon(
-                  Icons.notifications_none_outlined,
-                  size: 26.sp,
-                  color: const Color(0xFF1E232C),
-                ),
-              ),
-              Positioned(
-                right: 0,
-                top: 0,
-                child: Container(
-                  padding: EdgeInsets.all(4.w),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF2FA6A8),
+          GestureDetector(
+            onTap: () => Get.toNamed(AppRoutes.notification),
+            child: Stack(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
+                    border: Border.all(color: Colors.grey.shade200),
                   ),
-                  child: Text(
-                    '12',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.bold,
+                  child: Icon(
+                    Icons.notifications_none_outlined,
+                    size: 26.sp,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: Container(
+                    padding: EdgeInsets.all(4.w),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF2FA6A8),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      '12',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -412,7 +415,7 @@ class HomeScreen extends GetView<HomeController> {
                   CustomButton(
                     text: 'Join Consultation',
                     onPressed: () => Get.toNamed(AppRoutes.consultationWaiting),
-                    backgroundColor: const Color(0xFF2FA6A8),
+                    backgroundImage: 'assets/icons/main_button.png',
                     height: 52.h,
                   ),
                 ],

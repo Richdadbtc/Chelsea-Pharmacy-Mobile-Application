@@ -14,29 +14,23 @@ class StoreScreen extends GetView<StoreController> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(),
-            _buildSearchBar(),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildCategories(),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-                      child: _buildPromoBanner(),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: _buildProductGrid(),
-                    ),
-                    SizedBox(height: 24.h),
-                  ],
-                ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              _buildHeader(),
+              _buildSearchBar(),
+              _buildCategories(),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+                child: _buildPromoBanner(),
               ),
-            ),
-          ],
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: _buildProductGrid(),
+              ),
+              SizedBox(height: 24.h),
+            ],
+          ),
         ),
       ),
     );
