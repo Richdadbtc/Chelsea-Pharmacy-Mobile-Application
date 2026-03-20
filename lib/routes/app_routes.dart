@@ -48,8 +48,6 @@ import '../features/store/screens/prescription_screen.dart';
 import '../features/store/screens/product_detail_screen.dart';
 import '../features/store/screens/standard_product_detail_screen.dart';
 import '../features/store/screens/request_product_screen.dart';
-import '../features/store/screens/store_screen.dart';
-import '../features/store/controllers/prescription_controller.dart';
 
 class AppRoutes {
   static const String splash = '/splash';

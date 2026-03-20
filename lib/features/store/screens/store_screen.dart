@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
-import '../../../shared/widgets/custom_bottom_navbar.dart';
 import '../controllers/store_controller.dart';
 
 class StoreScreen extends GetView<StoreController> {
@@ -18,9 +17,17 @@ class StoreScreen extends GetView<StoreController> {
         child: Column(
           children: [
             _buildHeader(),
-            _buildCategories(),
+            _buildSearchBar(),
             Expanded(
-              child: _buildProductGrid(),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildCategories(),
+                    _buildProductGrid(),
+                    SizedBox(height: 24.h),
+                  ],
+                ),
+              ),
             ),
           ],
         ),

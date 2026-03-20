@@ -119,6 +119,38 @@ class BookingController extends GetxController {
       'duration': '30 mins',
       'image': 'assets/images/flu_vaccination_1.png'
     },
+    {
+      'id': '4',
+      'name': 'Travel Clinic',
+      'description': 'Expert advice and vaccinations for your upcoming trips abroad.',
+      'price': 35.0,
+      'duration': '20 mins',
+      'image': 'assets/images/flu_vaccination_2.png'
+    },
+    {
+      'id': '5',
+      'name': 'Smoking Cessation',
+      'description': 'Personalized support plan to help you quit smoking for good.',
+      'price': 0.0,
+      'duration': '30 mins',
+      'image': 'assets/images/flu_vaccination_1.png'
+    },
+    {
+      'id': '6',
+      'name': 'Weight Management',
+      'description': 'Professional guidance to help you reach and maintain a healthy weight.',
+      'price': 20.0,
+      'duration': '15 mins',
+      'image': 'assets/images/flu_vaccination_2.png'
+    },
+    {
+      'id': '7',
+      'name': 'Ear Wax Removal',
+      'description': 'Safe and effective microsuction for clear and comfortable hearing.',
+      'price': 55.0,
+      'duration': '20 mins',
+      'image': 'assets/images/flu_vaccination_1.png'
+    },
   ];
 
   void selectService(Map<String, dynamic> service) {

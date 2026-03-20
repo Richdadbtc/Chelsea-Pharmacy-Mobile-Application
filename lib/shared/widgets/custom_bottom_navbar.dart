@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../routes/app_routes.dart';
 
 class CustomBottomNavbar extends StatelessWidget {
   final int currentIndex;
@@ -44,45 +42,34 @@ class CustomBottomNavbar extends StatelessWidget {
 
   Widget _buildNavItem(int index, String iconPath, String label) {
     final bool isActive = currentIndex == index;
-    final Color color = isActive ? AppColors.primary : AppColors.secondary;
+    final Color activeColor = const Color(0xFF2FA6A8);
+    final Color inactiveColor = const Color(0xFF9CA3AF);
+    final Color color = isActive ? activeColor : inactiveColor;
     
-    // Reduce size for Appointment and Profile icons for better visual balance
-    final double iconSize = (index == 3 || index == 4) ? 20.w : 24.w;
-
     return Expanded(
       child: InkWell(
         onTap: () => onTap(index),
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-              decoration: BoxDecoration(
-                color: isActive ? AppColors.primary.withOpacity(0.1) : Colors.transparent,
-                borderRadius: BorderRadius.circular(20.r),
-              ),
-              child: SvgPicture.asset(
-                iconPath,
-                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-                width: iconSize,
-                height: iconSize,
-                fit: BoxFit.contain,
-                placeholderBuilder: (BuildContext context) => Icon(
-                  Icons.image_not_supported_outlined,
-                  color: color,
-                  size: iconSize,
-                ),
-              ),
+            SvgPicture.asset(
+              iconPath,
+              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+              width: 24.w,
+              height: 24.w,
+              fit: BoxFit.contain,
             ),
-            SizedBox(height: 4.h),
+            SizedBox(height: 6.h),
             Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: color,
-                fontSize: 10.sp,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+                fontSize: 11.sp,
+                fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
           ],

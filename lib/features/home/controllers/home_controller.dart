@@ -47,7 +47,7 @@ class HomeController extends GetxController {
   ];
 
   // Mock data for upcoming appointments
-  final List<Map<String, dynamic>> upcomingAppointments = [
+  final upcomingAppointments = <Map<String, dynamic>>[
     {
       'title': 'Flu Vaccination',
       'status': 'Rescheduled',
@@ -56,7 +56,7 @@ class HomeController extends GetxController {
       'type': 'Online Consultation',
       'startsIn': 'Starts in 3 days',
     },
-  ];
+  ].obs;
 
   // Original data
   final List<Map<String, dynamic>> _allRecommendedServices = [
@@ -67,59 +67,97 @@ class HomeController extends GetxController {
       'duration': '15 minutes',
       'image': 'assets/images/flu_vaccination_2.png',
       'consultationType': 'Online',
-      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service. Our trained pharmacists administer the vaccine with minimal discomfort.',
-      'whoIsThisFor': 'Adults and children over 2 years old, especially recommended for those at higher risk including elderly, pregnant women, and those with chronic conditions.',
+      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service.',
+      'whoIsThisFor': 'Adults and children over 2 years old.',
       'importantNotes': 'Please inform us of any allergies before the appointment.',
     },
     {
+      'title': 'General Health Check',
+      'category': 'HEALTH CHECK',
+      'price': '£50',
+      'duration': '20 minutes',
+      'image': 'assets/images/onboarding_1.png',
+      'consultationType': 'In-person',
+      'about': 'A comprehensive health check to monitor your vital signs.',
+      'whoIsThisFor': 'Anyone looking for a regular health assessment.',
+      'importantNotes': 'No special preparation needed.',
+    },
+    {
       'title': 'Blood Pressure Check',
-      'category': 'Health Check',
-      'price': '£234',
-      'duration': '15 minutes',
+      'category': 'HEALTH CHECK',
+      'price': '£10',
+      'duration': '10 minutes',
       'image': 'assets/images/flu_vaccination_1.png',
       'consultationType': 'In-person',
-      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service. Our trained pharmacists administer the vaccine with minimal discomfort.',
-      'whoIsThisFor': 'Adults and children over 2 years old, especially recommended for those at higher risk including elderly, pregnant women, and those with chronic conditions.',
-      'importantNotes': 'Please inform us of any allergies before the appointment.',
+      'about': 'Quick and accurate blood pressure monitoring.',
+      'whoIsThisFor': 'Adults concerned about their blood pressure.',
+      'importantNotes': 'Sit quietly for 5 minutes before the test.',
     },
   ];
 
   final List<Map<String, dynamic>> _allPopularServices = [
     {
-      'title': 'NHS Flu Vaccination',
+      'title': 'Flu Vaccination',
       'category': 'VACCINATIONS',
       'price': '£234',
       'duration': '15 minutes',
       'image': 'assets/images/flu_vaccination_1.png',
       'consultationType': 'Online',
-      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service. Our trained pharmacists administer the vaccine with minimal discomfort.',
-      'whoIsThisFor': 'Adults and children over 2 years old, especially recommended for those at higher risk including elderly, pregnant women, and those with chronic conditions.',
-      'importantNotes': 'Please inform us of any allergies before the appointment.',
     },
     {
-      'title': 'Wellness Consultation',
-      'category': 'Wellness',
+      'title': 'Diabetes Screening',
+      'category': 'HEALTH CHECK',
+      'price': '£45',
+      'duration': '15 minutes',
+      'image': 'assets/images/onboarding_2.png',
+    },
+    {
+      'title': 'Travel Consultation',
+      'category': 'WELLNESS',
       'price': 'Free',
       'duration': '15 minutes',
       'image': 'assets/images/flu_vaccination_2.png',
-      'consultationType': 'Online',
-      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service. Our trained pharmacists administer the vaccine with minimal discomfort.',
-      'whoIsThisFor': 'Adults and children over 2 years old, especially recommended for those at higher risk including elderly, pregnant women, and those with chronic conditions.',
-      'importantNotes': 'Please inform us of any allergies before the appointment.',
+    },
+    {
+      'title': 'Allergy Testing',
+      'category': 'HEALTH CHECK',
+      'price': '£120',
+      'duration': '30 minutes',
+      'image': 'assets/images/slide_background_2.jpg',
+    },
+    {
+      'title': 'Flu Vaccination',
+      'category': 'VACCINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/flu_vaccination_1.png',
     },
   ];
 
   final List<Map<String, dynamic>> _allTopServices = [
     {
-      'title': 'Travel Vaccination',
+      'title': 'Flu Vaccination',
       'category': 'VACCINATIONS',
       'price': '£234',
       'duration': '15 minutes',
       'image': 'assets/images/flu_vaccination_1.png',
       'consultationType': 'Online',
-      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service. Our trained pharmacists administer the vaccine with minimal discomfort.',
-      'whoIsThisFor': 'Adults and children over 2 years old, especially recommended for those at higher risk including elderly, pregnant women, and those with chronic conditions.',
-      'importantNotes': 'Please inform us of any allergies before the appointment.',
+    },
+    {
+      'title': 'Wellness Consultation',
+      'category': 'WELLNESS',
+      'price': 'Free',
+      'duration': '15 minutes',
+      'image': 'assets/images/slide_background_3.jpg',
+      'consultationType': 'Online',
+    },
+    {
+      'title': 'Flu Vaccination',
+      'category': 'VACCINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/flu_vaccination_2.png',
+      'consultationType': 'Online',
     },
   ];
 
