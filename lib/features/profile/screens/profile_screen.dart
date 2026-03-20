@@ -73,7 +73,12 @@ class ProfileScreen extends GetView<ProfileController> {
               SizedBox(height: 16.h),
               _buildSectionTitle('ACTIVITY'),
               Obx(() => _buildProfileItem(
-                icon: Icons.shopping_cart_outlined,
+                iconWidget: SvgPicture.asset(
+                  AppAssets.cartIcon,
+                  width: 24.sp,
+                  height: 24.sp,
+                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                  ),
                 title: 'Orders',
                 subtitle: 'Track your pharmacy orders',
                 onTap: () => Get.toNamed(AppRoutes.orders),
