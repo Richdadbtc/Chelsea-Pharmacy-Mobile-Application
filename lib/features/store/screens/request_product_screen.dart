@@ -13,15 +13,19 @@ class RequestProductScreen extends GetView<StoreController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
-        leading: const CustomBackButton(),
+        backgroundColor: Colors.transparent,
+        leadingWidth: 80.w,
+        leading: Padding(
+          padding: EdgeInsets.only(left: 24.w),
+          child: const CustomBackButton(),
+        ),
         title: Text(
           'Request Product',
           style: TextStyle(
-            color: Colors.black,
+            color: const Color(0xFF1E232C),
             fontSize: 20.sp,
             fontWeight: FontWeight.bold,
           ),
@@ -29,98 +33,118 @@ class RequestProductScreen extends GetView<StoreController> {
         centerTitle: false,
       ),
       body: SafeArea(
-        child: Stack(
+        child: Column(
           children: [
-            Positioned.fill(
-              child: Column(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.all(24.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(24.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Product Name',
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.02),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: TextField(
+                        controller: controller.requestProductNameController,
+                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E232C)),
+                        decoration: InputDecoration(
+                          hintText: 'Enter the product name',
+                          hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 24.h),
+                    Text.rich(
+                      TextSpan(
+                        text: 'Description ',
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E232C),
+                        ),
                         children: [
-                          Text(
-                            'Product Name',
+                          TextSpan(
+                            text: '(optional)',
                             style: TextStyle(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                          ),
-                          SizedBox(height: 12.h),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF9FAFB),
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            child: TextField(
-                              controller: controller.requestProductNameController,
-                              decoration: InputDecoration(
-                                hintText: 'Enter the product name',
-                                hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
-                                border: InputBorder.none,
-                                contentPadding: EdgeInsets.all(16.w),
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 24.h),
-                          Text.rich(
-                            TextSpan(
-                              text: 'Description ',
-                              style: TextStyle(
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: '(optional)',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.normal,
-                                    color: Colors.grey,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 12.h),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF9FAFB),
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            child: TextField(
-                              controller: controller.requestDescriptionController,
-                              maxLines: 5,
-                              decoration: InputDecoration(
-                                hintText: 'Tell us more about the product',
-                                hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
-                                border: InputBorder.none,
-                                contentPadding: EdgeInsets.all(16.w),
-                              ),
+                              fontWeight: FontWeight.normal,
+                              color: Colors.grey.shade400,
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.all(24.w),
-                    child: Obx(() => CustomButton(
-                      text: 'Submit Request',
-                      onPressed: controller.submitProductRequest,
-                      isActive: controller.isRequestTyping.value && !controller.isLoading.value,
-                      gradientColors: const [
-                        Color(0xFF2B578E),
-                        AppColors.primary,
-                      ],
-                    )),
+                    SizedBox(height: 12.h),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.02),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: TextField(
+                        controller: controller.requestDescriptionController,
+                        maxLines: 5,
+                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E232C)),
+                        decoration: InputDecoration(
+                          hintText: 'Tell us more about the product',
+                          hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.all(24.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -5),
                   ),
                 ],
               ),
+              child: SafeArea(
+                top: false,
+                child: Obx(() => CustomButton(
+                  text: 'Submit Request',
+                  onPressed: controller.submitProductRequest,
+                  isLoading: controller.isLoading.value,
+                  isActive: controller.isRequestTyping.value && !controller.isLoading.value,
+                  backgroundImage: 'assets/icons/main_button.png',
+                )),
+              ),
             ),
-            Obx(() => controller.isLoading.value ? UIUtils.loadingSpinner() : const SizedBox.shrink()),
           ],
         ),
       ),

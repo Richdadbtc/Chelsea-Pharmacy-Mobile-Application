@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
+import '../../../shared/widgets/custom_button.dart';
 import '../controllers/store_controller.dart';
 
 class StoreScreen extends GetView<StoreController> {
@@ -116,30 +117,50 @@ class StoreScreen extends GetView<StoreController> {
   Widget _buildSearchBar() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-      child: Container(
-        height: 56.h,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.02),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+      child: Obx(() {
+        final hasText = controller.searchQuery.value.isNotEmpty;
+        return Container(
+          height: 56.h,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: hasText ? const Color(0xFF2FA6A8) : Colors.transparent,
+              width: 1.5,
             ),
-          ],
-        ),
-        child: TextField(
-          controller: controller.searchController,
-          decoration: InputDecoration(
-            hintText: 'Search products...',
-            hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
-            prefixIcon: Icon(Icons.search, color: Colors.grey.shade400, size: 22.sp),
-            border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.02),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
-        ),
-      ),
+          child: TextField(
+            controller: controller.searchController,
+            decoration: InputDecoration(
+              hintText: 'Search products...',
+              hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
+              prefixIcon: Icon(Icons.search, color: Colors.grey.shade400, size: 22.sp),
+              suffixIcon: hasText
+                  ? GestureDetector(
+                      onTap: controller.clearSearch,
+                      child: Container(
+                        margin: EdgeInsets.all(12.w),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF2FA6A8),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.close, color: Colors.white, size: 14.sp),
+                      ),
+                    )
+                  : null,
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            ),
+          ),
+        );
+      }),
     );
   }
 
@@ -245,25 +266,65 @@ class StoreScreen extends GetView<StoreController> {
   }
 
   Widget _buildProductGrid() {
-    return Obx(() => GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 16.w,
-        mainAxisSpacing: 20.h,
-        childAspectRatio: 0.72,
+    return Obx(() {
+      if (controller.filteredProducts.isEmpty) {
+        return _buildEmptyState();
+      }
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 16.w,
+          mainAxisSpacing: 20.h,
+          childAspectRatio: 0.72,
+        ),
+        itemCount: controller.filteredProducts.length,
+        itemBuilder: (context, index) {
+          final product = controller.filteredProducts[index];
+          return InkWell(
+            onTap: () => controller.selectProduct(product),
+            borderRadius: BorderRadius.circular(24.r),
+            child: _buildProductCard(product),
+          );
+        },
+      );
+    });
+  }
+
+  Widget _buildEmptyState() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 60.h, horizontal: 40.w),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            'No product found',
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1E232C),
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Text(
+            'We couldn\'t find what you\'re looking for.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey.shade500,
+            ),
+          ),
+          SizedBox(height: 32.h),
+          CustomButton(
+            text: 'Request this product',
+            onPressed: () => Get.toNamed(AppRoutes.requestProduct),
+            width: 240.w,
+            backgroundImage: 'assets/icons/main_button.png',
+          ),
+        ],
       ),
-      itemCount: controller.filteredProducts.length,
-      itemBuilder: (context, index) {
-        final product = controller.filteredProducts[index];
-        return InkWell(
-          onTap: () => controller.selectProduct(product),
-          borderRadius: BorderRadius.circular(24.r),
-          child: _buildProductCard(product),
-        );
-      },
-    ));
+    );
   }
 
   Widget _buildProductCard(Map<String, dynamic> product) {
