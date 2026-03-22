@@ -1,3 +1,5 @@
+import 'package:chelsea_pharmacy/features/auth/controllers/auth_controller.dart';
+import 'package:chelsea_pharmacy/shared/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -11,7 +13,9 @@ class ProfileScreen extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    final authController = Get.find<AuthController>();
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -24,87 +28,68 @@ class ProfileScreen extends GetView<ProfileController> {
                   style: TextStyle(
                     fontSize: 24.sp,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                    color: const Color(0xFF1E232C),
                   ),
                 ),
               ),
-              _buildProfileHeader(),
+              Obx(() => authController.isLoggedIn.value 
+                ? _buildProfileHeader() 
+                : _buildGuestHeader()),
               SizedBox(height: 32.h),
               _buildSectionTitle('ACCOUNT'),
               _buildProfileItem(
                 icon: Icons.person_outline,
                 title: 'Personal Information',
                 subtitle: 'View and update your details',
-                onTap: () => Get.toNamed(AppRoutes.personalInfo),
+                onTap: () => _handleProtectedNavigation(AppRoutes.personalInfo),
               ),
               _buildDivider(),
               _buildProfileItem(
                 icon: Icons.security_outlined,
                 title: 'Security',
                 subtitle: 'Change & Update password',
-                onTap: () => Get.toNamed(AppRoutes.password),
+                onTap: () => _handleProtectedNavigation(AppRoutes.password),
               ),
               _buildDivider(),
               _buildProfileItem(
                 icon: Icons.location_on_outlined,
                 title: 'Addresses',
                 subtitle: 'Manage your saved addresses',
-                onTap: () => Get.toNamed(AppRoutes.addresses),
+                onTap: () => _handleProtectedNavigation(AppRoutes.addresses),
               ),
               _buildDivider(),
               _buildProfileItem(
                 icon: Icons.credit_card_outlined,
                 title: 'Payment Method',
                 subtitle: 'Manage your cards',
-                onTap: () => Get.toNamed(AppRoutes.paymentMethods),
+                onTap: () => _handleProtectedNavigation(AppRoutes.paymentMethods),
               ),
-              _buildDivider(),
+              SizedBox(height: 16.h),
+              _buildSectionTitle('ACTIVITY'),
               _buildProfileItem(
                 iconWidget: SvgPicture.asset(
                   'assets/icons/cart_icon.svg',
                   width: 24.sp,
                   height: 24.sp,
-                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                  colorFilter: const ColorFilter.mode(Color(0xFF2FA6A8), BlendMode.srcIn),
                 ),
-                title: 'My Cart',
-                onTap: () => Get.toNamed(AppRoutes.cart),
-              ),
-              SizedBox(height: 16.h),
-              _buildSectionTitle('ACTIVITY'),
-              Obx(() => _buildProfileItem(
-                iconWidget: SvgPicture.asset(
-                  'assets/icons/cart_icon.svg',
-                  width: 24.sp,
-                  height: 24.sp,
-                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-                  ),
                 title: 'Orders',
                 subtitle: 'Track your pharmacy orders',
-                onTap: () => Get.toNamed(AppRoutes.orders),
-                trailing: controller.processingOrdersCount > 0 
-                  ? Container(
-                      padding: EdgeInsets.all(6.w),
-                      decoration: const BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text(
-                        '${controller.processingOrdersCount}',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    )
-                  : null,
-              )),
+                onTap: () => _handleProtectedNavigation(AppRoutes.orders),
+              ),
+              _buildDivider(),
+              _buildProfileItem(
+                icon: Icons.description_outlined,
+                title: 'Prescriptions',
+                subtitle: 'Manage your prescription',
+                onTap: () => _handleProtectedNavigation(AppRoutes.prescription),
+              ),
               _buildDivider(),
               _buildProfileItem(
                 icon: Icons.notifications_none_outlined,
                 title: 'Notifications',
                 subtitle: 'Manage alerts',
-                onTap: () => Get.toNamed(AppRoutes.notificationSettings),
+                onTap: () => _handleProtectedNavigation(AppRoutes.notificationSettings),
               ),
               SizedBox(height: 16.h),
               _buildSectionTitle('LEGAL & SUPPORT'),
@@ -126,13 +111,148 @@ class ProfileScreen extends GetView<ProfileController> {
                 title: 'Privacy Policy',
                 onTap: () {},
               ),
-              SizedBox(height: 32.h),
-              _buildLogoutButton(),
+              Obx(() => authController.isLoggedIn.value 
+                ? Column(
+                    children: [
+                      SizedBox(height: 32.h),
+                      _buildLogoutButton(),
+                    ],
+                  )
+                : const SizedBox.shrink()),
               SizedBox(height: 32.h),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildGuestHeader() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
+      color: Colors.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 64.w,
+            height: 64.w,
+            decoration: const BoxDecoration(
+              color: Color(0xFF2FA6A8),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.sentiment_satisfied_alt_outlined, color: Colors.white, size: 32.sp),
+          ),
+          SizedBox(height: 20.h),
+          Text(
+            'You\'re browsing as a guest',
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1E232C),
+            ),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            'Sign in to unlock all features, track orders, and save your prescriptions.',
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.grey.shade500,
+              height: 1.4,
+            ),
+          ),
+          SizedBox(height: 24.h),
+          CustomButton(
+            text: 'Sign In or Create Account',
+            onPressed: () => Get.toNamed(AppRoutes.login),
+            backgroundImage: 'assets/icons/main_button.png',
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _handleProtectedNavigation(String route) {
+    final authController = Get.find<AuthController>();
+    if (authController.isLoggedIn.value) {
+      Get.toNamed(route);
+    } else {
+      _showAuthPromptModal();
+    }
+  }
+
+  void _showAuthPromptModal() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: GestureDetector(
+                onTap: () => Get.back(),
+                child: Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade100,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.close, size: 20.sp, color: Colors.black),
+                ),
+              ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              'Sign in to Chelsea\nPharmacy',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24.sp,
+                fontWeight: FontWeight.bold,
+                color: const Color(0xFF1E232C),
+                height: 1.2,
+              ),
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              'Create an account or sign in to access your orders, prescriptions, payment methods, and more.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey.shade500,
+                height: 1.5,
+              ),
+            ),
+            SizedBox(height: 32.h),
+            CustomButton(
+              text: 'Sign In',
+              onPressed: () {
+                Get.back();
+                Get.toNamed(AppRoutes.login);
+              },
+              backgroundImage: 'assets/icons/main_button.png',
+            ),
+            SizedBox(height: 16.h),
+            CustomButton(
+              text: 'Create an Account',
+              onPressed: () {
+                Get.back();
+                Get.toNamed(AppRoutes.signup);
+              },
+              backgroundColor: Colors.white,
+              textColor: const Color(0xFF2FA6A8),
+              borderSide: const BorderSide(color: Color(0xFF2FA6A8)),
+            ),
+            SizedBox(height: 16.h),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
     );
   }
 
@@ -187,14 +307,14 @@ class ProfileScreen extends GetView<ProfileController> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Ernest Cruz',
+              Obx(() => Text(
+                controller.userName.value,
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.w600,
                   color: Colors.black,
                 ),
-              ),
+              )),
               SizedBox(height: 4.h),
               GestureDetector(
                 onTap: () => Get.toNamed(AppRoutes.personalInfo),

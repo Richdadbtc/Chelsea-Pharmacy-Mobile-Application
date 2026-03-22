@@ -172,6 +172,9 @@ class BookingController extends GetxController {
   }
 
   void showConsultationTypeSelection() {
+    final authController = Get.find<AuthController>();
+    final bool isGuest = !authController.isLoggedIn.value;
+
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
@@ -187,7 +190,9 @@ class BookingController extends GetxController {
               children: [
                 Expanded(
                   child: Text(
-                    'How would you like your appointment?',
+                    isGuest 
+                        ? 'Book an In-Person appointment' 
+                        : 'How would you like your appointment?',
                     style: TextStyle(
                       fontSize: 20.sp,
                       fontWeight: FontWeight.bold,
@@ -208,6 +213,17 @@ class BookingController extends GetxController {
                 ),
               ],
             ),
+            if (isGuest) ...[
+              SizedBox(height: 12.h),
+              Text(
+                'Guest users can currently only book in-person consultations. Sign in to access video consultations.',
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade500,
+                  height: 1.4,
+                ),
+              ),
+            ],
             SizedBox(height: 32.h),
             _buildSelectionOption(
               icon: Icons.group_outlined,
@@ -217,15 +233,17 @@ class BookingController extends GetxController {
               subtitle: 'Visit our Pharmacy',
               onTap: () => selectConsultationType('In-Person'),
             ),
-            SizedBox(height: 16.h),
-            _buildSelectionOption(
-              icon: Icons.videocam_outlined,
-              iconColor: AppColors.primary,
-              iconBgColor: const Color(0xFFE7EEFF),
-              title: 'Online Video',
-              subtitle: 'Online Consultation',
-              onTap: () => selectConsultationType('Online Video'),
-            ),
+            if (!isGuest) ...[
+              SizedBox(height: 16.h),
+              _buildSelectionOption(
+                icon: Icons.videocam_outlined,
+                iconColor: AppColors.primary,
+                iconBgColor: const Color(0xFFE7EEFF),
+                title: 'Online Video',
+                subtitle: 'Online Consultation',
+                onTap: () => selectConsultationType('Online Video'),
+              ),
+            ],
             SizedBox(height: 24.h),
           ],
         ),

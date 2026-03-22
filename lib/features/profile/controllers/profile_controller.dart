@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../auth/controllers/auth_controller.dart';
 
 class Address {
   final String id;
@@ -198,6 +199,10 @@ class ProfileController extends GetxController {
   final selectedOrderTab = 0.obs;
   final orderTabs = ['All', 'Processing', 'Ready', 'Completed'];
 
+  void logout() {
+    Get.find<AuthController>().logout();
+  }
+
   final orders = <OrderModel>[
     OrderModel(
       id: 'CP-104489',
@@ -271,9 +276,5 @@ class ProfileController extends GetxController {
 
   void removePaymentMethod(String id) {
     paymentMethods.removeWhere((p) => p.id == id);
-  }
-
-  void logout() {
-    Get.offAllNamed('/login');
   }
 }

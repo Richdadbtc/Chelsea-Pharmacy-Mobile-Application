@@ -154,6 +154,9 @@ class AuthController extends GetxController {
       
       // Determine if this was a password reset or account creation
       bool isReset = forgotEmailController.text.isNotEmpty;
+      if (!isReset) {
+        isLoggedIn.value = true;
+      }
       showAccountCreatedModal(isReset: isReset);
     });
   }
@@ -173,9 +176,15 @@ class AuthController extends GetxController {
       if (passwordController.text == "error") {
         UIUtils.showError('Invalid email or password. Please try again.', title: 'Login Failed');
       } else {
+        isLoggedIn.value = true;
         Get.offAllNamed(AppRoutes.main);
       }
     });
+  }
+
+  void logout() {
+    isLoggedIn.value = false;
+    Get.offAllNamed(AppRoutes.onboarding1);
   }
 
   void forgotPassword() {

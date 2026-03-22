@@ -14,6 +14,7 @@ class CustomButton extends StatelessWidget {
   final double? width;
   final double? height;
   final Widget? icon;
+  final BorderSide? borderSide;
 
   const CustomButton({
     super.key,
@@ -28,6 +29,7 @@ class CustomButton extends StatelessWidget {
     this.width,
     this.height,
     this.icon,
+    this.borderSide,
   });
 
   @override
@@ -69,9 +71,11 @@ class CustomButton extends StatelessWidget {
                         )
                       : null)),
           color: effectiveGradientColors == null && backgroundColor != null ? backgroundColor : null,
-          border: (backgroundColor == Colors.white || backgroundColor == Colors.transparent) 
-              ? Border.all(color: AppColors.primary, width: 1.w) 
-              : null,
+          border: borderSide != null 
+              ? Border.fromBorderSide(borderSide!)
+              : ((backgroundColor == Colors.white || backgroundColor == Colors.transparent) 
+                  ? Border.all(color: AppColors.primary, width: 1.w) 
+                  : null),
           // Image on top of the background color/gradient
           image: effectiveBackgroundImage != null
               ? DecorationImage(
@@ -98,19 +102,18 @@ class CustomButton extends StatelessWidget {
                   ),
                 )
               : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (icon != null) ...[
                       icon!,
-                      SizedBox(width: 10.w),
+                      SizedBox(width: 8.w),
                     ],
                     Text(
                       text,
                       style: TextStyle(
                         color: textColor ?? Colors.white,
                         fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],

@@ -565,7 +565,7 @@ class HomeScreen extends GetView<HomeController> {
     );
   }
 
-  Widget _buildServiceCard(Map<String, dynamic> service, {bool isLarge = false}) {
+  Widget _buildServiceCard(Map<String, dynamic> service) {
     return GestureDetector(
       onTap: () => Get.toNamed(AppRoutes.services),
       child: Container(

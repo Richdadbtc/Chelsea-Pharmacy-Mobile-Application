@@ -5,7 +5,6 @@ import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/store_controller.dart';
-import '../../../core/utils/ui_utils.dart';
 
 class RequestProductScreen extends GetView<StoreController> {
   const RequestProductScreen({super.key});
