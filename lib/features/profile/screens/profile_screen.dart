@@ -165,7 +165,7 @@ class ProfileScreen extends GetView<ProfileController> {
           SizedBox(height: 24.h),
           CustomButton(
             text: 'Sign In or Create Account',
-            onPressed: () => Get.toNamed(AppRoutes.login),
+            onPressed: _showAuthPromptModal,
             backgroundImage: 'assets/icons/main_button.png',
           ),
         ],
@@ -414,7 +414,7 @@ class ProfileScreen extends GetView<ProfileController> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: InkWell(
-        onTap: () => controller.logout(),
+        onTap: _showLogoutConfirmationModal,
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
           decoration: BoxDecoration(
@@ -423,28 +423,93 @@ class ProfileScreen extends GetView<ProfileController> {
             border: Border.all(color: Colors.grey[100]!),
           ),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Container(
                 padding: EdgeInsets.all(8.w),
                 decoration: BoxDecoration(
-                  color: Colors.red[50]!,
+                  color: Colors.red[50],
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.logout,
-                  color: Colors.red,
-                  size: 22.sp,
+                  color: Colors.red[400],
+                  size: 20.sp,
                 ),
               ),
               SizedBox(width: 16.w),
               Text(
-                'Logo Out',
+                'Logout',
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w600,
-                  color: Colors.red,
+                  color: Colors.red[400],
                 ),
               ),
+              const Spacer(),
+              Icon(
+                Icons.chevron_right,
+                color: Colors.grey.shade400,
+                size: 20.sp,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showLogoutConfirmationModal() {
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Log Out?',
+                style: TextStyle(
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Are you sure you want to log out of your account? You\'ll need to sign in again to access your profile.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade500,
+                  height: 1.5,
+                ),
+              ),
+              SizedBox(height: 32.h),
+              CustomButton(
+                text: 'Yes, Log Out',
+                onPressed: () {
+                  Get.back();
+                  controller.logout();
+                },
+                backgroundImage: 'assets/icons/main_button.png',
+              ),
+              SizedBox(height: 16.h),
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Text(
+                  'Cancel',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    color: const Color(0xFF1E232C),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.h),
             ],
           ),
         ),
