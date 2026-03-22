@@ -44,7 +44,9 @@ import '../features/store/bindings/store_binding.dart';
 import '../features/store/screens/cart_screen.dart';
 import '../features/store/screens/checkout_screen.dart';
 import '../features/store/screens/order_confirmation_screen.dart';
+import '../features/store/screens/prescription_details_screen.dart';
 import '../features/store/screens/prescription_screen.dart';
+import '../features/store/screens/prescription_submitted_screen.dart';
 import '../features/store/screens/product_detail_screen.dart';
 import '../features/store/screens/standard_product_detail_screen.dart';
 import '../features/store/screens/request_product_screen.dart';
@@ -81,6 +83,8 @@ class AppRoutes {
   static const String orderConfirmation = '/order-confirmation';
   static const String requestProduct = '/request-product';
   static const String prescription = '/prescription';
+  static const String prescriptionSubmitted = '/prescription-submitted';
+  static const String prescriptionDetails = '/prescription-details';
   static const String profile = '/profile';
   static const String personalInfo = '/personal-info';
   static const String addresses = '/addresses';
@@ -297,6 +301,15 @@ class AppRoutes {
     GetPage(
       name: prescription,
       page: () => const PrescriptionScreen(),
+      binding: StoreBinding(),
+    ),
+    GetPage(
+      name: prescriptionSubmitted,
+      page: () => const PrescriptionSubmittedScreen(),
+    ),
+    GetPage(
+      name: prescriptionDetails,
+      page: () => const PrescriptionDetailsScreen(),
       binding: StoreBinding(),
     ),
   ];
