@@ -247,11 +247,11 @@ class AddressesScreen extends GetView<ProfileController> {
 
   Widget _buildAddressCard(Address address, BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.all(20.w),
+      margin: EdgeInsets.only(bottom: 24.h),
+      padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(24.r),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -264,71 +264,72 @@ class AddressesScreen extends GetView<ProfileController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 padding: EdgeInsets.all(8.w),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.1),
+                  border: Border.all(color: const Color(0xFF2FA6A8), width: 1.5),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   Icons.location_on_outlined,
-                  color: AppColors.primary,
+                  color: const Color(0xFF2FA6A8),
                   size: 20.sp,
                 ),
               ),
-              SizedBox(width: 12.w),
-              Text(
-                address.title,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
+              SizedBox(width: 16.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      address.title,
+                      style: TextStyle(
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Text(
+                      address.addressLine,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[500],
+                        height: 1.4,
+                      ),
+                    ),
+                    Text(
+                      '${address.city}, ${address.postcode}',
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[500],
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
-          SizedBox(height: 12.h),
-          Padding(
-            padding: EdgeInsets.only(left: 40.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  address.addressLine,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: Colors.grey[600],
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  '${address.city}, ${address.postcode}',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: Colors.grey[600],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 24.h),
           Row(
             children: [
+              Expanded(
+                child: _buildActionButton(
+                  icon: Icons.delete_outline,
+                  label: 'Delete',
+                  onTap: () => _showDeleteConfirmationModal(address.id),
+                  isDelete: true,
+                ),
+              ),
+              SizedBox(width: 12.w),
               Expanded(
                 child: _buildActionButton(
                   icon: Icons.edit_outlined,
                   label: 'Edit',
                   onTap: () => _showAddressBottomSheet(context, address: address),
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: _buildActionButton(
-                  icon: Icons.delete_outline,
-                  label: 'Delete',
-                  onTap: () => controller.removeAddress(address.id),
-                  isDelete: true,
                 ),
               ),
             ],
@@ -346,30 +347,92 @@ class AddressesScreen extends GetView<ProfileController> {
   }) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        padding: EdgeInsets.symmetric(vertical: 16.h),
         decoration: BoxDecoration(
-          color: isDelete ? Colors.red.withOpacity(0.05) : Colors.grey.withOpacity(0.05),
-          borderRadius: BorderRadius.circular(25.r),
+          color: const Color(0xFFF1F4F7),
+          borderRadius: BorderRadius.circular(16.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               icon,
-              size: 18.sp,
-              color: isDelete ? Colors.red : Colors.black,
+              size: 20.sp,
+              color: isDelete ? const Color(0xFFF24E4E) : const Color(0xFF1E232C),
             ),
             SizedBox(width: 8.w),
             Text(
               label,
               style: TextStyle(
                 fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-                color: isDelete ? Colors.red : Colors.black,
+                fontWeight: FontWeight.bold,
+                color: isDelete ? const Color(0xFFF24E4E) : const Color(0xFF1E232C),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  void _showDeleteConfirmationModal(String addressId) {
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Delete Address',
+                style: TextStyle(
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Are you sure you want to delete this address?',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.grey.shade500,
+                  height: 1.5,
+                ),
+              ),
+              SizedBox(height: 32.h),
+              CustomButton(
+                text: 'Delete',
+                onPressed: () {
+                  controller.removeAddress(addressId);
+                  Get.back();
+                },
+                backgroundColor: const Color(0xFFF24E4E),
+                textColor: Colors.white,
+              ),
+              SizedBox(height: 16.h),
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Text(
+                  'Cancel',
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.h),
+            ],
+          ),
         ),
       ),
     );

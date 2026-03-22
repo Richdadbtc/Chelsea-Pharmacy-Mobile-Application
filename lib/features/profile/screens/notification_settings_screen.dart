@@ -141,6 +141,7 @@ class NotificationSettingsScreen extends GetView<ProfileController> {
             activeTrackColor: AppColors.primary,
             inactiveTrackColor: Colors.grey[200],
             inactiveThumbColor: Colors.white,
+            trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
         ],

@@ -279,7 +279,7 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
             ),
           ),
           IconButton(
-            onPressed: () => controller.removePaymentMethod(payment.id),
+            onPressed: () => _showRemoveCardConfirmationModal(payment.id),
             icon: Icon(
               Icons.delete_outline,
               color: Colors.grey[400],
@@ -287,6 +287,67 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showRemoveCardConfirmationModal(String paymentId) {
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Remove Card',
+                style: TextStyle(
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Are you sure you want to remove this card?',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.grey.shade500,
+                  height: 1.5,
+                ),
+              ),
+              SizedBox(height: 32.h),
+              CustomButton(
+                text: 'Delete',
+                onPressed: () {
+                  controller.removePaymentMethod(paymentId);
+                  Get.back();
+                },
+                backgroundColor: const Color(0xFFF24E4E),
+                textColor: Colors.white,
+              ),
+              SizedBox(height: 16.h),
+              GestureDetector(
+                onTap: () => Get.back(),
+                child: Text(
+                  'Cancel',
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+              ),
+              SizedBox(height: 8.h),
+            ],
+          ),
+        ),
       ),
     );
   }
