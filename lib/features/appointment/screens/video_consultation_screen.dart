@@ -196,6 +196,8 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
   void _showCallEndedDialog() {
     Get.dialog(
       Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24.r),
         ),

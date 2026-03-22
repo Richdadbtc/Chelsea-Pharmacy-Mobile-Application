@@ -462,6 +462,8 @@ class ProfileScreen extends GetView<ProfileController> {
   void _showLogoutConfirmationModal() {
     Get.dialog(
       Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.r),
         ),

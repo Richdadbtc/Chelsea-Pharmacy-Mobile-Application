@@ -267,8 +267,16 @@ class BookingController extends GetxController {
       child: Container(
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
-          color: Colors.grey.shade50,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(color: Colors.grey.shade100),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.02),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
           children: [
@@ -276,7 +284,7 @@ class BookingController extends GetxController {
               padding: EdgeInsets.all(12.w),
               decoration: BoxDecoration(
                 color: iconBgColor,
-                borderRadius: BorderRadius.circular(12.r),
+                shape: BoxShape.circle,
               ),
               child: Icon(icon, color: iconColor, size: 24.sp),
             ),
@@ -297,21 +305,24 @@ class BookingController extends GetxController {
                     subtitle,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: Colors.grey.shade600,
+                      color: Colors.grey.shade500,
                     ),
                   ),
-                  if (extraSubtitle != null)
+                  if (extraSubtitle != null) ...[
+                    SizedBox(height: 4.h),
                     Text(
                       extraSubtitle,
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: Colors.grey.shade400,
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
+                  ],
                 ],
               ),
             ),
-            Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 20.sp),
+            Icon(Icons.chevron_right, color: Colors.grey.shade300, size: 20.sp),
           ],
         ),
       ),
@@ -320,19 +331,18 @@ class BookingController extends GetxController {
 
   void selectConsultationType(String type) {
     selectedConsultationType.value = type;
-    Get.back(); // Close consultation type bottom sheet
+    Get.back();
     
     final authController = Get.find<AuthController>();
     
     if (type == 'Online Video') {
+      Get.toNamed(AppRoutes.bookingDateTime);
+    } else {
       if (authController.isLoggedIn.value) {
         Get.toNamed(AppRoutes.bookingDateTime);
       } else {
-        Get.toNamed(AppRoutes.login);
+        _showAccountPromptModal();
       }
-    } else {
-      // In-Person
-      _showAccountPromptModal();
     }
   }
 
@@ -344,92 +354,66 @@ class BookingController extends GetxController {
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Create an account?',
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Align(
+              alignment: Alignment.topRight,
+              child: GestureDetector(
+                onTap: () => Get.back(),
+                child: Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade100,
+                    shape: BoxShape.circle,
                   ),
-                  GestureDetector(
-                    onTap: () => Get.back(),
-                    child: Container(
-                      padding: EdgeInsets.all(8.w),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade100,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(Icons.close, size: 20.sp, color: Colors.black),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              Text(
-                'Get more from Chelsea Pharmacy with a free account.',
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  color: Colors.grey.shade600,
+                  child: Icon(Icons.close, size: 20.sp, color: Colors.black),
                 ),
               ),
-              SizedBox(height: 24.h),
-              const Divider(),
-              SizedBox(height: 24.h),
-              Container(
-                padding: EdgeInsets.all(20.w),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF9FAFB),
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
-                child: Column(
-                  children: [
-                    _buildBenefitItem('Manage appointments easily'),
-                    SizedBox(height: 16.h),
-                    _buildBenefitItem('Access medical records'),
-                    SizedBox(height: 16.h),
-                    _buildBenefitItem('Faster booking next time'),
-                  ],
-                ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              'Sign in to Chelsea\nPharmacy',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24.sp,
+                fontWeight: FontWeight.bold,
+                color: const Color(0xFF1E232C),
+                height: 1.2,
               ),
-              SizedBox(height: 32.h),
-              CustomButton(
-                text: 'Create account',
-                onPressed: () {
-                  Get.back();
-                  Get.toNamed(AppRoutes.signup);
-                },
-                gradientColors: const [Color(0xFF2B578E), AppColors.primary],
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              'Create an account or sign in to access your orders, prescriptions, payment methods, and more.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey.shade500,
+                height: 1.5,
               ),
-              SizedBox(height: 16.h),
-              Center(
-                child: TextButton(
-                  onPressed: () {
-                    isGuestFlow.value = true;
-                    Get.back();
-                    Get.toNamed(AppRoutes.bookingDateTime);
-                  },
-                  child: Text(
-                    'Continue without account',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: 16.h),
-            ],
-          ),
+            ),
+            SizedBox(height: 32.h),
+            CustomButton(
+              text: 'Sign In',
+              onPressed: () {
+                Get.back();
+                Get.toNamed(AppRoutes.login);
+              },
+              backgroundImage: 'assets/icons/main_button.png',
+            ),
+            SizedBox(height: 16.h),
+            CustomButton(
+              text: 'Create an Account',
+              onPressed: () {
+                Get.back();
+                Get.toNamed(AppRoutes.signup);
+              },
+              backgroundColor: Colors.white,
+              textColor: const Color(0xFF2FA6A8),
+              borderSide: const BorderSide(color: Color(0xFF2FA6A8)),
+            ),
+            SizedBox(height: 16.h),
+          ],
         ),
       ),
       isScrollControlled: true,

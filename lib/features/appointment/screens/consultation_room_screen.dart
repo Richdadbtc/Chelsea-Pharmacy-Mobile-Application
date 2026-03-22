@@ -168,7 +168,8 @@ class ConsultationRoomScreen extends GetView<AppointmentController> {
   void _showLeaveWaitingRoomDialog() {
     Get.dialog(
       Dialog(
-        backgroundColor: const Color(0xFF1E293B), // Navy dialog background
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24.r),
         ),
@@ -182,7 +183,7 @@ class ConsultationRoomScreen extends GetView<AppointmentController> {
                 style: TextStyle(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: const Color(0xFF1E232C),
                 ),
               ),
               SizedBox(height: 16.h),
@@ -191,7 +192,7 @@ class ConsultationRoomScreen extends GetView<AppointmentController> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16.sp,
-                  color: Colors.grey.shade400,
+                  color: Colors.grey.shade600,
                   height: 1.5,
                 ),
               ),
@@ -213,7 +214,7 @@ class ConsultationRoomScreen extends GetView<AppointmentController> {
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: const Color(0xFF1E232C),
                   ),
                 ),
               ),

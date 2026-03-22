@@ -197,6 +197,8 @@ class PersonalInformationScreen extends GetView<ProfileController> {
   void _showDeleteConfirmationModal() {
     Get.dialog(
       Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.r),
         ),
