@@ -46,6 +46,9 @@ class CustomBottomNavbar extends StatelessWidget {
     final Color inactiveColor = const Color(0xFF9CA3AF);
     final Color color = isActive ? activeColor : inactiveColor;
     
+    // Reduce size for Appointment and Profile icons for better visual balance
+    final double iconSize = (index == 3 || index == 4) ? 20.w : 24.w;
+    
     return Expanded(
       child: InkWell(
         onTap: () => onTap(index),
@@ -57,8 +60,8 @@ class CustomBottomNavbar extends StatelessWidget {
             SvgPicture.asset(
               iconPath,
               colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-              width: 24.w,
-              height: 24.w,
+              width: iconSize,
+              height: iconSize,
               fit: BoxFit.contain,
             ),
             SizedBox(height: 6.h),
