@@ -179,10 +179,10 @@ class StoreController extends GetxController {
   final cartItems = <Map<String, dynamic>>[].obs;
   
   // Checkout State
-  final selectedDeliveryMethod = 'Pickup'.obs; // 'Pickup' or 'Shipping'
+  final selectedDeliveryMethod = ''.obs; // Initially empty to keep both closed
   final selectedPickupPayment = 'Pay Now'.obs; // 'Pay Now' or 'Pay at Pharmacy'
   final discountController = TextEditingController();
-  final isOrderItemsExpanded = false.obs;
+  final isOrderItemsExpanded = true.obs; // Initially expanded as requested
 
   // Last Order Summary (for confirmation screen)
   final lastOrderItems = <Map<String, dynamic>>[].obs;

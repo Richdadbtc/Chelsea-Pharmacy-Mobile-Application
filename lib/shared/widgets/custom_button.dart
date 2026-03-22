@@ -101,22 +101,28 @@ class CustomButton extends StatelessWidget {
                     strokeWidth: 2,
                   ),
                 )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (icon != null) ...[
-                      icon!,
-                      SizedBox(width: 8.w),
-                    ],
-                    Text(
-                      text,
-                      style: TextStyle(
-                        color: textColor ?? Colors.white,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
+              : Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (icon != null) ...[
+                          icon!,
+                          SizedBox(width: 8.w),
+                        ],
+                        Text(
+                          text,
+                          style: TextStyle(
+                            color: textColor ?? Colors.white,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
         ),
       ),

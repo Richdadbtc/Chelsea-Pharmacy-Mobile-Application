@@ -14,6 +14,7 @@ class CheckoutScreen extends GetView<StoreController> {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: Colors.white,
         leading: const CustomBackButton(),
         title: Text(
           'Payment & Delivery',
@@ -40,7 +41,7 @@ class CheckoutScreen extends GetView<StoreController> {
                   Text(
                     'Delivery Method',
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF1E232C),
                     ),
@@ -50,29 +51,118 @@ class CheckoutScreen extends GetView<StoreController> {
                   SizedBox(height: 32.h),
                   _buildDiscountSection(),
                   SizedBox(height: 32.h),
+                  _buildPriceSummary(),
+                  SizedBox(height: 32.h),
                 ],
               ),
             ),
           ),
-          _buildBottomSummary(),
+          _buildBottomPayButton(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildPriceSummary() {
+    return Container(
+      padding: EdgeInsets.all(24.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Column(
+        children: [
+          _buildPriceRow('Subtotal', '£${controller.subtotal.toStringAsFixed(2)}'),
+          SizedBox(height: 16.h),
+          _buildPriceRow('VAT (20%)', '£${controller.vat.toStringAsFixed(2)}'),
+          SizedBox(height: 16.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Total',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              Text(
+                '£${controller.total.toStringAsFixed(2)}',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF2FA6A8),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPriceRow(String label, String value) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: Colors.grey.shade400,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.bold,
+            color: const Color(0xFF1E232C),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBottomPayButton() {
+    return Container(
+      padding: EdgeInsets.all(24.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -5),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Obx(() => CustomButton(
+          text: 'Pay £${controller.total.toStringAsFixed(2)}',
+          onPressed: controller.completeOrder,
+          gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
+        )),
       ),
     );
   }
 
   Widget _buildStepper() {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildStep(Icons.check, 'Delivery', true, isCompleted: true),
-          _buildStepLine(isActive: true),
-          _buildStep(Icons.credit_card_outlined, 'Payment', true),
+          _buildStep(Icons.local_shipping_outlined, 'Delivery', true),
+          _buildStepLine(),
+          _buildStep(Icons.credit_card_outlined, 'Payment', false),
           _buildStepLine(),
           _buildStep(Icons.check_circle_outline, 'Confirmation', false),
         ],
@@ -80,32 +170,27 @@ class CheckoutScreen extends GetView<StoreController> {
     );
   }
 
-  Widget _buildStep(IconData icon, String label, bool isActive, {bool isCompleted = false}) {
+  Widget _buildStep(IconData icon, String label, bool isActive) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: EdgeInsets.all(10.w),
+          padding: EdgeInsets.all(12.w),
           decoration: BoxDecoration(
-            color: isCompleted 
-                ? AppColors.primary 
-                : (isActive ? AppColors.primary.withOpacity(0.1) : const Color(0xFFF9FAFB)),
+            color: isActive ? const Color(0xFFE7F6F6) : const Color(0xFFF4F6F9),
             shape: BoxShape.circle,
-            border: isCompleted ? null : Border.all(
-              color: isActive ? AppColors.primary.withOpacity(0.2) : Colors.transparent,
-              width: 1,
-            ),
           ),
           child: Icon(
             icon,
-            color: isCompleted ? Colors.white : (isActive ? AppColors.primary : Colors.grey.shade300),
-            size: 22.sp,
+            color: isActive ? const Color(0xFF2FA6A8) : Colors.grey.shade300,
+            size: 24.sp,
           ),
         ),
         SizedBox(height: 12.h),
         Text(
           label,
           style: TextStyle(
-            fontSize: 12.sp,
+            fontSize: 12.sp, // Slightly reduced to prevent text overflow
             color: isActive ? const Color(0xFF1E232C) : Colors.grey.shade400,
             fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
           ),
@@ -114,13 +199,14 @@ class CheckoutScreen extends GetView<StoreController> {
     );
   }
 
-  Widget _buildStepLine({bool isActive = false}) {
-    return Container(
-      width: 40.w,
-      height: 2.h,
-      decoration: BoxDecoration(
-        color: isActive ? AppColors.primary : Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(2.r),
+  Widget _buildStepLine() {
+    return Expanded(
+      child: Padding(
+        padding: EdgeInsets.only(bottom: 28.h),
+        child: Container(
+          height: 1.5.h,
+          color: Colors.grey.shade200,
+        ),
       ),
     );
   }
@@ -129,117 +215,121 @@ class CheckoutScreen extends GetView<StoreController> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
         children: [
           InkWell(
             onTap: () => controller.isOrderItemsExpanded.toggle(),
-              child: Padding(
-                padding: EdgeInsets.all(16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Order Items',
+            borderRadius: BorderRadius.circular(20.r),
+            child: Padding(
+              padding: EdgeInsets.all(20.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'Order Items',
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E232C),
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE7F6F6),
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Text(
+                          '${controller.cartItems.length} items',
                           style: TextStyle(
-                            fontSize: 16.sp,
+                            fontSize: 10.sp,
+                            color: const Color(0xFF2FA6A8),
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF1E232C),
                           ),
                         ),
-                        SizedBox(width: 8.w),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            '${controller.cartItems.length} items',
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Obx(() => Icon(
-                      controller.isOrderItemsExpanded.value 
-                          ? Icons.keyboard_arrow_up 
-                          : Icons.keyboard_arrow_down,
-                      color: Colors.grey,
-                    )),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                  Obx(() => Icon(
+                    controller.isOrderItemsExpanded.value 
+                        ? Icons.keyboard_arrow_up 
+                        : Icons.keyboard_arrow_down,
+                    color: Colors.grey.shade300,
+                  )),
+                ],
               ),
+            ),
           ),
           Obx(() => controller.isOrderItemsExpanded.value
               ? Column(
-                  children: controller.cartItems.map((item) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                      child: Row(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: Image.asset(
-                              item['image'],
-                              width: 50.w,
-                              height: 50.w,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) => Container(
-                                width: 50.w,
-                                height: 50.w,
-                                color: Colors.grey.shade100,
-                                child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 20.sp),
+                  children: [
+                    const Divider(height: 1),
+                    ...controller.cartItems.map((item) {
+                      return Padding(
+                        padding: EdgeInsets.all(20.w),
+                        child: Row(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12.r),
+                              child: Image.asset(
+                                item['image'],
+                                width: 56.w,
+                                height: 56.w,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) => Container(
+                                  width: 56.w,
+                                  height: 56.w,
+                                  color: Colors.grey.shade100,
+                                  child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
+                                ),
                               ),
                             ),
-                          ),
-                          SizedBox(width: 12.w),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item['name'],
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w600,
-                                    color: const Color(0xFF1E232C),
+                            SizedBox(width: 16.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item['name'],
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.bold,
+                                      color: const Color(0xFF1E232C),
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  'Qty: ${item['quantity']} × £${item['price']}',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: Colors.grey,
+                                  SizedBox(height: 4.h),
+                                  Text(
+                                    'Qty: ${item['quantity']} × £${item['price']}',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      color: Colors.grey.shade400,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          Text(
-                            '£${(item['price'] * item['quantity']).toStringAsFixed(2)}',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
+                            Text(
+                              '£${(item['price'] * item['quantity']).toStringAsFixed(2)}',
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.bold,
+                                color: const Color(0xFF2FA6A8),
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }).toList(),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                  ],
                 )
               : const SizedBox.shrink()),
-          SizedBox(height: 8.h),
         ],
       ),
     );
@@ -255,7 +345,8 @@ class CheckoutScreen extends GetView<StoreController> {
           '123 King\'s Road, Chelsea, SW3 4PL',
           'Open until 8:00 PM',
           controller.selectedDeliveryMethod.value == 'Pickup',
-          () => controller.selectedDeliveryMethod.value = 'Pickup',
+          () => controller.selectedDeliveryMethod.value = 
+              controller.selectedDeliveryMethod.value == 'Pickup' ? '' : 'Pickup',
           showPaymentOptions: true,
         )),
         SizedBox(height: 16.h),
@@ -266,7 +357,8 @@ class CheckoutScreen extends GetView<StoreController> {
           null,
           null,
           controller.selectedDeliveryMethod.value == 'Shipping',
-          () => controller.selectedDeliveryMethod.value = 'Shipping',
+          () => controller.selectedDeliveryMethod.value = 
+              controller.selectedDeliveryMethod.value == 'Shipping' ? '' : 'Shipping',
           showAddressForm: true,
         )),
       ],
@@ -286,28 +378,28 @@ class CheckoutScreen extends GetView<StoreController> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(20.r),
       child: Container(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.all(20.w),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: isSelected ? AppColors.primary : Colors.transparent,
+            color: isSelected ? const Color(0xFF2FA6A8).withValues(alpha: 0.1) : Colors.transparent,
           ),
         ),
         child: Column(
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Container(
-                  padding: EdgeInsets.all(10.w),
+                  padding: EdgeInsets.all(12.w),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade50,
+                    color: const Color(0xFFF4F6F9),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, color: Colors.grey, size: 24.sp),
+                  child: Icon(icon, color: Colors.grey.shade400, size: 24.sp),
                 ),
                 SizedBox(width: 16.w),
                 Expanded(
@@ -316,25 +408,22 @@ class CheckoutScreen extends GetView<StoreController> {
                     children: [
                       Text(
                         title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,
                           color: const Color(0xFF1E232C),
                         ),
                       ),
+                      SizedBox(height: 4.h),
                       Text(
                         subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 14.sp,
-                          color: Colors.grey,
+                          color: Colors.grey.shade400,
                         ),
                       ),
-                      if (address != null) ...[
-                        SizedBox(height: 4.h),
+                      if (isSelected && address != null) ...[
+                        SizedBox(height: 8.h),
                         Text(
                           address,
                           style: TextStyle(
@@ -343,14 +432,14 @@ class CheckoutScreen extends GetView<StoreController> {
                           ),
                         ),
                       ],
-                      if (status != null) ...[
+                      if (isSelected && status != null) ...[
                         SizedBox(height: 4.h),
                         Text(
                           status,
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF2FA6A8),
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
@@ -364,11 +453,10 @@ class CheckoutScreen extends GetView<StoreController> {
               ],
             ),
             if (isSelected && showPaymentOptions) ...[
-              SizedBox(height: 16.h),
-              const Divider(),
-              SizedBox(height: 16.h),
-              Align(
-                alignment: Alignment.centerLeft,
+              SizedBox(height: 20.h),
+              const Divider(height: 1),
+              SizedBox(height: 20.h),
+              Align(                alignment: Alignment.centerLeft,
                 child: Text(
                   'Choose Payment for Pickup',
                   style: TextStyle(
@@ -398,9 +486,9 @@ class CheckoutScreen extends GetView<StoreController> {
               ),
             ],
             if (isSelected && showAddressForm) ...[
-              SizedBox(height: 16.h),
-              const Divider(),
-              SizedBox(height: 16.h),
+              SizedBox(height: 20.h),
+              const Divider(height: 1),
+              SizedBox(height: 20.h),
               Obx(() => controller.hasSavedAddress.value
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -421,7 +509,7 @@ class CheckoutScreen extends GetView<StoreController> {
                               child: Text(
                                 'Change',
                                 style: TextStyle(
-                                  color: AppColors.primary,
+                                  color: const Color(0xFF2FA6A8),
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -433,9 +521,9 @@ class CheckoutScreen extends GetView<StoreController> {
                           width: double.infinity,
                           padding: EdgeInsets.all(16.w),
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade50,
+                            color: const Color(0xFFF9FAFB),
                             borderRadius: BorderRadius.circular(12.r),
-                            border: Border.all(color: Colors.grey.shade200),
+                            border: Border.all(color: Colors.grey.shade100),
                           ),
                           child: Text(
                             controller.savedAddress.value ?? '',
@@ -454,10 +542,10 @@ class CheckoutScreen extends GetView<StoreController> {
                           width: double.infinity,
                           padding: EdgeInsets.symmetric(vertical: 32.h),
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade50,
+                            color: const Color(0xFFF9FAFB),
                             borderRadius: BorderRadius.circular(16.r),
                             border: Border.all(
-                              color: Colors.grey.shade200,
+                              color: Colors.grey.shade100,
                               style: BorderStyle.solid,
                             ),
                           ),
@@ -466,12 +554,12 @@ class CheckoutScreen extends GetView<StoreController> {
                               Container(
                                 padding: EdgeInsets.all(12.w),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.1),
+                                  color: const Color(0xFFE7F6F6),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
                                   Icons.home_outlined,
-                                  color: AppColors.primary,
+                                  color: const Color(0xFF2FA6A8),
                                   size: 24.sp,
                                 ),
                               ),
@@ -480,7 +568,7 @@ class CheckoutScreen extends GetView<StoreController> {
                                 'No delivery address yet',
                                 style: TextStyle(
                                   fontSize: 14.sp,
-                                  color: Colors.grey,
+                                  color: Colors.grey.shade400,
                                 ),
                               ),
                             ],
@@ -490,7 +578,7 @@ class CheckoutScreen extends GetView<StoreController> {
                         CustomButton(
                           text: 'Add Address',
                           onPressed: controller.showAddAddressBottomSheet,
-                          backgroundImage: 'assets/icons/main_button.png',
+                          gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
                         ),
                       ],
                     )),
@@ -526,7 +614,7 @@ class CheckoutScreen extends GetView<StoreController> {
             Container(
               padding: EdgeInsets.all(10.w),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade50,
+                color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.grey.shade50,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: Icon(
@@ -557,7 +645,7 @@ class CheckoutScreen extends GetView<StoreController> {
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
@@ -593,32 +681,30 @@ class CheckoutScreen extends GetView<StoreController> {
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: 'Discount Code ',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF1E232C),
-                  ),
+          Row(
+            children: [
+              Text(
+                'Discount Code',
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
                 ),
-                TextSpan(
-                  text: '(optional)',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: Colors.grey,
-                    fontWeight: FontWeight.normal,
-                  ),
+              ),
+              SizedBox(width: 8.w),
+              Text(
+                '(optional)',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: Colors.grey.shade400,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           SizedBox(height: 16.h),
           Row(
@@ -627,33 +713,37 @@ class CheckoutScreen extends GetView<StoreController> {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade50,
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(color: Colors.grey.shade200),
                   ),
                   child: TextField(
                     controller: controller.discountController,
                     decoration: InputDecoration(
                       hintText: 'Enter code',
-                      hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
+                      hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
                       border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(vertical: 12.h),
                     ),
                   ),
                 ),
               ),
               SizedBox(width: 12.w),
-              InkWell(
-                onTap: controller.applyDiscount,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(12.r),
+              Container(
+                height: 48.h,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFF4F6F9),
+                    foregroundColor: const Color(0xFF1E232C),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
                   ),
                   child: Text(
                     'Apply',
                     style: TextStyle(
-                      color: Colors.grey.shade600,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -666,65 +756,4 @@ class CheckoutScreen extends GetView<StoreController> {
     );
   }
 
-  Widget _buildBottomSummary() {
-    return Container(
-      padding: EdgeInsets.all(24.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Obx(() => _buildSummaryRow('Subtotal', '£${controller.subtotal.toStringAsFixed(2)}')),
-            SizedBox(height: 12.h),
-            Obx(() => _buildSummaryRow('VAT (20%)', '£${controller.vat.toStringAsFixed(2)}')),
-            SizedBox(height: 12.h),
-            Obx(() => _buildSummaryRow(
-              'Total', 
-              '£${controller.total.toStringAsFixed(2)}',
-              isTotal: true,
-            )),
-            SizedBox(height: 24.h),
-            Obx(() => CustomButton(
-              text: 'Pay £${controller.total.toStringAsFixed(2)}',
-              onPressed: controller.completeOrder,
-            )),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSummaryRow(String label, String value, {bool isTotal = false}) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: isTotal ? 16.sp : 14.sp,
-            color: isTotal ? const Color(0xFF1E232C) : Colors.grey,
-            fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: isTotal ? 18.sp : 14.sp,
-            color: isTotal ? AppColors.primary : const Color(0xFF1E232C),
-            fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
 }
