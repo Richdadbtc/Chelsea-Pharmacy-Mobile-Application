@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
+import '../../../shared/widgets/custom_text_field.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../../../core/utils/ui_utils.dart';
 
@@ -333,10 +334,10 @@ class StoreController extends GetxController {
   void showAddAddressBottomSheet() {
     Get.bottomSheet(
       Container(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+        padding: EdgeInsets.all(24.w),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -349,7 +350,7 @@ class StoreController extends GetxController {
                   Text(
                     'Add Delivery Address',
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF1E232C),
                     ),
@@ -367,7 +368,7 @@ class StoreController extends GetxController {
                   ),
                 ],
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: 32.h),
               Row(
                 children: [
                   Expanded(
@@ -379,9 +380,9 @@ class StoreController extends GetxController {
                   ),
                 ],
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 20.h),
               _buildAddressFieldInModal('Address Line', 'Enter your address', addressController),
-              SizedBox(height: 16.h),
+              SizedBox(height: 20.h),
               Row(
                 children: [
                   Expanded(
@@ -393,7 +394,7 @@ class StoreController extends GetxController {
                   ),
                 ],
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 20.h),
               _buildAddressFieldInModal('Phone number', 'Enter phone number', phoneController, keyboardType: TextInputType.phone),
               SizedBox(height: 32.h),
               CustomButton(
@@ -417,45 +418,16 @@ class StoreController extends GetxController {
   }
 
   Widget _buildAddressFieldInModal(String label, String hint, TextEditingController controller, {TextInputType? keyboardType}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xFF1E232C),
-          ),
-        ),
-        SizedBox(height: 8.h),
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey.shade100), // Lighter border as in image
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.02),
-                blurRadius: 4,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: TextField(
-            controller: controller,
-            keyboardType: keyboardType,
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E232C)),
-            decoration: InputDecoration(
-              hintText: hint,
-              hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp), // Lighter hint
-              border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(vertical: 12.h),
-            ),
-          ),
-        ),
-      ],
+    return CustomTextField(
+      controller: controller,
+      label: label,
+      hint: hint,
+      keyboardType: keyboardType ?? TextInputType.text,
+      labelStyle: TextStyle(
+        fontSize: 16.sp,
+        fontWeight: FontWeight.bold,
+        color: const Color(0xFF1E232C),
+      ),
     );
   }
 

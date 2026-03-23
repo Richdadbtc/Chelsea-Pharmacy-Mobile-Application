@@ -70,7 +70,7 @@ class CustomBottomNavbar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: color,
-                fontSize: 11.sp,
+                fontSize: 9.sp,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
               ),
             ),

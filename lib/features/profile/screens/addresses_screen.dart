@@ -117,12 +117,9 @@ class AddressesScreen extends GetView<ProfileController> {
     postcodeController.addListener(updateTyping);
     phoneController.addListener(updateTyping);
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.8,
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.w),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.only(
@@ -130,7 +127,6 @@ class AddressesScreen extends GetView<ProfileController> {
             topRight: Radius.circular(30.r),
           ),
         ),
-        padding: EdgeInsets.all(24.w),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,17 +138,17 @@ class AddressesScreen extends GetView<ProfileController> {
                   Text(
                     isEdit ? 'Edit Delivery Address' : 'Add Delivery Address',
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize: 20.sp,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: const Color(0xFF1E232C),
                     ),
                   ),
                   GestureDetector(
                     onTap: () => Get.back(),
                     child: Container(
-                      padding: EdgeInsets.all(4.w),
+                      padding: EdgeInsets.all(8.w),
                       decoration: BoxDecoration(
-                        color: Colors.grey[100],
+                        color: Colors.grey.shade100,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(Icons.close, size: 20.sp, color: Colors.black),
@@ -168,6 +164,11 @@ class AddressesScreen extends GetView<ProfileController> {
                       controller: firstNameController,
                       label: 'First name',
                       hint: 'Enter first name',
+                      labelStyle: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
                     ),
                   ),
                   SizedBox(width: 16.w),
@@ -176,6 +177,11 @@ class AddressesScreen extends GetView<ProfileController> {
                       controller: lastNameController,
                       label: 'Last name',
                       hint: 'Enter last name',
+                      labelStyle: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
                     ),
                   ),
                 ],
@@ -185,6 +191,11 @@ class AddressesScreen extends GetView<ProfileController> {
                 controller: addressLineController,
                 label: 'Address Line',
                 hint: 'Enter your address',
+                labelStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
               ),
               SizedBox(height: 20.h),
               Row(
@@ -194,6 +205,11 @@ class AddressesScreen extends GetView<ProfileController> {
                       controller: cityController,
                       label: 'City',
                       hint: 'Enter your city',
+                      labelStyle: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
                     ),
                   ),
                   SizedBox(width: 16.w),
@@ -202,6 +218,11 @@ class AddressesScreen extends GetView<ProfileController> {
                       controller: postcodeController,
                       label: 'Postcode',
                       hint: 'Enter postcode',
+                      labelStyle: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF1E232C),
+                      ),
                     ),
                   ),
                 ],
@@ -212,6 +233,11 @@ class AddressesScreen extends GetView<ProfileController> {
                 label: 'Phone number',
                 hint: 'Enter phone number',
                 keyboardType: TextInputType.phone,
+                labelStyle: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
               ),
               SizedBox(height: 32.h),
               Obx(() => CustomButton(
@@ -236,12 +262,14 @@ class AddressesScreen extends GetView<ProfileController> {
                   Get.back();
                 },
                 isActive: isTyping.value,
+                backgroundImage: 'assets/icons/main_button.png',
               )),
-              SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
+              SizedBox(height: 24.h),
             ],
           ),
         ),
       ),
+      isScrollControlled: true,
     );
   }
 

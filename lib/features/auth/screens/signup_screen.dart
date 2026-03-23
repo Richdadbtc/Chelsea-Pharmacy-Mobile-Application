@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:icons_plus/icons_plus.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
@@ -183,7 +183,7 @@ class SignupScreen extends GetView<AuthController> {
                       Expanded(
                         child: _buildSocialButton(
                           context: context,
-                          icon: const Icon(IonIcons.logo_google, color: Colors.red),
+                          icon: SvgPicture.asset('assets/icons/google_icon-icons.com_62736 (1) 1.svg'),
                           label: 'Google',
                           onPressed: () {},
                         ),
@@ -192,7 +192,7 @@ class SignupScreen extends GetView<AuthController> {
                       Expanded(
                         child: _buildSocialButton(
                           context: context,
-                          icon: const Icon(IonIcons.logo_apple, color: Colors.black),
+                          icon: SvgPicture.asset('assets/icons/apple icon.svg'),
                           label: 'Apple',
                           onPressed: () {},
                         ),

@@ -6,6 +6,7 @@ import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/home_controller.dart';
 import '../../../shared/widgets/appointment_options.dart';
+import '../../main/controllers/main_controller.dart' as main_ctrl;
 
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
@@ -113,8 +114,9 @@ class HomeScreen extends GetView<HomeController> {
         height: 56.h,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(12.r),
         ),
+        clipBehavior: Clip.antiAlias,
         child: TextField(
           controller: controller.searchController,
           decoration: InputDecoration(
@@ -313,7 +315,13 @@ class HomeScreen extends GetView<HomeController> {
           'Upcoming Appointments',
           showBadge: true,
           badgeCount: 3,
-          onSeeAll: () => Get.toNamed(AppRoutes.appointment),
+          onSeeAll: () {
+             try {
+               Get.find<main_ctrl.MainController>().changeTabIndex(3);
+             } catch (e) {
+               Get.offAllNamed(AppRoutes.main, arguments: 3);
+             }
+           },
         ),
         ...controller.upcomingAppointments.map((appointment) {
           return Padding(

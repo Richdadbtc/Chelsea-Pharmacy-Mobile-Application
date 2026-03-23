@@ -123,8 +123,9 @@ class StoreScreen extends GetView<StoreController> {
           height: 56.h,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: BorderRadius.circular(12.r),
           ),
+          clipBehavior: Clip.antiAlias,
           child: TextField(
             controller: controller.searchController,
             decoration: InputDecoration(
