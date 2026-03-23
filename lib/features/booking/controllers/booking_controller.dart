@@ -11,7 +11,9 @@ import '../../../core/utils/ui_utils.dart';
 
 class BookingController extends GetxController {
   final isLoading = false.obs;
-  final isTyping = false.obs;
+  final isQuestionnaireComplete = false.obs;
+  final isBookingDetailsComplete = false.obs;
+  final isOtpComplete = false.obs;
 
   final conditionsController = TextEditingController();
   final medicationsController = TextEditingController();
@@ -87,23 +89,29 @@ class BookingController extends GetxController {
     super.onClose();
   }
 
+  bool get checkQuestionnaireCompletion {
+    return hasAllergies.value != null &&
+           reactionController.text.isNotEmpty &&
+           unwellDuration.value.isNotEmpty &&
+           selectedVaccinePreference.value.isNotEmpty &&
+           selectedConditions.isNotEmpty;
+  }
+
+  bool get checkBookingDetailsCompletion {
+    return fullNameController.text.isNotEmpty &&
+           bookingEmailController.text.isNotEmpty &&
+           bookingPhoneController.text.isNotEmpty &&
+           bookingDobController.text.isNotEmpty;
+  }
+
+  bool get checkOtpCompletion {
+    return bookingOtpController.text.length == 6;
+  }
+
   void _updateTypingStatus() {
-    isTyping.value = conditionsController.text.isNotEmpty ||
-                    medicationsController.text.isNotEmpty ||
-                    allergiesController.text.isNotEmpty ||
-                    reactionController.text.isNotEmpty ||
-                    fullNameController.text.isNotEmpty ||
-                    bookingEmailController.text.isNotEmpty ||
-                    bookingPhoneController.text.isNotEmpty ||
-                    bookingDobController.text.isNotEmpty ||
-                    bookingOtpController.text.isNotEmpty ||
-                    hasAllergies.value != null ||
-                    unwellDuration.value.isNotEmpty ||
-                    isPregnant.value != null ||
-                    medicalCondition1.value.isNotEmpty ||
-                    medicalCondition2.value.isNotEmpty ||
-                    selectedVaccinePreference.value.isNotEmpty ||
-                    selectedConditions.isNotEmpty;
+    isQuestionnaireComplete.value = checkQuestionnaireCompletion;
+    isBookingDetailsComplete.value = checkBookingDetailsCompletion;
+    isOtpComplete.value = checkOtpCompletion;
   }
 
   final List<Map<String, dynamic>> services = [

@@ -135,11 +135,11 @@ class BookingDetailsScreen extends GetView<BookingController> {
       child: SafeArea(
         top: false,
         child: Obx(() {
-          final isTyping = controller.isTyping.value;
+          final isComplete = controller.isBookingDetailsComplete.value;
           return CustomButton(
             text: 'Submit',
             onPressed: controller.submitBookingDetails,
-            isActive: isTyping,
+            isActive: isComplete,
           );
         }),
       ),

@@ -543,41 +543,11 @@ class MedicalQuestionnaireScreen extends GetView<BookingController> {
       child: SafeArea(
         top: false,
         child: Obx(() {
-          final bool isComplete = controller.isTyping.value;
-          return Container(
-            width: double.infinity,
-            height: 56.h,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12.r),
-              gradient: isComplete 
-                ? const LinearGradient(
-                    colors: [Color(0xFFBCCCDD), Color(0xFFAFDDE0)],
-                  )
-                : LinearGradient(
-                    colors: [
-                      const Color(0xFFBCCCDD).withOpacity(0.5),
-                      const Color(0xFFAFDDE0).withOpacity(0.5),
-                    ],
-                  ),
-            ),
-            child: ElevatedButton(
-              onPressed: isComplete ? controller.submitQuestionnaire : null,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-                shadowColor: Colors.transparent,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-              ),
-              child: Text(
-                'Book a Service',
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ),
+          final bool isComplete = controller.isQuestionnaireComplete.value;
+          return CustomButton(
+            text: 'Book a Service',
+            onPressed: controller.submitQuestionnaire,
+            isActive: isComplete,
           );
         }),
       ),

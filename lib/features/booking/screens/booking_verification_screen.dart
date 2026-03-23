@@ -145,12 +145,13 @@ class BookingVerificationScreen extends GetView<BookingController> {
       child: SafeArea(
         top: false,
         child: Obx(() {
-          final isTyping = controller.isTyping.value;
+          final isComplete = controller.isOtpComplete.value;
           final isLoading = controller.isLoading.value;
           return CustomButton(
             text: 'Verify',
             onPressed: controller.verifyBookingOTP,
-            isActive: isTyping,
+            isActive: isComplete,
+            isLoading: isLoading,
           );
         }),
       ),
