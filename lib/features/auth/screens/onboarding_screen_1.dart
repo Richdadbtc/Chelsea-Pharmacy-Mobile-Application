@@ -64,7 +64,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                 'Manage your appointments, access your records,\nand enjoy a faster checkout experience.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 13.sp,
                   color: Colors.grey.shade500,
                   height: 1.5,
                 ),

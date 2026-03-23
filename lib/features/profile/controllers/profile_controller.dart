@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../auth/controllers/auth_controller.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class Address {
   final String id;
@@ -81,6 +82,7 @@ class OrderModel {
 }
 
 class ProfileController extends GetxController {
+  final isLoading = false.obs;
   // User Profile
   final userName = "Ernest Cruz".obs;
   final userEmail = "ernest.cruz@example.com".obs;
@@ -261,20 +263,58 @@ class ProfileController extends GetxController {
 
   void addAddress(Address address) {
     addresses.add(address);
+    UIUtils.showSuccess('Saved successfully');
   }
 
   void updateAddress(Address updatedAddress) {
     final index = addresses.indexWhere((a) => a.id == updatedAddress.id);
     if (index != -1) {
       addresses[index] = updatedAddress;
+      UIUtils.showSuccess('Updated successfully');
     }
   }
 
   void removeAddress(String id) {
     addresses.removeWhere((a) => a.id == id);
+    UIUtils.showSuccess('Deleted successfully');
   }
 
   void removePaymentMethod(String id) {
     paymentMethods.removeWhere((p) => p.id == id);
+    UIUtils.showSuccess('Deleted successfully');
+  }
+
+  void addPaymentMethod(PaymentMethod payment) {
+    paymentMethods.add(payment);
+    UIUtils.showSuccess('Saved successfully');
+  }
+
+  void updateProfile() {
+    // Simulate API call
+    isLoading.value = true;
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      UIUtils.showSuccess('Updated successfully');
+    });
+  }
+
+  void updateOrder() {
+    isLoading.value = true;
+    Future.delayed(const Duration(seconds: 1), () {
+      isLoading.value = false;
+      UIUtils.showSuccess('Order updated successfully');
+    });
+  }
+
+  void simulateOrderError() {
+    UIUtils.showError('Unable to process your order');
+  }
+
+  void simulateGeneralError() {
+    UIUtils.showError('Something went wrong');
+  }
+
+  void simulateProfileError() {
+    UIUtils.showError('Unable to update profile');
   }
 }

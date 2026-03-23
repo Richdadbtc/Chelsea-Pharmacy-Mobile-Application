@@ -159,6 +159,10 @@ class BookingController extends GetxController {
   }
 
   void startBooking() {
+    if (fullNameController.text.isEmpty && isGuestFlow.value) {
+      UIUtils.showWarning('Please complete all required questions');
+      return;
+    }
     Get.toNamed(AppRoutes.questionnaire);
   }
 

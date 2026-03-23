@@ -159,7 +159,7 @@ class CartScreen extends GetView<StoreController> {
                         ),
                       ),
                       IconButton(
-                        onPressed: () => controller.removeCartItem(index),
+                        onPressed: () => controller.removeFromCart(index),
                         icon: Icon(Icons.delete_outline, color: Colors.red.shade400, size: 20.sp),
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(),

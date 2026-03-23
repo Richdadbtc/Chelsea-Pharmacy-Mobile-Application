@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
+import '../../../core/utils/ui_utils.dart';
 import '../controllers/booking_controller.dart';
 import '../../../routes/app_routes.dart';
 
@@ -160,13 +161,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
                     GestureDetector(
                       onTap: () {
                         Clipboard.setData(const ClipboardData(text: '93JEDH'));
-                        Get.snackbar(
-                          'Copied',
-                          'Booking code copied to clipboard',
-                          snackPosition: SnackPosition.BOTTOM,
-                          backgroundColor: AppColors.primary,
-                          colorText: Colors.white,
-                        );
+                        UIUtils.showSuccess('Booking code copied to clipboard');
                       },
                       child: Icon(Icons.copy_rounded, size: 20.sp, color: Colors.grey),
                     ),

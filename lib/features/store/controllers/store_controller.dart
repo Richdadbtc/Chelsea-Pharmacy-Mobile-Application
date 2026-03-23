@@ -288,7 +288,7 @@ class StoreController extends GetxController {
       isLoading.value = false;
       Get.back(); // Close Request screen
       
-      UIUtils.showSuccess('Your product request has been submitted successfully!');
+      UIUtils.showSuccess('Your request has been sent');
       
       // Clear controllers
       requestProductNameController.clear();
@@ -300,6 +300,14 @@ class StoreController extends GetxController {
   double get vat => subtotal * 0.20;
   double get total => subtotal + vat;
 
+  void simulatePaymentError() {
+    UIUtils.showError('Payment failed. Please try again');
+  }
+
+  void simulateProcessingError() {
+    UIUtils.showError('Unable to process your payment');
+  }
+
   void completeOrder() {
     // Capture order summary for the confirmation screen
     lastOrderItems.assignAll(cartItems);
@@ -307,11 +315,19 @@ class StoreController extends GetxController {
     lastOrderVat.value = vat;
     lastOrderTotal.value = total;
 
-    // In a real app, you'd send the order to a server here
-    Get.toNamed(AppRoutes.orderConfirmation);
-    // Clear cart after order is placed
-    cartItems.clear();
-    _updateCartCount();
+    // Simulate payment processing
+    UIUtils.showProcessing('Processing your payment...');
+    
+    Future.delayed(const Duration(seconds: 2), () {
+      UIUtils.showSuccess('Payment successful');
+      
+      // Navigate to confirmation screen
+      Get.toNamed(AppRoutes.orderConfirmation);
+      
+      // Clear cart after order is placed
+      cartItems.clear();
+      _updateCartCount();
+    });
   }
 
   void showAddAddressBottomSheet() {
@@ -451,6 +467,7 @@ class StoreController extends GetxController {
     cartItems[index]['quantity']++;
     cartItems.refresh();
     _updateCartCount();
+    UIUtils.showSuccess('Cart updated successfully');
   }
 
   void decrementCartItemQuantity(int index) {
@@ -458,6 +475,7 @@ class StoreController extends GetxController {
       cartItems[index]['quantity']--;
       cartItems.refresh();
       _updateCartCount();
+      UIUtils.showSuccess('Cart updated successfully');
     }
   }
 
@@ -994,21 +1012,48 @@ class StoreController extends GetxController {
     final authController = Get.find<AuthController>();
     if (!authController.isLoggedIn.value) {
       Get.toNamed(AppRoutes.login);
-      UIUtils.showWarning('Please login to add products to your cart', title: 'Login Required');
+      UIUtils.showWarning('Please login to add products to your cart');
       return;
     }
 
     if (selectedProduct.value != null) {
-      cartItems.add({
-        'name': selectedProduct.value!['name'],
-        'price': selectedProduct.value!['price'],
-        'quantity': quantity.value,
-        'image': selectedProduct.value!['image'],
-      });
+      // Check if product is already in cart
+      final index = cartItems.indexWhere((item) => item['name'] == selectedProduct.value!['name']);
+      
+      if (index != -1) {
+        cartItems[index]['quantity'] += quantity.value;
+        cartItems.refresh();
+      } else {
+        cartItems.add({
+          'name': selectedProduct.value!['name'],
+          'price': selectedProduct.value!['price'],
+          'quantity': quantity.value,
+          'image': selectedProduct.value!['image'],
+        });
+      }
       _updateCartCount();
+      Get.back(); // Go back from detail screen
+      UIUtils.showSuccess('Item added to cart');
     }
-    Get.back();
-    UIUtils.showSuccess('Product added to cart');
+  }
+
+  void removeFromCart(int index) {
+    cartItems.removeAt(index);
+    _updateCartCount();
+    UIUtils.showSuccess('Item removed from cart');
+  }
+
+  void updateCart() {
+    // In a real app, this might sync with a server
+    UIUtils.showSuccess('Cart updated successfully');
+  }
+
+  void simulateCartError() {
+    UIUtils.showError('Unable to add item to cart');
+  }
+
+  void simulateProductUnavailable() {
+    UIUtils.showError('Product is currently unavailable');
   }
 
   void proceedToCheckout() {

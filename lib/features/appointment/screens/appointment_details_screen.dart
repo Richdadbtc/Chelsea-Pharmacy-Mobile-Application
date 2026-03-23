@@ -10,6 +10,8 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
 
   @override
   Widget build(BuildContext context) {
+    final Map<String, dynamic> appointment = Get.arguments ?? {};
+    
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
@@ -29,7 +31,7 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildDetailsCard(),
+            _buildDetailsCard(appointment),
             SizedBox(height: 24.h),
             _buildPharmacistNote(),
           ],
@@ -38,31 +40,31 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
     );
   }
 
-  Widget _buildDetailsCard() {
+  Widget _buildDetailsCard(Map<String, dynamic> appointment) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(24.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildInfoItem('Service', 'Blood Pressure Check'),
-          SizedBox(height: 20.h),
-          _buildInfoItem('Date', 'Wednesday, 18 February 2026'),
-          SizedBox(height: 20.h),
-          _buildInfoItem('Time', '9:30 AM (30 min)'),
-          SizedBox(height: 20.h),
-          _buildInfoItem('Pharmacist', 'Dr. James Wilson'),
+          _buildInfoItem('Service', appointment['title'] ?? 'Prescription Consultation'),
+          SizedBox(height: 16.h),
+          _buildInfoItem('Date', appointment['date'] ?? 'No Date'),
+          SizedBox(height: 16.h),
+          _buildInfoItem('Time', appointment['time'] ?? 'No Time'),
+          SizedBox(height: 16.h),
+          _buildInfoItem('Pharmacist', appointment['doctorName'] ?? 'Pharmacist'),
         ],
       ),
     );
@@ -76,15 +78,16 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
           label,
           style: TextStyle(
             fontSize: 14.sp,
-            color: Colors.grey,
+            color: const Color(0xFF9CA3AF),
+            fontWeight: FontWeight.w400,
           ),
         ),
-        SizedBox(height: 4.h),
+        SizedBox(height: 6.h),
         Text(
           value,
           style: TextStyle(
             fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: const Color(0xFF1E232C),
           ),
         ),
@@ -95,11 +98,11 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
   Widget _buildPharmacistNote() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(20.w),
+      padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: const Color(0xFFE7F6F6),
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(color: const Color(0xFF279F99).withValues(alpha: 0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,17 +112,17 @@ class AppointmentDetailsScreen extends GetView<AppointmentController> {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.bold,
-              color: AppColors.primary,
+              color: const Color(0xFF279F99),
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 16.h),
           Text(
             'Patient reports mild drowsiness from antihistamine. Advised to take medication before bed. Continue current prescription for 30 days. Follow up if symptoms persist.\n\n'
             'Patient presents with mild contact dermatitis on the left forearm. Prescribed OTC hydrocortisone 1% cream, twice daily for 7 days. Follow-up if no improvement.',
             style: TextStyle(
               fontSize: 14.sp,
               color: const Color(0xFF1E232C),
-              height: 1.5,
+              height: 1.6,
             ),
           ),
         ],

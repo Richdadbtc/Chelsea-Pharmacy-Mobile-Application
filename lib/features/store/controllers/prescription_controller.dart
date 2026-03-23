@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class PrescriptionController extends GetxController {
   final isLoading = false.obs;
@@ -78,13 +79,7 @@ class PrescriptionController extends GetxController {
     Future.delayed(const Duration(seconds: 2), () {
       isUploading.value = false;
       uploadedFileName.value = 'Prescription_${selectedSource.value.toLowerCase()}.pdf';
-      Get.snackbar(
-        'Success',
-        'File uploaded successfully',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.primary,
-        colorText: Colors.white,
-      );
+      UIUtils.showSuccess('Prescription uploaded');
     });
   }
 
@@ -94,22 +89,30 @@ class PrescriptionController extends GetxController {
 
   void submitPrescription() {
     if (selectedSource.value == 'NHS' && uploadedFileName.value == null) {
-      Get.snackbar('Error', 'Please upload your NHS prescription document');
+      UIUtils.showError('Please upload a valid document');
       return;
     }
     
-    if (selectedSource.value == 'RX') {
-      if (rxCodeController.text.isEmpty && uploadedFileName.value == null) {
-        Get.snackbar('Error', 'Please enter your RX code or upload a document');
-        return;
-      }
+    if (selectedSource.value == 'RX' && (rxCodeController.text.isEmpty && uploadedFileName.value == null)) {
+      UIUtils.showError('Please enter a prescription code or upload a file');
+      return;
     }
 
     isLoading.value = true;
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
+      UIUtils.showSuccess('Prescription submitted');
       // Navigate to Prescription Submitted Screen
       Get.offNamed(AppRoutes.prescriptionSubmitted);
+    });
+  }
+
+  void updatePrescription() {
+    isLoading.value = true;
+    Future.delayed(const Duration(seconds: 2), () {
+      isLoading.value = false;
+      UIUtils.showSuccess('Prescription updated');
+      Get.back();
     });
   }
 

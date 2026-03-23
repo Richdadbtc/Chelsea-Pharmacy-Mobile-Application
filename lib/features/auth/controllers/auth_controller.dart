@@ -70,13 +70,7 @@ class AuthController extends GetxController {
     if (countdown.value == 0) {
       // Simulate resend code
       startTimer();
-      Get.snackbar(
-        'Code Resent',
-        'A new verification code has been sent to your email.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AppColors.primary,
-        colorText: Colors.white,
-      );
+      UIUtils.showSuccess('A new verification code has been sent to your email.');
     }
   }
 
@@ -161,25 +155,29 @@ class AuthController extends GetxController {
     });
   }
 
-  void login() {
+  void login() async {
     if (emailController.text.isEmpty || passwordController.text.isEmpty) {
       UIUtils.showError('Please enter both email and password');
       return;
     }
 
     isLoading.value = true;
-    // Simulate login
-    Future.delayed(const Duration(seconds: 2), () {
+    try {
+      // Simulate login
+      await Future.delayed(const Duration(seconds: 2));
       isLoading.value = false;
       
       // Basic simulation of "wrong" password
       if (passwordController.text == "error") {
-        UIUtils.showError('Invalid email or password. Please try again.', title: 'Login Failed');
+        UIUtils.showError('Invalid email or password. Please try again.');
       } else {
         isLoggedIn.value = true;
         Get.offAllNamed(AppRoutes.main);
       }
-    });
+    } catch (e) {
+      isLoading.value = false;
+      UIUtils.showError('Something went wrong');
+    }
   }
 
   void logout() {

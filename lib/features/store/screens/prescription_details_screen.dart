@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../../../shared/widgets/custom_button.dart';
+import '../../../core/utils/ui_utils.dart';
 import '../controllers/prescription_controller.dart';
 
 class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
@@ -293,6 +294,7 @@ class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
                 text: 'Delete',
                 onPressed: () {
                   controller.prescriptions.removeWhere((p) => p['id'] == id);
+                  UIUtils.showSuccess('Prescription removed');
                   Get.back(); // Close dialog
                   Get.back(); // Back to list
                 },

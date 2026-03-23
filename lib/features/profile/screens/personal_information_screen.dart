@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
+import '../../../core/utils/ui_utils.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../controllers/profile_controller.dart';
 
@@ -231,13 +232,7 @@ class PersonalInformationScreen extends GetView<ProfileController> {
                 onPressed: () {
                   Get.back();
                   // Handle actual deletion logic here
-                  Get.snackbar(
-                    'Account Deleted',
-                    'Your account has been successfully removed.',
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: Colors.red[400],
-                    colorText: Colors.white,
-                  );
+                  UIUtils.showSuccess('Your account has been successfully removed.');
                   Get.find<AuthController>().logout();
                 },
                 backgroundColor: Colors.red[500],

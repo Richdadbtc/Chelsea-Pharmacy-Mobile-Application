@@ -2,139 +2,172 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
+import '../../../core/utils/ui_utils.dart';
 
 class AppointmentController extends GetxController {
-  final selectedTab = 0.obs; // 0 for Upcoming, 1 for Past
-  
-  final selectedRescheduleDate = 0.obs;
-  final selectedRescheduleTime = 0.obs;
-  
+  final isLoading = false.obs;
   final isTranscriptVisible = false.obs;
-  
-  final isCameraOn = true.obs;
   final isMicOn = true.obs;
+  final isCameraOn = true.obs;
   final isCallEnded = false.obs;
   
-  final selectedCancellationReason = ''.obs;
+  // Tab State
+  final selectedTab = 0.obs; // 0: Upcoming, 1: Past
 
-  final cancellationReasons = [
-    'Feeling better',
-    'Wrong Booking',
-    'Scheduling conflict',
-    'Others',
-  ];
-
-  final availableDates = [
-    {'day': 'Mon', 'date': '28', 'month': 'Feb'},
-    {'day': 'Mon', 'date': '28', 'month': 'Feb'},
-    {'day': 'Wed', 'date': '1', 'month': 'Mar'},
-    {'day': 'Thu', 'date': '2', 'month': 'Mar', 'isAvailable': false},
-    {'day': 'Fri', 'date': '3', 'month': 'Mar'},
-  ];
-
-  final availableTimes = [
-    '9:00 AM', '9:00 AM', '9:00 AM', '9:00 AM',
-    '9:00 AM', '9:00 AM', '9:00 AM', '9:00 AM',
-    '9:00 AM', '9:00 AM', '9:00 AM', '9:00 AM',
-    '9:00 AM', '9:00 AM', '9:00 AM', '9:00 AM',
-  ];
-
-  final upcomingAppointments = <Map<String, dynamic>>[
+  final appointments = <Map<String, dynamic>>[
     {
       'id': '1',
       'title': 'Prescription Consultation',
+      'doctorName': 'Dr. Sarah Mitchell',
+      'doctorTitle': 'General Pharmacist',
       'date': 'Mon, Jan 27',
       'time': '10:00 AM',
       'type': 'Online Consultation',
       'status': 'Rescheduled',
       'startsIn': 'Starts in 3 days',
-      'action': 'Join Consultation',
-      'canJoin': false,
+      'canJoin': true,
     },
     {
       'id': '2',
       'title': 'Prescription Consultation',
+      'doctorName': 'Dr. James Wilson',
+      'doctorTitle': 'Senior Pharmacist',
       'date': 'Mon, Jan 27',
       'time': '10:00 AM',
-      'location': 'Chelsea',
+      'location': 'Chelsea Pharmacy',
       'status': 'Awaiting Payment',
       'startsIn': 'Starts in 2 Hours',
-      'action': 'View Details',
       'canJoin': false,
+      'action': 'Booking Details',
     },
     {
       'id': '3',
       'title': 'Prescription Consultation',
+      'doctorName': 'Dr. Emily Chen',
+      'doctorTitle': 'Clinical Pharmacist',
       'date': 'Mon, Jan 27',
       'time': '10:00 AM',
-      'location': 'Chelsea',
+      'location': 'Chelsea Pharmacy',
       'status': 'Confirmed',
       'startsIn': 'Starts in 0 Hours',
-      'action': 'Join Consultation',
-      'canJoin': true, // Mocking that this appointment is ready to join
+      'canJoin': true,
     },
-  ].obs;
-
-  final pastAppointments = <Map<String, dynamic>>[
     {
       'id': '4',
-      'title': 'Flu Vaccination',
-      'date': 'Fri, Jan 10',
-      'time': '02:00 PM',
-      'location': 'Chelsea',
+      'title': 'Skin Consultation',
+      'doctorName': 'Dr. Sarah Mitchell',
+      'doctorTitle': 'General Pharmacist',
+      'date': '10 Jan 2026',
+      'time': '11:00 AM',
+      'type': 'Online Consultation',
       'status': 'Completed',
       'action': 'View Summary',
     },
     {
       'id': '5',
-      'title': 'Health Screening',
-      'date': 'Tue, Jan 07',
-      'time': '11:00 AM',
-      'location': 'Chelsea',
-      'status': 'Completed',
-      'action': 'View Results',
+      'title': 'Medication Review',
+      'doctorName': 'Dr. James Wilson',
+      'doctorTitle': 'Senior Pharmacist',
+      'date': '05 Jan 2026',
+      'time': '04:00 PM',
+      'type': 'Online Consultation',
+      'status': 'Cancelled',
+      'action': 'View Details',
     },
     {
       'id': '6',
-      'title': 'General Consultation',
-      'date': 'Thu, Jan 02',
-      'time': '09:30 AM',
-      'type': 'Online Consultation',
-      'status': 'Completed',
-      'action': 'View Summary',
+      'title': 'Vaccination',
+      'doctorName': 'Dr. Emily Chen',
+      'doctorTitle': 'Clinical Pharmacist',
+      'date': '15 Feb 2026',
+      'time': '09:00 AM',
+      'location': 'Chelsea Pharmacy',
+      'status': 'Confirmed',
+      'startsIn': 'Starts in 1 week',
+      'canJoin': false,
     },
+  ].obs;
+
+  // Filtered appointments
+  List<Map<String, dynamic>> get upcomingAppointments => 
+      appointments.where((a) => ['Confirmed', 'Rescheduled', 'Awaiting Payment', 'Completed'].contains(a['status'])).toList();
+  
+  List<Map<String, dynamic>> get pastAppointments => 
+      appointments.where((a) => ['Completed', 'Cancelled'].contains(a['status'])).toList();
+
+  // Cancellation State
+  final selectedCancellationReason = ''.obs;
+  final cancellationReasons = [
+    'I have another appointment',
+    'I don\'t need this service anymore',
+    'The time doesn\'t work for me',
+    'Other',
+  ];
+
+  // Reschedule State
+  final selectedRescheduleDate = 0.obs;
+  final selectedRescheduleTime = 0.obs;
+  final availableTimes = [
+    '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
+    '11:00 AM', '11:30 AM', '01:00 PM', '01:30 PM',
+    '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM',
+  ];
+
+  final availableDates = [
+    {'day': 'Mon', 'date': '18', 'month': 'Jan', 'isAvailable': true},
+    {'day': 'Tue', 'date': '19', 'month': 'Jan', 'isAvailable': true},
+    {'day': 'Wed', 'date': '20', 'month': 'Jan', 'isAvailable': true},
+    {'day': 'Thu', 'date': '21', 'month': 'Jan', 'isAvailable': false},
+    {'day': 'Fri', 'date': '22', 'month': 'Jan', 'isAvailable': true},
+    {'day': 'Sat', 'date': '23', 'month': 'Jan', 'isAvailable': true},
   ].obs;
 
   void changeTab(int index) {
     selectedTab.value = index;
   }
 
-  void joinConsultation(Map<String, dynamic> appointment) {
-    Get.toNamed(AppRoutes.videoConsultation, arguments: appointment);
+  void cancelAppointment(String id) {
+    final index = appointments.indexWhere((a) => a['id'] == id);
+    if (index != -1) {
+      appointments[index]['status'] = 'Cancelled';
+      appointments.refresh();
+      UIUtils.showSuccess('Appointment cancelled');
+    }
+  }
+
+  void rescheduleAppointment(String id, String newDate, String newTime) {
+    final index = appointments.indexWhere((a) => a['id'] == id);
+    if (index != -1) {
+      appointments[index]['date'] = newDate;
+      appointments[index]['time'] = newTime;
+      appointments.refresh();
+      UIUtils.showSuccess('Appointment rescheduled');
+    }
+  }
+
+  void joinConsultation() {
+    UIUtils.showWarning('Joining consultation...');
+    Future.delayed(const Duration(seconds: 2), () {
+      UIUtils.showSuccess('Connecting to session...');
+      Future.delayed(const Duration(seconds: 1), () {
+        Get.toNamed(AppRoutes.videoConsultation);
+      });
+    });
+  }
+
+  void handleConnectionLost() {
+    UIUtils.showWarning('Connection lost. Reconnecting...');
   }
 
   void endCall() {
     isCallEnded.value = true;
     
     // Simulate saving transcript and record
-    Get.snackbar(
-      'Call Ended',
-      'Saving consultation transcript and medical records...',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: AppColors.primary,
-      colorText: Colors.white,
-      duration: const Duration(seconds: 3),
-    );
+    UIUtils.showSuccess('Consultation ended');
 
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 2), () {
       Get.offAllNamed(AppRoutes.main); // Redirect to main/home
-      Get.snackbar(
-        'Success',
-        'Consultation record saved successfully.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.green,
-        colorText: Colors.white,
-      );
+      UIUtils.showSuccess('Consultation record saved successfully.');
     });
   }
 }
