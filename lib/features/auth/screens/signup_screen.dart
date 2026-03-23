@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:icons_plus/icons_plus.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
@@ -158,6 +159,48 @@ class SignupScreen extends GetView<AuthController> {
                   }),
                   
                   SizedBox(height: 24.h),
+                  
+                  // Divider
+                  Row(
+                    children: [
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 10.w),
+                        child: Text(
+                          'or continue with',
+                          style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                        ),
+                      ),
+                      const Expanded(child: Divider()),
+                    ],
+                  ),
+                  
+                  SizedBox(height: 30.h),
+                  
+                  // Social Login
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildSocialButton(
+                          context: context,
+                          icon: const Icon(IonIcons.logo_google, color: Colors.red),
+                          label: 'Google',
+                          onPressed: () {},
+                        ),
+                      ),
+                      SizedBox(width: 16.w),
+                      Expanded(
+                        child: _buildSocialButton(
+                          context: context,
+                          icon: const Icon(IonIcons.logo_apple, color: Colors.black),
+                          label: 'Apple',
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ),
+                  
+                  SizedBox(height: 30.h),
                   
                   // Footer
                   Row(

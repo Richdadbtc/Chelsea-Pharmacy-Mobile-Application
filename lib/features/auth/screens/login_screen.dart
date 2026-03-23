@@ -63,7 +63,7 @@ class LoginScreen extends GetView<AuthController> {
                     hint: 'Enter your password',
                     isPassword: true,
                     prefixIcon: Icons.lock_outline,
-                    suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
+                    suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey.shade400, size: 20.sp),
                     onChanged: (_) => controller.updateTypingStatus(),
                   ),
                   

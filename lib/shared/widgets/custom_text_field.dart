@@ -63,7 +63,7 @@ class CustomTextField extends StatelessWidget {
               fontSize: 14.sp,
               color: AppColors.grey,
             ),
-            prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: const Color(0xFF90B9CE), size: 20.sp) : null,
+            prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: Colors.grey.shade400, size: 20.sp) : null,
             suffixIcon: suffixIcon,
             filled: true,
             fillColor: fillColor ?? Colors.grey.shade50,
