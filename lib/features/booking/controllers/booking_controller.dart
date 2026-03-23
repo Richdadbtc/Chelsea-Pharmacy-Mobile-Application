@@ -191,8 +191,39 @@ class BookingController extends GetxController {
     Future.delayed(const Duration(seconds: 1), () {
       isLoading.value = false;
       UIUtils.showSuccess('Questionnaire submitted successfully');
-      showConsultationTypeSelection();
+      
+      final service = selectedService.value;
+      final String type = service?['consultationType'] ?? 'Both';
+
+      if (type == 'Online') {
+        _handleOnlineFlow();
+      } else if (type == 'In-person') {
+        _handleInPersonFlow();
+      } else {
+        // 'Both' or default
+        showConsultationTypeSelection();
+      }
     });
+  }
+
+  void _handleOnlineFlow() {
+    final authController = Get.find<AuthController>();
+    if (authController.isLoggedIn.value) {
+      selectedConsultationType.value = 'Online Video';
+      Get.toNamed(AppRoutes.bookingDateTime);
+    } else {
+      _showAccountPromptModal(allowGuest: false);
+    }
+  }
+
+  void _handleInPersonFlow() {
+    selectedConsultationType.value = 'In-Person';
+    final authController = Get.find<AuthController>();
+    if (authController.isLoggedIn.value) {
+      Get.toNamed(AppRoutes.bookingDateTime);
+    } else {
+      _showAccountPromptModal(allowGuest: true);
+    }
   }
 
   void showConsultationTypeSelection() {
@@ -360,17 +391,21 @@ class BookingController extends GetxController {
     final authController = Get.find<AuthController>();
     
     if (type == 'Online Video') {
-      Get.toNamed(AppRoutes.bookingDateTime);
+      if (authController.isLoggedIn.value) {
+        Get.toNamed(AppRoutes.bookingDateTime);
+      } else {
+        _showAccountPromptModal(allowGuest: false);
+      }
     } else {
       if (authController.isLoggedIn.value) {
         Get.toNamed(AppRoutes.bookingDateTime);
       } else {
-        _showAccountPromptModal();
+        _showAccountPromptModal(allowGuest: true);
       }
     }
   }
 
-  void _showAccountPromptModal() {
+  void _showAccountPromptModal({required bool allowGuest}) {
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.all(24.w),
@@ -436,6 +471,24 @@ class BookingController extends GetxController {
               textColor: const Color(0xFF2FA6A8),
               borderSide: const BorderSide(color: Color(0xFF2FA6A8)),
             ),
+            if (allowGuest) ...[
+              SizedBox(height: 16.h),
+              TextButton(
+                onPressed: () {
+                  Get.back();
+                  isGuestFlow.value = true;
+                  Get.toNamed(AppRoutes.bookingDateTime);
+                },
+                child: Text(
+                  'Continue as Guest',
+                  style: TextStyle(
+                    color: Colors.grey.shade600,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
             SizedBox(height: 16.h),
           ],
         ),
