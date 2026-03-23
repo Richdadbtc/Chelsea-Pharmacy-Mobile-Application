@@ -114,7 +114,9 @@ class AppointmentScreen extends GetView<AppointmentController> {
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
-                      return _buildAppointmentCard(context, appointments[index]);
+                      return RepaintBoundary(
+                        child: _buildAppointmentCard(context, appointments[index]),
+                      );
                     },
                     childCount: appointments.length,
                   ),
@@ -193,59 +195,65 @@ class AppointmentScreen extends GetView<AppointmentController> {
           color: const Color(0xFFEDF1F3),
           borderRadius: BorderRadius.circular(50.r),
         ),
-        child: Obx(() => Row(
+        child: Row(
           children: [
-            _buildTabItem(0, 'Upcoming', controller.upcomingAppointments.length),
-            _buildTabItem(1, 'Past', controller.pastAppointments.length),
+            _buildTabItem(0, 'Upcoming'),
+            _buildTabItem(1, 'Past'),
           ],
-        )),
+        ),
       ),
     );
   }
 
-  Widget _buildTabItem(int index, String label, int count) {
-    final isSelected = controller.selectedTab.value == index;
+  Widget _buildTabItem(int index, String label) {
     return Expanded(
       child: GestureDetector(
         onTap: () => controller.changeTab(index),
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: 12.h),
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : Colors.transparent,
-            borderRadius: BorderRadius.circular(50.r),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : const Color(0xFF1E232C),
-                  fontWeight: isSelected ? FontWeight.w500 : FontWeight.w500,
-                  fontSize: 16.sp,
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Container(
-                width: 24.w,
-                height: 24.w,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: isSelected ? Colors.white : const Color(0xFFF6F8F9),
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  count.toString(),
+        child: Obx(() {
+          final isSelected = controller.selectedTab.value == index;
+          final count = index == 0 
+              ? controller.upcomingAppointments.length 
+              : controller.pastAppointments.length;
+              
+          return Container(
+            padding: EdgeInsets.symmetric(vertical: 12.h),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.primary : Colors.transparent,
+              borderRadius: BorderRadius.circular(50.r),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  label,
                   style: TextStyle(
-                    color: isSelected ? AppColors.primary : const Color(0xFF8391A1),
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.bold,
+                    color: isSelected ? Colors.white : const Color(0xFF1E232C),
+                    fontWeight: isSelected ? FontWeight.w500 : FontWeight.w500,
+                    fontSize: 16.sp,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
+                SizedBox(width: 12.w),
+                Container(
+                  width: 24.w,
+                  height: 24.w,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: isSelected ? Colors.white : const Color(0xFFF6F8F9),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    count.toString(),
+                    style: TextStyle(
+                      color: isSelected ? AppColors.primary : const Color(0xFF8391A1),
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }

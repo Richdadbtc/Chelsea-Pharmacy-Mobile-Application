@@ -158,11 +158,14 @@ class StoreScreen extends GetView<StoreController> {
   Widget _buildCategories() {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 16.h),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Row(
-          children: controller.categories.map((category) {
+      child: SizedBox(
+        height: 45.h,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          itemCount: controller.categories.length,
+          itemBuilder: (context, index) {
+            final category = controller.categories[index];
             return Obx(() {
               final isSelected = controller.selectedCategory.value == category;
               return Padding(
@@ -195,63 +198,65 @@ class StoreScreen extends GetView<StoreController> {
                 ),
               );
             });
-          }).toList(),
+          },
         ),
       ),
     );
   }
 
   Widget _buildPromoBanner() {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24.r),
-        gradient: const LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: [
-            Color(0xFF3F67B1),
-            Color(0xFF2FA6A8),
+    return RepaintBoundary(
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(20.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24.r),
+          gradient: const LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [
+              Color(0xFF3F67B1),
+              Color(0xFF2FA6A8),
+            ],
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Not sure what you\nneed?',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.bold,
+                      height: 1.2,
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    'Browse treatments or request a product directly from our pharmacy team.',
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.9),
+                      fontSize: 11.sp,
+                      height: 1.3,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 12.w),
+            Image.asset(
+              'assets/icons/store_banner_icon.png',
+              width: 64.w,
+              height: 64.w,
+              fit: BoxFit.contain,
+            ),
           ],
         ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Not sure what you\nneed?',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.bold,
-                    height: 1.2,
-                  ),
-                ),
-                SizedBox(height: 8.h),
-                Text(
-                  'Browse treatments or request a product directly from our pharmacy team.',
-                  style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
-                    fontSize: 11.sp,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: 12.w),
-          Image.asset(
-            'assets/icons/store_banner_icon.png',
-            width: 64.w,
-            height: 64.w,
-            fit: BoxFit.contain,
-          ),
-        ],
       ),
     );
   }

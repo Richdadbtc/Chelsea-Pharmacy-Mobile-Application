@@ -64,39 +64,41 @@ class HomeScreen extends GetView<HomeController> {
           ),
           GestureDetector(
             onTap: () => Get.toNamed(AppRoutes.notification),
-            child: Stack(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.notifications_none_outlined,
-                    size: 26.sp,
-                    color: const Color(0xFF1E232C),
-                  ),
-                ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  child: Container(
-                    padding: EdgeInsets.all(4.w),
+            child: RepaintBoundary(
+              child: Stack(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(8.w),
                     decoration: const BoxDecoration(
-                      color: Color(0xFF2FA6A8),
                       shape: BoxShape.circle,
                     ),
-                    child: Text(
-                      '12',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
+                    child: Icon(
+                      Icons.notifications_none_outlined,
+                      size: 26.sp,
+                      color: const Color(0xFF1E232C),
+                    ),
+                  ),
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    child: Container(
+                      padding: EdgeInsets.all(4.w),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF2FA6A8),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '12',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -136,99 +138,101 @@ class HomeScreen extends GetView<HomeController> {
         children: [
           SizedBox(
             height: 160.h,
-            child: PageView.builder(
-              controller: controller.pageController,
-              itemCount: controller.banners.length,
-              onPageChanged: (index) => controller.currentBannerIndex.value = index,
-              itemBuilder: (context, index) {
-                final banner = controller.banners[index];
-                return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  child: GestureDetector(
-                    onTap: () => Get.toNamed(AppRoutes.services),
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24.r),
-                        image: DecorationImage(
-                          image: AssetImage(banner['image']),
-                          fit: BoxFit.cover,
-                          onError: (exception, stackTrace) {},
+            child: RepaintBoundary(
+              child: PageView.builder(
+                controller: controller.pageController,
+                itemCount: controller.banners.length,
+                onPageChanged: (index) => controller.currentBannerIndex.value = index,
+                itemBuilder: (context, index) {
+                  final banner = controller.banners[index];
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: GestureDetector(
+                      onTap: () => Get.toNamed(AppRoutes.services),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24.r),
+                          image: DecorationImage(
+                            image: AssetImage(banner['image']),
+                            fit: BoxFit.cover,
+                            onError: (exception, stackTrace) {},
+                          ),
+                        ),
+                        child: Stack(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24.r),
+                                gradient: LinearGradient(
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                  colors: [
+                                    Colors.black.withOpacity(0.4),
+                                    Colors.transparent,
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.all(20.w),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withOpacity(0.2),
+                                        borderRadius: BorderRadius.circular(12.r),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
+                                          SizedBox(width: 6.w),
+                                          Text(
+                                            banner['tag'],
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12.sp,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    SizedBox(height: 12.h),
+                                    Text(
+                                      banner['title'],
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 20.sp,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    SizedBox(height: 4.h),
+                                    Text(
+                                      banner['subtitle'],
+                                      style: TextStyle(
+                                        color: Colors.white.withOpacity(0.9),
+                                        fontSize: 13.sp,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      child: Stack(
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24.r),
-                              gradient: LinearGradient(
-                                begin: Alignment.centerLeft,
-                                end: Alignment.centerRight,
-                                colors: [
-                                  Colors.black.withOpacity(0.4),
-                                  Colors.transparent,
-                                ],
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(20.w),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.2),
-                                      borderRadius: BorderRadius.circular(12.r),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(Icons.security_outlined, color: Colors.white, size: 14.sp),
-                                        SizedBox(width: 6.w),
-                                        Text(
-                                          banner['tag'],
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(height: 12.h),
-                                  Text(
-                                    banner['title'],
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  SizedBox(height: 4.h),
-                                  Text(
-                                    banner['subtitle'],
-                                    style: TextStyle(
-                                      color: Colors.white.withOpacity(0.9),
-                                      fontSize: 13.sp,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
           SizedBox(height: 12.h),
@@ -256,11 +260,14 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildCategories() {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 16.h),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Row(
-          children: controller.categories.map((category) {
+      child: SizedBox(
+        height: 45.h,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          itemCount: controller.categories.length,
+          itemBuilder: (context, index) {
+            final category = controller.categories[index];
             return Obx(() {
               final isSelected = controller.selectedCategory.value == category;
               return Padding(
@@ -293,7 +300,7 @@ class HomeScreen extends GetView<HomeController> {
                 ),
               );
             });
-          }).toList(),
+          },
         ),
       ),
     );

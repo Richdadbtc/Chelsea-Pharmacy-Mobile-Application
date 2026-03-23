@@ -69,38 +69,43 @@ class ServiceListScreen extends GetView<HomeController> {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 24.h),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  child: Obx(() => Row(
-                    children: controller.categories.map((category) {
-                      final isSelected = controller.selectedCategory.value == category;
-                      return Padding(
-                        padding: EdgeInsets.only(right: 12.w),
-                        child: GestureDetector(
-                          onTap: () => controller.setCategory(category),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-                            decoration: BoxDecoration(
-                              color: isSelected ? const Color(0xFF2FA6A8) : Colors.white,
-                              borderRadius: BorderRadius.circular(25.r),
-                              border: Border.all(
-                                color: isSelected ? const Color(0xFF2FA6A8) : Colors.transparent,
+                child: SizedBox(
+                  height: 45.h,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    itemCount: controller.categories.length,
+                    itemBuilder: (context, index) {
+                      final category = controller.categories[index];
+                      return Obx(() {
+                        final isSelected = controller.selectedCategory.value == category;
+                        return Padding(
+                          padding: EdgeInsets.only(right: 12.w),
+                          child: GestureDetector(
+                            onTap: () => controller.setCategory(category),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                              decoration: BoxDecoration(
+                                color: isSelected ? const Color(0xFF2FA6A8) : Colors.white,
+                                borderRadius: BorderRadius.circular(25.r),
+                                border: Border.all(
+                                  color: isSelected ? const Color(0xFF2FA6A8) : Colors.transparent,
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              category,
-                              style: TextStyle(
-                                color: isSelected ? Colors.white : const Color(0xFF1E232C),
-                                fontSize: 14.sp,
-                                fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
+                              child: Text(
+                                category,
+                                style: TextStyle(
+                                  color: isSelected ? Colors.white : const Color(0xFF1E232C),
+                                  fontSize: 14.sp,
+                                  fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    }).toList(),
-                  )),
+                        );
+                      });
+                    },
+                  ),
                 ),
               ),
             ),
@@ -131,88 +136,90 @@ class ServiceListScreen extends GetView<HomeController> {
   Widget _buildServiceItem(Map<String, dynamic> service, BookingController bookingController) {
     return Padding(
       padding: EdgeInsets.only(bottom: 16.h),
-      child: InkWell(
-        onTap: () => bookingController.selectService(service),
-        borderRadius: BorderRadius.circular(24.r),
-        child: Container(
-          padding: EdgeInsets.all(12.w),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24.r),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.02),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20.r),
-                child: Image.asset(
-                  service['image'],
-                  height: 100.h,
-                  width: 100.w,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
+      child: RepaintBoundary(
+        child: InkWell(
+          onTap: () => bookingController.selectService(service),
+          borderRadius: BorderRadius.circular(24.r),
+          child: Container(
+            padding: EdgeInsets.all(12.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.02),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: Image.asset(
+                    service['image'],
                     height: 100.h,
                     width: 100.w,
-                    color: Colors.grey.shade100,
-                    child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 30.sp),
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      height: 100.h,
+                      width: 100.w,
+                      color: Colors.grey.shade100,
+                      child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 30.sp),
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(width: 16.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      service['title'],
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF1E232C),
-                      ),
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      service['category'].toString().toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        color: Colors.grey.shade400,
-                        letterSpacing: 0.5,
-                      ),
-                    ),
-                    SizedBox(height: 16.h),
-                    Row(
-                      children: [
-                        Text(
-                          service['price'],
-                          style: TextStyle(
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF2FA6A8),
-                          ),
+                SizedBox(width: 16.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        service['title'],
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E232C),
                         ),
-                        SizedBox(width: 16.w),
-                        Icon(Icons.access_time, color: Colors.grey.shade400, size: 18.sp),
-                        SizedBox(width: 6.w),
-                        Text(
-                          service['duration'],
-                          style: TextStyle(
-                            fontSize: 13.sp,
-                            color: Colors.grey.shade400,
-                          ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        service['category'].toString().toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 10.sp,
+                          color: Colors.grey.shade400,
+                          letterSpacing: 0.5,
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      SizedBox(height: 16.h),
+                      Row(
+                        children: [
+                          Text(
+                            service['price'],
+                            style: TextStyle(
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF2FA6A8),
+                            ),
+                          ),
+                          SizedBox(width: 16.w),
+                          Icon(Icons.access_time, color: Colors.grey.shade400, size: 18.sp),
+                          SizedBox(width: 6.w),
+                          Text(
+                            service['duration'],
+                            style: TextStyle(
+                              fontSize: 13.sp,
+                              color: Colors.grey.shade400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
