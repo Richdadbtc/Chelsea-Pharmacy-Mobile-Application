@@ -44,7 +44,13 @@ class HomeController extends GetxController {
     'Vaccination',
     'Health Check',
     'Wellness',
+    'Mental Health',
   ];
+
+  void setCategory(String category) {
+    selectedCategory.value = category;
+    _filterServices();
+  }
 
   // Mock data for upcoming appointments
   final upcomingAppointments = <Map<String, dynamic>>[
@@ -62,36 +68,51 @@ class HomeController extends GetxController {
   final List<Map<String, dynamic>> _allRecommendedServices = [
     {
       'title': 'Flu Vaccination',
-      'category': 'VACCINATIONS',
+      'category': 'VACINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/slide_background_2.jpg',
+      'consultationType': 'Online',
+    },
+    {
+      'title': 'Flu Vaccination',
+      'category': 'VACINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/slide_background_3.jpg',
+      'consultationType': 'Online',
+    },
+    {
+      'title': 'Flu Vaccination',
+      'category': 'VACINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/flu_vaccination_1.png',
+      'consultationType': 'Online',
+    },
+    {
+      'title': 'Flu Vaccination',
+      'category': 'VACINATIONS',
       'price': '£234',
       'duration': '15 minutes',
       'image': 'assets/images/flu_vaccination_2.png',
       'consultationType': 'Online',
-      'about': 'Protect yourself against seasonal influenza with our quick and safe flu vaccination service.',
-      'whoIsThisFor': 'Adults and children over 2 years old.',
-      'importantNotes': 'Please inform us of any allergies before the appointment.',
     },
     {
-      'title': 'General Health Check',
-      'category': 'HEALTH CHECK',
-      'price': '£50',
-      'duration': '20 minutes',
-      'image': 'assets/images/onboarding_1.png',
-      'consultationType': 'In-person',
-      'about': 'A comprehensive health check to monitor your vital signs.',
-      'whoIsThisFor': 'Anyone looking for a regular health assessment.',
-      'importantNotes': 'No special preparation needed.',
+      'title': 'Flu Vaccination',
+      'category': 'VACINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/slide_background_2.jpg',
+      'consultationType': 'Online',
     },
     {
-      'title': 'Blood Pressure Check',
-      'category': 'HEALTH CHECK',
-      'price': '£10',
-      'duration': '10 minutes',
-      'image': 'assets/images/flu_vaccination_1.png',
-      'consultationType': 'In-person',
-      'about': 'Quick and accurate blood pressure monitoring.',
-      'whoIsThisFor': 'Adults concerned about their blood pressure.',
-      'importantNotes': 'Sit quietly for 5 minutes before the test.',
+      'title': 'Flu Vaccination',
+      'category': 'VACINATIONS',
+      'price': '£234',
+      'duration': '15 minutes',
+      'image': 'assets/images/slide_background_3.jpg',
+      'consultationType': 'Online',
     },
   ];
 
@@ -202,27 +223,21 @@ class HomeController extends GetxController {
   }
 
   void _filterServices() {
-    if (searchQuery.value.isEmpty) {
-      _resetLists();
-      return;
+    final query = searchQuery.value.toLowerCase();
+    final category = selectedCategory.value.toLowerCase();
+    
+    bool matchesFilter(Map<String, dynamic> s) {
+      final matchesQuery = s['title'].toString().toLowerCase().contains(query) || 
+                          s['category'].toString().toLowerCase().contains(query);
+      final matchesCategory = category == 'all' || 
+                             s['category'].toString().toLowerCase() == category ||
+                             (category == 'vaccination' && s['category'].toString().toLowerCase() == 'vacinations');
+      return matchesQuery && matchesCategory;
     }
 
-    final query = searchQuery.value.toLowerCase();
-    
-    recommendedServices.assignAll(_allRecommendedServices.where((s) => 
-      s['title'].toString().toLowerCase().contains(query) || 
-      s['category'].toString().toLowerCase().contains(query)
-    ).toList());
-
-    popularServices.assignAll(_allPopularServices.where((s) => 
-      s['title'].toString().toLowerCase().contains(query) || 
-      s['category'].toString().toLowerCase().contains(query)
-    ).toList());
-
-    topServices.assignAll(_allTopServices.where((s) => 
-      s['title'].toString().toLowerCase().contains(query) || 
-      s['category'].toString().toLowerCase().contains(query)
-    ).toList());
+    recommendedServices.assignAll(_allRecommendedServices.where(matchesFilter).toList());
+    popularServices.assignAll(_allPopularServices.where(matchesFilter).toList());
+    topServices.assignAll(_allTopServices.where(matchesFilter).toList());
   }
 
   void _startBannerTimer() {

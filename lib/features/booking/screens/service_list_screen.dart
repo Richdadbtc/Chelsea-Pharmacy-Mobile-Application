@@ -12,34 +12,116 @@ class ServiceListScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     final bookingController = Get.find<BookingController>();
-    final Map<String, dynamic> arguments = Get.arguments ?? {};
-    final String title = arguments['title'] ?? 'Services';
-    final List<Map<String, dynamic>> services = arguments['services'] ?? controller.recommendedServices;
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppColors.background,
-        leading: const CustomBackButton(),
-        title: Text(
-          title,
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 20.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: false,
-      ),
       body: SafeArea(
-        child: ListView.builder(
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-          itemCount: services.length, 
-          itemBuilder: (context, index) {
-            final service = services[index];
-            return _buildServiceItem(service, bookingController);
-          },
+        child: CustomScrollView(
+          slivers: [
+            // Header: Title
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+                child: Text(
+                  'Services',
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
+                  ),
+                ),
+              ),
+            ),
+
+            // Search Bar
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(color: Colors.grey.shade100),
+                  ),
+                  child: TextField(
+                    controller: controller.searchController,
+                    decoration: InputDecoration(
+                      hintText: 'Search services...',
+                      hintStyle: TextStyle(
+                        color: Colors.grey.shade400,
+                        fontSize: 16.sp,
+                      ),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: Colors.grey.shade400,
+                        size: 24.sp,
+                      ),
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(vertical: 16.h),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // Category Filters
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 24.h),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                  child: Obx(() => Row(
+                    children: controller.categories.map((category) {
+                      final isSelected = controller.selectedCategory.value == category;
+                      return Padding(
+                        padding: EdgeInsets.only(right: 12.w),
+                        child: GestureDetector(
+                          onTap: () => controller.setCategory(category),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                            decoration: BoxDecoration(
+                              color: isSelected ? const Color(0xFF2FA6A8) : Colors.white,
+                              borderRadius: BorderRadius.circular(25.r),
+                              border: Border.all(
+                                color: isSelected ? const Color(0xFF2FA6A8) : Colors.transparent,
+                              ),
+                            ),
+                            child: Text(
+                              category,
+                              style: TextStyle(
+                                color: isSelected ? Colors.white : const Color(0xFF1E232C),
+                                fontSize: 14.sp,
+                                fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  )),
+                ),
+              ),
+            ),
+
+            // Service List
+            Obx(() {
+              final services = controller.recommendedServices;
+              return SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      return _buildServiceItem(services[index], bookingController);
+                    },
+                    childCount: services.length,
+                  ),
+                ),
+              );
+            }),
+            
+            SliverToBoxAdapter(child: SizedBox(height: 24.h)),
+          ],
         ),
       ),
     );
@@ -50,12 +132,12 @@ class ServiceListScreen extends GetView<HomeController> {
       padding: EdgeInsets.only(bottom: 16.h),
       child: InkWell(
         onTap: () => bookingController.selectService(service),
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(24.r),
         child: Container(
           padding: EdgeInsets.all(12.w),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: BorderRadius.circular(24.r),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.02),
@@ -67,17 +149,17 @@ class ServiceListScreen extends GetView<HomeController> {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12.r),
+                borderRadius: BorderRadius.circular(20.r),
                 child: Image.asset(
                   service['image'],
-                  height: 90.h,
-                  width: 90.w,
+                  height: 100.h,
+                  width: 100.w,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) => Container(
-                    height: 90.h,
-                    width: 90.w,
+                    height: 100.h,
+                    width: 100.w,
                     color: Colors.grey.shade100,
-                    child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24.sp),
+                    child: Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 30.sp),
                   ),
                 ),
               ),
@@ -88,26 +170,22 @@ class ServiceListScreen extends GetView<HomeController> {
                   children: [
                     Text(
                       service['title'],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
-                        color: Colors.black,
+                        color: const Color(0xFF1E232C),
                       ),
                     ),
                     SizedBox(height: 4.h),
                     Text(
                       service['category'].toString().toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 10.sp,
-                        color: Colors.grey,
+                        color: Colors.grey.shade400,
                         letterSpacing: 0.5,
                       ),
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 16.h),
                     Row(
                       children: [
                         Text(
@@ -115,17 +193,17 @@ class ServiceListScreen extends GetView<HomeController> {
                           style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
+                            color: const Color(0xFF2FA6A8),
                           ),
                         ),
                         SizedBox(width: 16.w),
-                        Icon(Icons.access_time, color: Colors.grey, size: 16.sp),
-                        SizedBox(width: 4.w),
+                        Icon(Icons.access_time, color: Colors.grey.shade400, size: 18.sp),
+                        SizedBox(width: 6.w),
                         Text(
                           service['duration'],
                           style: TextStyle(
-                            fontSize: 12.sp,
-                            color: Colors.grey,
+                            fontSize: 13.sp,
+                            color: Colors.grey.shade400,
                           ),
                         ),
                       ],

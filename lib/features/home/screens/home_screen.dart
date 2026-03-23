@@ -5,6 +5,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/home_controller.dart';
+import '../../../shared/widgets/appointment_options.dart';
 
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
@@ -359,7 +360,10 @@ class HomeScreen extends GetView<HomeController> {
                         ),
                       ),
                       SizedBox(width: 8.w),
-                      Icon(Icons.more_vert, color: Colors.grey.shade400, size: 20.sp),
+                      GestureDetector(
+                        onTap: () => showAppointmentOptions(context, appointment),
+                        child: Icon(Icons.more_vert, color: Colors.grey.shade400, size: 20.sp),
+                      ),
                     ],
                   ),
                   SizedBox(height: 16.h),

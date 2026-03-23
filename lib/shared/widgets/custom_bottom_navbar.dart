@@ -46,7 +46,7 @@ class CustomBottomNavbar extends StatelessWidget {
     final Color color = isActive ? activeColor : inactiveColor;
     
     // Reduce size for Appointment and Profile icons for better visual balance
-    final double iconSize = (index == 3 || index == 4) ? 20.w : 24.w;
+    final double iconSize = (index == 3 || index == 4) ? 18.w : 22.w;
     
     return Expanded(
       child: InkWell(
