@@ -29,6 +29,10 @@ class BookingController extends GetxController {
   final hasAllergies = Rxn<bool>();
   final unwellDuration = ''.obs;
   final isPregnant = Rxn<bool>();
+  final medicalCondition1 = ''.obs;
+  final medicalCondition2 = ''.obs;
+  final selectedVaccinePreference = ''.obs;
+  final selectedConditions = <String>[].obs;
   final bookingCountdown = 3.obs;
   Timer? _bookingTimer;
 
@@ -69,6 +73,10 @@ class BookingController extends GetxController {
     ever(hasAllergies, (_) => _updateTypingStatus());
     ever(unwellDuration, (_) => _updateTypingStatus());
     ever(isPregnant, (_) => _updateTypingStatus());
+    ever(medicalCondition1, (_) => _updateTypingStatus());
+    ever(medicalCondition2, (_) => _updateTypingStatus());
+    ever(selectedVaccinePreference, (_) => _updateTypingStatus());
+    ever(selectedConditions, (_) => _updateTypingStatus());
   }
 
   @override
@@ -91,7 +99,11 @@ class BookingController extends GetxController {
                     bookingOtpController.text.isNotEmpty ||
                     hasAllergies.value != null ||
                     unwellDuration.value.isNotEmpty ||
-                    isPregnant.value != null;
+                    isPregnant.value != null ||
+                    medicalCondition1.value.isNotEmpty ||
+                    medicalCondition2.value.isNotEmpty ||
+                    selectedVaccinePreference.value.isNotEmpty ||
+                    selectedConditions.isNotEmpty;
   }
 
   final List<Map<String, dynamic>> services = [

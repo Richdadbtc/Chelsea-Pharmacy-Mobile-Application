@@ -41,7 +41,6 @@ class ServiceListScreen extends GetView<HomeController> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: Colors.grey.shade100),
                   ),
                   child: TextField(
                     controller: controller.searchController,
@@ -57,6 +56,8 @@ class ServiceListScreen extends GetView<HomeController> {
                         size: 24.sp,
                       ),
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(vertical: 16.h),
                     ),
                   ),

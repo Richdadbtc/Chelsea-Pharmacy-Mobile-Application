@@ -68,9 +68,8 @@ class HomeScreen extends GetView<HomeController> {
               children: [
                 Container(
                   padding: EdgeInsets.all(8.w),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.grey.shade200),
                   ),
                   child: Icon(
                     Icons.notifications_none_outlined,
@@ -113,13 +112,6 @@ class HomeScreen extends GetView<HomeController> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.02),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
         ),
         child: TextField(
           controller: controller.searchController,
@@ -128,6 +120,8 @@ class HomeScreen extends GetView<HomeController> {
             hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
             prefixIcon: Icon(Icons.search, color: Colors.grey.shade400, size: 22.sp),
             border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
             contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
           ),
         ),
@@ -437,7 +431,7 @@ class HomeScreen extends GetView<HomeController> {
         _buildSectionHeader(
           'Recommended Services',
           onSeeAll: () => Get.toNamed(
-            AppRoutes.services,
+            AppRoutes.dedicatedServices,
             arguments: {
               'title': 'Recommended Services',
               'services': controller.recommendedServices,
@@ -466,7 +460,7 @@ class HomeScreen extends GetView<HomeController> {
         _buildSectionHeader(
           'Popular Services',
           onSeeAll: () => Get.toNamed(
-            AppRoutes.services,
+            AppRoutes.dedicatedServices,
             arguments: {
               'title': 'Popular Services',
               'services': controller.popularServices,
@@ -493,7 +487,7 @@ class HomeScreen extends GetView<HomeController> {
         _buildSectionHeader(
           'Top Services',
           onSeeAll: () => Get.toNamed(
-            AppRoutes.services,
+            AppRoutes.dedicatedServices,
             arguments: {
               'title': 'Top Services',
               'services': controller.topServices,

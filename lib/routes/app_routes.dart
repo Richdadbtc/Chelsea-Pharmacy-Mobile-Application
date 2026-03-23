@@ -23,6 +23,7 @@ import '../features/booking/screens/booking_verification_screen.dart';
 import '../features/booking/screens/consultation_type_screen.dart';
 import '../features/booking/screens/date_time_booking_screen.dart';
 import '../features/booking/screens/medical_questionnaire_screen.dart';
+import '../features/booking/screens/dedicated_service_list_screen.dart';
 import '../features/booking/screens/service_detail_screen.dart';
 import '../features/booking/screens/service_list_screen.dart';
 import '../features/home/bindings/home_binding.dart';
@@ -68,6 +69,7 @@ class AppRoutes {
   static const String consultationRoom = '/consultation-room';
   static const String videoConsultation = '/video-consultation';
   static const String services = '/services';
+  static const String dedicatedServices = '/dedicated-services';
   static const String serviceDetail = '/service-detail';
   static const String questionnaire = '/questionnaire';
   static const String consultationType = '/consultation-type';
@@ -226,6 +228,11 @@ class AppRoutes {
     GetPage(
       name: services,
       page: () => const ServiceListScreen(),
+      binding: BookingBinding(),
+    ),
+    GetPage(
+      name: dedicatedServices,
+      page: () => const DedicatedServiceListScreen(),
       binding: BookingBinding(),
     ),
     GetPage(

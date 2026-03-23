@@ -411,17 +411,12 @@ class ProfileScreen extends GetView<ProfileController> {
   }
 
   Widget _buildLogoutButton() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+    return Container(
+      color: Colors.white,
       child: InkWell(
         onTap: _showLogoutConfirmationModal,
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey[100]!),
-          ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
