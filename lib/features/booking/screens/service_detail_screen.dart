@@ -123,7 +123,9 @@ class ServiceDetailScreen extends GetView<BookingController> {
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Text(
-                  service['consultationType'] ?? 'Online',
+                  service['consultationType'] == 'Both' 
+                      ? 'Online & In-person' 
+                      : (service['consultationType'] ?? 'Online'),
                   style: TextStyle(
                     fontSize: 13.sp,
                     color: Colors.grey.shade500,

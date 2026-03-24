@@ -650,14 +650,21 @@ class HomeScreen extends GetView<HomeController> {
                         ),
                       ),
                       const Spacer(),
-                      Icon(Icons.access_time, color: Colors.grey.shade300, size: 18.sp),
-                      SizedBox(width: 6.w),
-                      Text(
-                        service['duration'],
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          color: Colors.grey.shade400,
-                          fontWeight: FontWeight.w500,
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF4F6F9),
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: Text(
+                          service['consultationType'] == 'Both' 
+                              ? 'Both' 
+                              : (service['consultationType'] ?? 'Online'),
+                          style: TextStyle(
+                            fontSize: 10.sp,
+                            color: Colors.grey.shade500,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -743,14 +750,21 @@ class HomeScreen extends GetView<HomeController> {
                           ),
                         ),
                         SizedBox(width: 12.w),
-                        Icon(Icons.access_time, color: Colors.grey.shade300, size: 18.sp),
-                        SizedBox(width: 6.w),
-                        Text(
-                          service['duration'],
-                          style: TextStyle(
-                            fontSize: 13.sp,
-                            color: Colors.grey.shade400,
-                            fontWeight: FontWeight.w500,
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF4F6F9),
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          child: Text(
+                            service['consultationType'] == 'Both' 
+                                ? 'Both' 
+                                : (service['consultationType'] ?? 'Online'),
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              color: Colors.grey.shade500,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],

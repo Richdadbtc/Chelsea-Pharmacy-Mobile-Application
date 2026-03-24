@@ -195,27 +195,35 @@ class ServiceListScreen extends GetView<HomeController> {
                       ),
                       SizedBox(height: 16.h),
                       Row(
-                        children: [
-                          Text(
-                            service['price'],
+                      children: [
+                        Text(
+                          service['price'],
+                          style: TextStyle(
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF2FA6A8),
+                          ),
+                        ),
+                        SizedBox(width: 16.w),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF4F6F9),
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                          child: Text(
+                            service['consultationType'] == 'Both' 
+                                ? 'Online & In-person' 
+                                : (service['consultationType'] ?? 'Online'),
                             style: TextStyle(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF2FA6A8),
+                              fontSize: 11.sp,
+                              color: Colors.grey.shade500,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(width: 16.w),
-                          Icon(Icons.access_time, color: Colors.grey.shade400, size: 18.sp),
-                          SizedBox(width: 6.w),
-                          Text(
-                            service['duration'],
-                            style: TextStyle(
-                              fontSize: 13.sp,
-                              color: Colors.grey.shade400,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
+                    ),
                     ],
                   ),
                 ),
