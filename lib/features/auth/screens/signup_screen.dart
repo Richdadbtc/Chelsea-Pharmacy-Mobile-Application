@@ -97,15 +97,24 @@ class SignupScreen extends GetView<AuthController> {
                   SizedBox(height: 20.h),
                   
                   // Password Field
-                  CustomTextField(
-                    controller: controller.passwordController,
-                    label: 'Password',
-                    hint: 'Enter your password',
-                    isPassword: true,
-                    prefixIcon: Icons.lock_outline,
-                    suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey, size: 20.sp),
-                    onChanged: (_) => controller.updateTypingStatus(),
-                  ),
+                  Obx(() => CustomTextField(
+                        controller: controller.passwordController,
+                        label: 'Password',
+                        hint: 'Enter your password',
+                        isPassword: !controller.showSignupPassword.value,
+                        prefixIcon: Icons.lock_outline,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            controller.showSignupPassword.value
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: Colors.grey.shade400,
+                            size: 20.sp,
+                          ),
+                          onPressed: () => controller.showSignupPassword.toggle(),
+                        ),
+                        onChanged: (_) => controller.updateTypingStatus(),
+                      )),
                   
                   SizedBox(height: 16.h),
                   
@@ -150,11 +159,12 @@ class SignupScreen extends GetView<AuthController> {
                   // Sign Up Button
                   Obx(() {
                     final isLoading = controller.isLoading.value;
-                    final isTyping = controller.isTyping.value;
+                    final isReady = controller.isSignupReady.value;
                     return CustomButton(
                       text: 'Create Account',
                       onPressed: controller.signup,
-                      isActive: isTyping,
+                      isActive: isReady,
+                      isLoading: isLoading,
                     );
                   }),
                   

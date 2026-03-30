@@ -316,6 +316,15 @@ class ProfileScreen extends GetView<ProfileController> {
                 ),
               )),
               SizedBox(height: 4.h),
+              Obx(() => Text(
+                controller.userEmail.value,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: Colors.grey[600],
+                  fontWeight: FontWeight.w500,
+                ),
+              )),
+              SizedBox(height: 8.h),
               GestureDetector(
                 onTap: () => Get.toNamed(AppRoutes.personalInfo),
                 child: Text(

@@ -718,6 +718,11 @@ class CheckoutScreen extends GetView<StoreController> {
                   ),
                   child: TextField(
                     controller: controller.discountController,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Enter code',
                       hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),

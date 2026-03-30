@@ -45,6 +45,11 @@ class ServiceListScreen extends GetView<HomeController> {
                   clipBehavior: Clip.antiAlias,
                   child: TextField(
                     controller: controller.searchController,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search services...',
                       hintStyle: TextStyle(

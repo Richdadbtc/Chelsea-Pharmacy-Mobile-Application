@@ -101,6 +101,11 @@ class BookingDetailsScreen extends GetView<BookingController> {
                     child: TextField(
                       controller: controller.additionalInfoController,
                       maxLines: 4,
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
                       decoration: InputDecoration(
                         hintText: 'Any additional information...',
                         hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),

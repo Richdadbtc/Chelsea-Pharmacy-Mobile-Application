@@ -100,10 +100,9 @@ class PasswordScreen extends GetView<ProfileController> {
                 final isTyping = controller.isPasswordTyping.value;
                 return CustomButton(
                       text: 'Update Password',
-                      onPressed: () {
-                        Get.back();
-                      },
+                      onPressed: controller.updatePassword,
                       isActive: isTyping,
+                      isLoading: controller.isLoading.value,
                     );
               }),
             ),

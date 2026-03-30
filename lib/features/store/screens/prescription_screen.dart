@@ -477,6 +477,11 @@ class PrescriptionScreen extends GetView<PrescriptionController> {
                   ),
                   child: TextField(
                     controller: controller.rxCodeController,
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Enter Prescription Code',
                       hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),

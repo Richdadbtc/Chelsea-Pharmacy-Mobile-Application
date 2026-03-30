@@ -119,6 +119,11 @@ class HomeScreen extends GetView<HomeController> {
         clipBehavior: Clip.antiAlias,
         child: TextField(
           controller: controller.searchController,
+          style: TextStyle(
+            color: Colors.black,
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w500,
+          ),
           decoration: InputDecoration(
             hintText: 'Search services, products...',
             hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),

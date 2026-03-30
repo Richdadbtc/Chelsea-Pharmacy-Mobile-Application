@@ -63,7 +63,11 @@ class RequestProductScreen extends GetView<StoreController> {
                       ),
                       child: TextField(
                         controller: controller.requestProductNameController,
-                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E232C)),
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                         decoration: InputDecoration(
                           hintText: 'Enter the product name',
                           hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
@@ -108,7 +112,11 @@ class RequestProductScreen extends GetView<StoreController> {
                       child: TextField(
                         controller: controller.requestDescriptionController,
                         maxLines: 5,
-                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF1E232C)),
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                         decoration: InputDecoration(
                           hintText: 'Tell us more about the product',
                           hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),

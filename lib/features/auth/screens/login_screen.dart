@@ -57,15 +57,24 @@ class LoginScreen extends GetView<AuthController> {
                   SizedBox(height: 20.h),
                   
                   // Password Field
-                  CustomTextField(
-                    controller: controller.passwordController,
-                    label: 'Password',
-                    hint: 'Enter your password',
-                    isPassword: true,
-                    prefixIcon: Icons.lock_outline,
-                    suffixIcon: Icon(Icons.visibility_outlined, color: Colors.grey.shade400, size: 20.sp),
-                    onChanged: (_) => controller.updateTypingStatus(),
-                  ),
+                  Obx(() => CustomTextField(
+                        controller: controller.passwordController,
+                        label: 'Password',
+                        hint: 'Enter your password',
+                        isPassword: !controller.showLoginPassword.value,
+                        prefixIcon: Icons.lock_outline,
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            controller.showLoginPassword.value
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: Colors.grey.shade400,
+                            size: 20.sp,
+                          ),
+                          onPressed: () => controller.showLoginPassword.toggle(),
+                        ),
+                        onChanged: (_) => controller.updateTypingStatus(),
+                      )),
                   
                   // Forgot Password
                   Align(
@@ -86,12 +95,13 @@ class LoginScreen extends GetView<AuthController> {
                   
                   // Sign In Button
                   Obx(() {
-                    final isTyping = controller.isTyping.value;
                     final isLoading = controller.isLoading.value;
+                    final isReady = controller.isLoginReady.value;
                     return CustomButton(
                       text: 'Sign In',
                       onPressed: controller.login,
-                      isActive: isTyping,
+                      isActive: isReady,
+                      isLoading: isLoading,
                     );
                   }),
                   

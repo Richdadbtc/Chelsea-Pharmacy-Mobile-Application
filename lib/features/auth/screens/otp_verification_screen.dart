@@ -43,7 +43,7 @@ class OTPVerificationScreen extends GetView<AuthController> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Text(
-                      'We sent a 6-digit code to te***@gmail.com',
+                      'We sent a 4-digit code to ${controller.emailController.text}',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14.sp,
@@ -56,8 +56,9 @@ class OTPVerificationScreen extends GetView<AuthController> {
                   CustomTextField(
                     controller: controller.otpController,
                     label: 'Verification Code',
-                    hint: 'Enter 6-digit code',
+                    hint: 'Enter 4-digit code',
                     keyboardType: TextInputType.number,
+                    autoFocus: true,
                     onChanged: (_) => controller.updateTypingStatus(),
                     labelStyle: TextStyle(
                       fontSize: 16.sp,
@@ -68,32 +69,47 @@ class OTPVerificationScreen extends GetView<AuthController> {
                   SizedBox(height: 120.h),
                   Obx(() {
                     final isLoading = controller.isLoading.value;
-                    final isTyping = controller.isTyping.value;
+                    final isReady = controller.isOtpReady.value;
                     return CustomButton(
                       text: 'Verify Code',
                       onPressed: controller.verifyOTP,
-                      isActive: isTyping,
+                      isActive: isReady,
+                      isLoading: isLoading,
                     );
                   }),
                   SizedBox(height: 20.h),
-                  Obx(() => RichText(
-                    text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        color: Colors.grey[600],
-                      ),
-                      children: [
-                        const TextSpan(text: 'Resend code in '),
-                        TextSpan(
-                          text: '${controller.countdown.value}s',
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w600,
+                  Obx(() {
+                    final canResend = controller.countdown.value == 0;
+                    final isLoading = controller.isLoading.value;
+                    return GestureDetector(
+                      onTap: (canResend && !isLoading) ? controller.resendCode : null,
+                      child: RichText(
+                        text: TextSpan(
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: Colors.grey[600],
                           ),
+                          children: [
+                            TextSpan(
+                              text: canResend ? 'Resend Code' : 'Resend code in ',
+                              style: TextStyle(
+                                color: canResend ? AppColors.primary : Colors.grey[600],
+                                fontWeight: canResend ? FontWeight.bold : FontWeight.normal,
+                              ),
+                            ),
+                            if (!canResend)
+                              TextSpan(
+                                text: '${controller.countdown.value}s',
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                          ],
                         ),
-                      ],
-                    ),
-                  )),
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),

@@ -68,11 +68,12 @@ class ForgotPasswordScreen extends GetView<AuthController> {
               SizedBox(height: 120.h),
               Obx(() {
                 final isLoading = controller.isLoading.value;
-                final isTyping = controller.isTyping.value;
+                final isReady = controller.isForgotReady.value;
                 return CustomButton(
                       text: 'Send Code',
                       onPressed: controller.forgotPassword,
-                      isActive: isTyping,
+                      isActive: isReady,
+                      isLoading: isLoading,
                     );
               }),
               SizedBox(height: 20.h),

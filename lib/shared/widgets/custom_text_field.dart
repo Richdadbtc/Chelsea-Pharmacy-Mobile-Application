@@ -17,6 +17,7 @@ class CustomTextField extends StatelessWidget {
   final TextStyle? labelStyle;
   final bool readOnly;
   final VoidCallback? onTap;
+  final bool autoFocus;
 
   const CustomTextField({
     super.key,
@@ -33,6 +34,7 @@ class CustomTextField extends StatelessWidget {
     this.labelStyle,
     this.readOnly = false,
     this.onTap,
+    this.autoFocus = false,
   });
 
   @override
@@ -57,6 +59,12 @@ class CustomTextField extends StatelessWidget {
           validator: validator,
           readOnly: readOnly,
           onTap: onTap,
+          autofocus: autoFocus,
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: Colors.black,
+            fontWeight: FontWeight.w500,
+          ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(

@@ -88,11 +88,12 @@ class ResetPasswordScreen extends GetView<AuthController> {
               SizedBox(height: 120.h),
               Obx(() {
                 final isLoading = controller.isLoading.value;
-                final isTyping = controller.isTyping.value;
+                final isReady = controller.isResetPasswordReady.value;
                 return CustomButton(
                       text: 'Update Password',
                       onPressed: controller.completeAccountCreation,
-                      isActive: isTyping,
+                      isActive: isReady,
+                      isLoading: isLoading,
                     );
               }),
             ],

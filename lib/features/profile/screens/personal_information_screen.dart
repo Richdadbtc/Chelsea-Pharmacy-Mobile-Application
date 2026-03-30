@@ -79,7 +79,7 @@ class PersonalInformationScreen extends GetView<ProfileController> {
                       icon: Icons.calendar_today_outlined,
                       readOnly: true,
                       onTap: () {
-                        // Show date picker
+                        controller.selectDateOfBirth(context);
                       },
                     ),
                     SizedBox(height: 48.h),
@@ -117,12 +117,12 @@ class PersonalInformationScreen extends GetView<ProfileController> {
                 top: false,
                 child: Obx(() {
                   final isTyping = controller.isTyping.value;
+                  final isLoading = controller.isLoading.value;
                   return CustomButton(
                     text: 'Save Changes',
-                    onPressed: () {
-                      Get.back();
-                    },
+                    onPressed: controller.saveProfileChanges,
                     isActive: isTyping,
+                    isLoading: isLoading,
                     backgroundImage: 'assets/icons/main_button.png',
                   );
                 }),

@@ -75,8 +75,8 @@ class AccountCreatedModal extends StatelessWidget {
             
             // Done Button
             CustomButton(
-              text: isReset ? 'Go to Login' : 'Go to Home',
-              onPressed: () => Get.offAllNamed(isReset ? AppRoutes.login : AppRoutes.main),
+              text: 'Go to Login',
+              onPressed: () => Get.offAllNamed(AppRoutes.login),
               gradientColors: const [
                 Color(0xFF2B578E),
                 AppColors.primary,

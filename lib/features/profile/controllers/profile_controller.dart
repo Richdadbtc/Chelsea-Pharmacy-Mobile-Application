@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:dio/dio.dart';
 import '../../auth/controllers/auth_controller.dart';
+import '../../../data/repositories/auth_repository.dart';
 import '../../../core/utils/ui_utils.dart';
+import '../../../core/constants/app_colors.dart';
 
 class Address {
   final String id;
@@ -82,30 +85,38 @@ class OrderModel {
 }
 
 class ProfileController extends GetxController {
+  final AuthRepository _authRepository = Get.find<AuthRepository>();
+  final AuthController _authController = Get.find<AuthController>();
   final isLoading = false.obs;
+  
   // User Profile
-  final userName = "Ernest Cruz".obs;
-  final userEmail = "ernest.cruz@example.com".obs;
-  final userProfileImage = "".obs; // Set to empty as asset is missing
+  final userName = "Guest".obs;
+  final userEmail = "".obs;
+  final userProfileImage = "".obs;
 
   // Form Controllers
-  final firstNameController = TextEditingController(text: 'Ernest');
-  final lastNameController = TextEditingController(text: 'Ben');
-  final emailController = TextEditingController(text: 'est@gmail.com');
-  final phoneController = TextEditingController(text: '+44 5858 895 5');
-  final dobController = TextEditingController(text: '09/2/1992');
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final dobController = TextEditingController();
   
   // Password Form Controllers
   final currentPasswordController = TextEditingController();
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   
-  final isTyping = true.obs; // Default to true since personal info fields are pre-filled
+  final isTyping = false.obs;
   final isPasswordTyping = false.obs;
 
   @override
   void onInit() {
     super.onInit();
+    
+    // Watch login status and user data
+    ever(_authController.isLoggedIn, (_) => _updateUserData());
+    _updateUserData();
+
     firstNameController.addListener(_updateTypingStatus);
     lastNameController.addListener(_updateTypingStatus);
     emailController.addListener(_updateTypingStatus);
@@ -117,8 +128,41 @@ class ProfileController extends GetxController {
     confirmPasswordController.addListener(_updatePasswordTypingStatus);
   }
 
+  void _updateUserData() {
+    final user = _authController.currentUser.value;
+    if (user != null) {
+      userName.value = user.fullName;
+      userEmail.value = user.email;
+      
+      // Update form controllers
+      firstNameController.text = user.firstName;
+      lastNameController.text = user.lastName;
+      emailController.text = user.email;
+      phoneController.text = user.phone ?? '';
+      dobController.text = user.dateOfBirth ?? '';
+    } else {
+      userName.value = "Guest";
+      userEmail.value = "";
+      
+      // Clear form controllers
+      firstNameController.clear();
+      lastNameController.clear();
+      emailController.clear();
+      phoneController.clear();
+      dobController.clear();
+    }
+  }
+
   @override
   void onClose() {
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    dobController.dispose();
+    currentPasswordController.dispose();
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
     super.onClose();
   }
 
@@ -131,9 +175,110 @@ class ProfileController extends GetxController {
   }
 
   void _updatePasswordTypingStatus() {
-    isPasswordTyping.value = currentPasswordController.text.isNotEmpty ||
-        newPasswordController.text.isNotEmpty ||
+    isPasswordTyping.value = currentPasswordController.text.isNotEmpty &&
+        newPasswordController.text.isNotEmpty &&
         confirmPasswordController.text.isNotEmpty;
+  }
+
+  void updatePassword() async {
+    if (newPasswordController.text != confirmPasswordController.text) {
+      UIUtils.showError('New passwords do not match');
+      return;
+    }
+
+    if (newPasswordController.text.length < 6) {
+      UIUtils.showError('New password must be at least 6 characters');
+      return;
+    }
+
+    isLoading.value = true;
+    try {
+      final success = await _authRepository.changePassword(
+        currentPassword: currentPasswordController.text,
+        newPassword: newPasswordController.text,
+      );
+
+      isLoading.value = false;
+      if (success) {
+        UIUtils.showSuccess('Password updated successfully');
+        currentPasswordController.clear();
+        newPasswordController.clear();
+        confirmPasswordController.clear();
+        Get.back();
+      } else {
+        UIUtils.showError('Failed to update password');
+      }
+    } catch (e) {
+      isLoading.value = false;
+      String message = 'Failed to update password. Please check your current password.';
+      if (e is DioException) {
+        message = e.response?.data?['message'] ?? message;
+      }
+      UIUtils.showError(message);
+    }
+  }
+
+  Future<void> selectDateOfBirth(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now().subtract(const Duration(days: 365 * 18)),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.primary,
+              onPrimary: Colors.white,
+              onSurface: Colors.black,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primary,
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      dobController.text =
+          "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
+      _updateTypingStatus();
+    }
+  }
+
+  Future<void> saveProfileChanges() async {
+    isLoading.value = true;
+    try {
+      final updated = await _authRepository.updateProfile(
+        firstName: firstNameController.text.trim().isEmpty ? null : firstNameController.text.trim(),
+        lastName: lastNameController.text.trim().isEmpty ? null : lastNameController.text.trim(),
+        phone: phoneController.text.trim().isEmpty ? null : phoneController.text.trim(),
+        dateOfBirth: dobController.text.trim().isEmpty ? null : dobController.text.trim(),
+      );
+
+      isLoading.value = false;
+      if (updated != null) {
+        _authController.currentUser.value = updated;
+        _authController.isLoggedIn.value = true;
+        _updateUserData();
+        UIUtils.showSuccess('Profile updated successfully');
+        isTyping.value = false;
+        Get.back();
+      } else {
+        UIUtils.showError('Failed to update profile');
+      }
+    } catch (e) {
+      isLoading.value = false;
+      String message = 'Failed to update profile. Please try again.';
+      if (e is DioException) {
+        message = e.response?.data?['message'] ?? message;
+      }
+      UIUtils.showError(message);
+    }
   }
 
   // Addresses
