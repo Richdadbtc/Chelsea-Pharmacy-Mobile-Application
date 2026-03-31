@@ -119,15 +119,12 @@ class StoreScreen extends GetView<StoreController> {
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
       child: Obx(() {
         final hasText = controller.searchQuery.value.isNotEmpty;
-        return Container(
+        final isFocused = controller.isSearchFocused.value;
+        return SizedBox(
           height: 56.h,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12.r),
-          ),
-          clipBehavior: Clip.antiAlias,
           child: TextField(
             controller: controller.searchController,
+            focusNode: controller.searchFocusNode,
             style: TextStyle(
               color: Colors.black,
               fontSize: 14.sp,
@@ -135,8 +132,15 @@ class StoreScreen extends GetView<StoreController> {
             ),
             decoration: InputDecoration(
               hintText: 'Search products...',
-              hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
-              prefixIcon: Icon(Icons.search, color: Colors.grey.shade400, size: 22.sp),
+              hintStyle: TextStyle(
+                fontSize: 14.sp,
+                color: AppColors.grey,
+              ),
+              prefixIcon: Icon(
+                Icons.search,
+                color: isFocused ? AppColors.primary : Colors.grey.shade400,
+                size: 22.sp,
+              ),
               suffixIcon: hasText
                   ? GestureDetector(
                       onTap: controller.clearSearch,
@@ -150,9 +154,20 @@ class StoreScreen extends GetView<StoreController> {
                       ),
                     )
                   : null,
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
+              filled: true,
+              fillColor: Colors.grey.shade50,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: Colors.grey.shade200),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: Colors.grey.shade200),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: const BorderSide(color: AppColors.primary),
+              ),
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             ),
           ),

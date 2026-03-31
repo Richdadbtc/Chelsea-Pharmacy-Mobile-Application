@@ -10,7 +10,11 @@ class HomeController extends GetxController {
   
   // Search state
   final searchQuery = ''.obs;
+  final isHomeSearchFocused = false.obs;
+  final isServicesSearchFocused = false.obs;
   late TextEditingController searchController;
+  late FocusNode homeSearchFocusNode;
+  late FocusNode servicesSearchFocusNode;
   
   // Banner state
   late PageController pageController;
@@ -205,6 +209,8 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
     searchController = TextEditingController();
+    homeSearchFocusNode = FocusNode();
+    servicesSearchFocusNode = FocusNode();
     pageController = PageController();
     
     // Initialize filtered lists
@@ -214,6 +220,12 @@ class HomeController extends GetxController {
     searchController.addListener(() {
       searchQuery.value = searchController.text;
       _filterServices();
+    });
+    homeSearchFocusNode.addListener(() {
+      isHomeSearchFocused.value = homeSearchFocusNode.hasFocus;
+    });
+    servicesSearchFocusNode.addListener(() {
+      isServicesSearchFocused.value = servicesSearchFocusNode.hasFocus;
     });
     
     // Start auto-sliding banner
@@ -227,7 +239,20 @@ class HomeController extends GetxController {
     // "Used after being disposed" errors during widget tree teardown or hot reload.
     // GetX handles the lifecycle of the controller instance itself.
     pageController.dispose();
+    homeSearchFocusNode.dispose();
+    servicesSearchFocusNode.dispose();
     super.onClose();
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    searchQuery.value = '';
+    if (homeSearchFocusNode.hasFocus) {
+      homeSearchFocusNode.unfocus();
+    }
+    if (servicesSearchFocusNode.hasFocus) {
+      servicesSearchFocusNode.unfocus();
+    }
   }
 
   void _resetLists() {

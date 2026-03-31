@@ -69,9 +69,17 @@ class HomeScreen extends GetView<HomeController> {
               child: Stack(
                 children: [
                   Container(
-                    padding: EdgeInsets.all(8.w),
-                    decoration: const BoxDecoration(
+                    padding: EdgeInsets.all(10.w),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
                       shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.02),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: Icon(
                       Icons.notifications_none_outlined,
@@ -110,31 +118,62 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildSearchBar() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-      child: Container(
-        height: 56.h,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: TextField(
-          controller: controller.searchController,
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w500,
+      child: Obx(() {
+        final hasText = controller.searchQuery.value.isNotEmpty;
+        final isFocused = controller.isHomeSearchFocused.value;
+        return SizedBox(
+          height: 56.h,
+          child: TextField(
+            controller: controller.searchController,
+            focusNode: controller.homeSearchFocusNode,
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w500,
+            ),
+            decoration: InputDecoration(
+              hintText: 'Search services, products...',
+              hintStyle: TextStyle(
+                fontSize: 14.sp,
+                color: AppColors.grey,
+              ),
+              prefixIcon: Icon(
+                Icons.search,
+                color: isFocused ? AppColors.primary : Colors.grey.shade400,
+                size: 22.sp,
+              ),
+              suffixIcon: hasText
+                  ? GestureDetector(
+                      onTap: controller.clearSearch,
+                      child: Container(
+                        margin: EdgeInsets.all(12.w),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF2FA6A8),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.close, color: Colors.white, size: 14.sp),
+                      ),
+                    )
+                  : null,
+              filled: true,
+              fillColor: Colors.grey.shade50,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: Colors.grey.shade200),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: Colors.grey.shade200),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: const BorderSide(color: AppColors.primary),
+              ),
+              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            ),
           ),
-          decoration: InputDecoration(
-            hintText: 'Search services, products...',
-            hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
-            prefixIcon: Icon(Icons.search, color: Colors.grey.shade400, size: 22.sp),
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-          ),
-        ),
-      ),
+        );
+      }),
     );
   }
 

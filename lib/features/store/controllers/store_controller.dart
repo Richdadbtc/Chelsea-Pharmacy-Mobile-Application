@@ -15,7 +15,9 @@ class StoreController extends GetxController {
 
   // Search State
   final searchQuery = ''.obs;
+  final isSearchFocused = false.obs;
   late TextEditingController searchController;
+  late FocusNode searchFocusNode;
   final filteredProducts = <Map<String, dynamic>>[].obs;
 
   // Mock Products
@@ -205,6 +207,7 @@ class StoreController extends GetxController {
   void onInit() {
     super.onInit();
     searchController = TextEditingController();
+    searchFocusNode = FocusNode();
     
     // Initial products
     filteredProducts.assignAll(allProducts);
@@ -213,6 +216,9 @@ class StoreController extends GetxController {
     searchController.addListener(() {
       searchQuery.value = searchController.text;
       _filterProducts();
+    });
+    searchFocusNode.addListener(() {
+      isSearchFocused.value = searchFocusNode.hasFocus;
     });
 
     // Request product listener
@@ -251,10 +257,16 @@ class StoreController extends GetxController {
 
   @override
   void onClose() {
-    // Note: Manual disposal of TextEditingControllers in GetX onClose can cause 
-    // "Used after being disposed" errors during widget tree teardown or hot reload.
-    // GetX handles the lifecycle of the controller instance itself.
+    searchFocusNode.dispose();
     super.onClose();
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    searchQuery.value = '';
+    if (searchFocusNode.hasFocus) {
+      searchFocusNode.unfocus();
+    }
   }
 
   void _filterProducts() {
@@ -271,10 +283,6 @@ class StoreController extends GetxController {
   void setCategory(String category) {
     selectedCategory.value = category;
     _filterProducts();
-  }
-
-  void clearSearch() {
-    searchController.clear();
   }
 
   void submitProductRequest() {

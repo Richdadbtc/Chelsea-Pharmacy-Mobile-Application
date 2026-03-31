@@ -60,10 +60,9 @@ class AuthController extends GetxController {
     // For Splash Screen
     if (Get.currentRoute == AppRoutes.splash) {
       _navigateToNext();
+    } else {
+      _checkLoginStatus();
     }
-    
-    // Check login status on startup
-    _checkLoginStatus();
 
     emailController.addListener(_updateFormStates);
     passwordController.addListener(_updateFormStates);
@@ -80,17 +79,28 @@ class AuthController extends GetxController {
   }
 
   Future<void> _checkLoginStatus() async {
+    final hasToken = await _authRepository.hasToken();
+    if (!hasToken) {
+      isLoggedIn.value = false;
+      currentUser.value = null;
+      return;
+    }
     try {
       final user = await _authRepository.getProfile();
       if (user != null) {
         currentUser.value = user;
         isLoggedIn.value = true;
+        return;
       }
+      isLoggedIn.value = true;
     } catch (e) {
-      // Token might be invalid or expired
-      await _authRepository.logout();
-      isLoggedIn.value = false;
-      currentUser.value = null;
+      if (e is DioException && e.response?.statusCode == 401) {
+        await _authRepository.logout();
+        isLoggedIn.value = false;
+        currentUser.value = null;
+      } else {
+        isLoggedIn.value = true;
+      }
     }
   }
 
@@ -176,8 +186,15 @@ class AuthController extends GetxController {
   }
 
   void _navigateToNext() async {
-    await Future.delayed(const Duration(seconds: 3));
-    Get.offNamed(AppRoutes.onboarding1);
+    await Future.wait([
+      Future.delayed(const Duration(seconds: 3)),
+      _checkLoginStatus(),
+    ]);
+    if (isLoggedIn.value) {
+      Get.offAllNamed(AppRoutes.main);
+    } else {
+      Get.offAllNamed(AppRoutes.onboarding1);
+    }
   }
 
   String _normalizeEmail(String email) {

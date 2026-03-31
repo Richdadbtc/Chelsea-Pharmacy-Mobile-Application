@@ -104,6 +104,11 @@ class AuthRepository {
     await _apiClient.clearToken();
   }
 
+  Future<bool> hasToken() async {
+    final token = await _apiClient.getToken();
+    return token != null && token.isNotEmpty;
+  }
+
   Future<Map<String, dynamic>> verifyEmail({
     required String email,
     required String otp,

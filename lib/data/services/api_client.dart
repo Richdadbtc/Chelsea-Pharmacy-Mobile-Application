@@ -96,4 +96,14 @@ class ApiClient extends get_x.GetxService {
     await prefs.remove(_tokenKey);
     await prefs.remove(_refreshTokenKey);
   }
+
+  Future<String?> getToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_tokenKey);
+  }
+
+  Future<String?> getRefreshToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_refreshTokenKey);
+  }
 }
