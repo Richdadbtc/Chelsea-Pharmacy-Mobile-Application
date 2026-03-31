@@ -357,6 +357,7 @@ class AuthController extends GetxController {
   }
 
   void login() async {
+    if (isLoading.value) return;
     if (emailController.text.isEmpty || passwordController.text.isEmpty) {
       UIUtils.showError('Please enter both email and password');
       return;
@@ -375,7 +376,34 @@ class AuthController extends GetxController {
       
       isLoading.value = false;
       if (result['token'] != null) {
-        currentUser.value = result['user'] as User?;
+        User? user = result['user'] as User?;
+        user ??= await _authRepository.getProfile();
+        if (user == null) {
+          final normalized = _normalizeEmail(emailController.text);
+          final displayNamePart = normalized.split('@').isNotEmpty ? normalized.split('@').first : 'User';
+          user = User(
+            id: '',
+            firstName: displayNamePart,
+            lastName: '',
+            email: normalized,
+            role: 'USER',
+            authProvider: 'LOCAL',
+            status: 'ACTIVE',
+            isVerified: true,
+            createdAt: DateTime.now(),
+            updatedAt: DateTime.now(),
+          );
+          UIUtils.showWarning('Signed in. Loading your profile...');
+          Future.delayed(const Duration(seconds: 1), () async {
+            try {
+              final refreshed = await _authRepository.getProfile();
+              if (refreshed != null) {
+                currentUser.value = refreshed;
+              }
+            } catch (_) {}
+          });
+        }
+        currentUser.value = user;
         isLoggedIn.value = true;
         Get.offAllNamed(AppRoutes.main);
       }
@@ -384,8 +412,15 @@ class AuthController extends GetxController {
       String message = 'Invalid email or password. Please try again.';
       if (e is DioException) {
         print('--- Login Error ---');
+        print('Type: ${e.type}');
+        print('Message: ${e.message}');
+        print('Error: ${e.error}');
         print('Status: ${e.response?.statusCode}');
         print('Data: ${e.response?.data}');
+        if (e.response == null) {
+          UIUtils.showError('Network error. Please check your connection and try again.');
+          return;
+        }
         message = e.response?.data?['message'] ?? message;
       }
       if (message.toLowerCase().contains('verify your email')) {

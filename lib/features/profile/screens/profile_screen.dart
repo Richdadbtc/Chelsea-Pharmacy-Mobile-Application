@@ -32,7 +32,7 @@ class ProfileScreen extends GetView<ProfileController> {
                   ),
                 ),
               ),
-              Obx(() => authController.isLoggedIn.value 
+              Obx(() => authController.currentUser.value != null 
                 ? _buildProfileHeader() 
                 : _buildGuestHeader()),
               SizedBox(height: 32.h),
@@ -111,7 +111,7 @@ class ProfileScreen extends GetView<ProfileController> {
                 title: 'Privacy Policy',
                 onTap: () {},
               ),
-              Obx(() => authController.isLoggedIn.value 
+              Obx(() => authController.currentUser.value != null 
                 ? Column(
                     children: [
                       SizedBox(height: 32.h),

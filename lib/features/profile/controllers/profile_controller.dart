@@ -115,7 +115,12 @@ class ProfileController extends GetxController {
     
     // Watch login status and user data
     ever(_authController.isLoggedIn, (_) => _updateUserData());
+    ever(_authController.currentUser, (_) => _updateUserData());
     _updateUserData();
+
+    if (_authController.isLoggedIn.value && _authController.currentUser.value == null) {
+      refreshProfile();
+    }
 
     firstNameController.addListener(_updateTypingStatus);
     lastNameController.addListener(_updateTypingStatus);
@@ -150,6 +155,22 @@ class ProfileController extends GetxController {
       emailController.clear();
       phoneController.clear();
       dobController.clear();
+    }
+  }
+
+  Future<void> refreshProfile() async {
+    if (!_authController.isLoggedIn.value) return;
+    isLoading.value = true;
+    try {
+      final user = await _authRepository.getProfile();
+      isLoading.value = false;
+      if (user != null) {
+        _authController.currentUser.value = user;
+        _authController.isLoggedIn.value = true;
+        _updateUserData();
+      }
+    } catch (e) {
+      isLoading.value = false;
     }
   }
 
