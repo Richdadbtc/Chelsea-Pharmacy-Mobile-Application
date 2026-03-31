@@ -4,6 +4,7 @@ import 'package:pointycastle/export.dart';
 
 class EncryptionService {
   static const String _keyString = String.fromEnvironment('DATA_ENCRYPTION_KEY');
+  static bool get hasKey => _keyString.isNotEmpty;
 
   static dynamic decryptResponsePayload(dynamic payload) {
     if (_keyString.isEmpty) return payload;

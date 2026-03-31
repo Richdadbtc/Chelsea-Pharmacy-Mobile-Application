@@ -5,6 +5,7 @@ import '../../auth/controllers/auth_controller.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../core/utils/ui_utils.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/utils/encryption_service.dart';
 
 class Address {
   final String id;
@@ -88,6 +89,7 @@ class ProfileController extends GetxController {
   final AuthRepository _authRepository = Get.find<AuthRepository>();
   final AuthController _authController = Get.find<AuthController>();
   final isLoading = false.obs;
+  bool _shownEncryptionKeyWarning = false;
   
   // User Profile
   final userName = "Guest".obs;
@@ -168,6 +170,11 @@ class ProfileController extends GetxController {
         _authController.currentUser.value = user;
         _authController.isLoggedIn.value = true;
         _updateUserData();
+      } else {
+        if (!_shownEncryptionKeyWarning && !EncryptionService.hasKey) {
+          _shownEncryptionKeyWarning = true;
+          UIUtils.showWarning('Profile is encrypted. Configure DATA_ENCRYPTION_KEY to view full details.');
+        }
       }
     } catch (e) {
       isLoading.value = false;
