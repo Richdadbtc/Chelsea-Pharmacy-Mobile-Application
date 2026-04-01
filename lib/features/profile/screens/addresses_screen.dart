@@ -5,7 +5,6 @@ import '../controllers/profile_controller.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
-import '../../../core/constants/app_colors.dart';
 
 class AddressesScreen extends GetView<ProfileController> {
   const AddressesScreen({super.key});

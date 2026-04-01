@@ -50,7 +50,6 @@ class PasswordScreen extends GetView<ProfileController> {
                         ),
                         onPressed: () => controller.showCurrentPassword.toggle(),
                       ),
-                      onChanged: (_) => controller.isPasswordTyping.refresh(),
                     )),
                     SizedBox(height: 20.h),
                     Obx(() => CustomTextField(
@@ -69,7 +68,6 @@ class PasswordScreen extends GetView<ProfileController> {
                         ),
                         onPressed: () => controller.showNewPassword.toggle(),
                       ),
-                      onChanged: (_) => controller.isPasswordTyping.refresh(),
                     )),
                     SizedBox(height: 20.h),
                     Obx(() => CustomTextField(
@@ -88,7 +86,6 @@ class PasswordScreen extends GetView<ProfileController> {
                         ),
                         onPressed: () => controller.showConfirmPassword.toggle(),
                       ),
-                      onChanged: (_) => controller.isPasswordTyping.refresh(),
                     )),
                   ],
                 ),

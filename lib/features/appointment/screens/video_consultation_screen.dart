@@ -89,7 +89,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.videocam_off_outlined, color: Colors.white.withOpacity(0.6), size: 32.sp),
+                          Icon(Icons.videocam_off_outlined, color: Colors.grey.withOpacity(0.6), size: 32.sp),
                           SizedBox(height: 8.h),
                           Text(
                             'Camera off',

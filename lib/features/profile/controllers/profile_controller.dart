@@ -6,6 +6,7 @@ import '../../../data/repositories/auth_repository.dart';
 import '../../../core/utils/ui_utils.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/encryption_service.dart';
+import '../../../routes/app_routes.dart';
 
 class Address {
   final String id;
@@ -209,12 +210,21 @@ class ProfileController extends GetxController {
   }
 
   void updatePassword() async {
-    if (newPasswordController.text != confirmPasswordController.text) {
+    final currentPassword = currentPasswordController.text.trim();
+    final newPassword = newPasswordController.text.trim();
+    final confirmPassword = confirmPasswordController.text.trim();
+
+    if (currentPassword.isEmpty || newPassword.isEmpty || confirmPassword.isEmpty) {
+      UIUtils.showError('Please fill all password fields');
+      return;
+    }
+
+    if (newPassword != confirmPassword) {
       UIUtils.showError('New passwords do not match');
       return;
     }
 
-    if (newPasswordController.text.length < 6) {
+    if (newPassword.length < 6) {
       UIUtils.showError('New password must be at least 6 characters');
       return;
     }
@@ -222,8 +232,8 @@ class ProfileController extends GetxController {
     isLoading.value = true;
     try {
       final success = await _authRepository.changePassword(
-        currentPassword: currentPasswordController.text,
-        newPassword: newPasswordController.text,
+        currentPassword: currentPassword,
+        newPassword: newPassword,
       );
 
       isLoading.value = false;
@@ -232,7 +242,11 @@ class ProfileController extends GetxController {
         currentPasswordController.clear();
         newPasswordController.clear();
         confirmPasswordController.clear();
-        Get.back();
+        isPasswordTyping.value = false;
+        await _authRepository.logout();
+        _authController.isLoggedIn.value = false;
+        _authController.currentUser.value = null;
+        Get.offAllNamed(AppRoutes.login);
       } else {
         UIUtils.showError('Failed to update password');
       }

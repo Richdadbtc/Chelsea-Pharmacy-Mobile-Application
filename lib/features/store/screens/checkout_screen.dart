@@ -537,48 +537,81 @@ class CheckoutScreen extends GetView<StoreController> {
                       ],
                     )
                   : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: double.infinity,
-                          padding: EdgeInsets.symmetric(vertical: 32.h),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF9FAFB),
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(
-                              color: Colors.grey.shade100,
-                              style: BorderStyle.solid,
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(12.w),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFE7F6F6),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.home_outlined,
-                                  color: const Color(0xFF2FA6A8),
-                                  size: 24.sp,
-                                ),
-                              ),
-                              SizedBox(height: 12.h),
-                              Text(
-                                'No delivery address yet',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  color: Colors.grey.shade400,
-                                ),
-                              ),
-                            ],
+                        Text(
+                          'Delivery Address',
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF1E232C),
                           ),
                         ),
-                        SizedBox(height: 16.h),
-                        CustomButton(
-                          text: 'Add Address',
-                          onPressed: controller.showAddAddressBottomSheet,
-                          gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
+                        SizedBox(height: 12.h),
+                        _DashedBorderContainer(
+                          radius: 20.r,
+                          color: Colors.grey.shade300,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 26.h),
+                            child: Column(
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.all(14.w),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFE7F6F6),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.home_outlined,
+                                    color: const Color(0xFF2FA6A8),
+                                    size: 26.sp,
+                                  ),
+                                ),
+                                SizedBox(height: 14.h),
+                                Text(
+                                  'No delivery address yet',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: const Color(0xFF1E232C),
+                                  ),
+                                ),
+                                SizedBox(height: 8.h),
+                                Text(
+                                  'Add a delivery address so we can ship your order to you.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 13.sp,
+                                    height: 1.35,
+                                    color: Colors.grey.shade500,
+                                  ),
+                                ),
+                                SizedBox(height: 18.h),
+                                SizedBox(
+                                  height: 46.h,
+                                  width: 200.w,
+                                  child: OutlinedButton(
+                                    onPressed: controller.showAddAddressBottomSheet,
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: const Color(0xFF2FA6A8),
+                                      side: const BorderSide(color: Color(0xFF2FA6A8), width: 1.2),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14.r),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      'Add Address',
+                                      style: TextStyle(
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     )),
@@ -682,6 +715,13 @@ class CheckoutScreen extends GetView<StoreController> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -710,12 +750,8 @@ class CheckoutScreen extends GetView<StoreController> {
           Row(
             children: [
               Expanded(
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
+                child: SizedBox(
+                  height: 48.h,
                   child: TextField(
                     controller: controller.discountController,
                     style: TextStyle(
@@ -726,30 +762,50 @@ class CheckoutScreen extends GetView<StoreController> {
                     decoration: InputDecoration(
                       hintText: 'Enter code',
                       hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: 12.h),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                        borderSide: BorderSide(color: AppColors.primary.withValues(alpha: 0.7)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                        borderSide: BorderSide(color: AppColors.primary.withValues(alpha: 0.7)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                      ),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
                     ),
                   ),
                 ),
               ),
               SizedBox(width: 12.w),
-              Container(
-                height: 48.h,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFF4F6F9),
-                    foregroundColor: const Color(0xFF1E232C),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  height: 48.h,
+                  padding: EdgeInsets.symmetric(horizontal: 22.w),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    gradient: const LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        Color(0xFF2B578E),
+                        AppColors.primary,
+                      ],
                     ),
                   ),
-                  child: Text(
-                    'Apply',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
+                  child: Center(
+                    child: Text(
+                      'Apply',
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -761,4 +817,82 @@ class CheckoutScreen extends GetView<StoreController> {
     );
   }
 
+}
+
+class _DashedBorderContainer extends StatelessWidget {
+  final Widget child;
+  final double radius;
+  final Color color;
+
+  const _DashedBorderContainer({
+    required this.child,
+    required this.radius,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _DashedBorderPainter(
+        radius: radius,
+        color: color,
+        strokeWidth: 1,
+        dashLength: 6,
+        dashGap: 6,
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  final double radius;
+  final Color color;
+  final double strokeWidth;
+  final double dashLength;
+  final double dashGap;
+
+  const _DashedBorderPainter({
+    required this.radius,
+    required this.color,
+    required this.strokeWidth,
+    required this.dashLength,
+    required this.dashGap,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke;
+
+    final rect = Offset.zero & size;
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(radius));
+    final path = Path()..addRRect(rrect);
+
+    for (final metric in path.computeMetrics()) {
+      double distance = 0;
+      while (distance < metric.length) {
+        final next = distance + dashLength;
+        canvas.drawPath(metric.extractPath(distance, next.clamp(0, metric.length)), paint);
+        distance += dashLength + dashGap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) {
+    return oldDelegate.radius != radius ||
+        oldDelegate.color != color ||
+        oldDelegate.strokeWidth != strokeWidth ||
+        oldDelegate.dashLength != dashLength ||
+        oldDelegate.dashGap != dashGap;
+  }
 }
