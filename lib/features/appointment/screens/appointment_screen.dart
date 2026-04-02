@@ -140,7 +140,7 @@ class AppointmentScreen extends GetView<AppointmentController> {
             Container(
               padding: EdgeInsets.all(24.w),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -446,7 +446,6 @@ class AppointmentScreen extends GetView<AppointmentController> {
   }
 
   Widget _buildAppointmentCard(BuildContext context, Map<String, dynamic> appointment) {
-    final bool canJoin = appointment['canJoin'] ?? false;
     final String status = appointment['status'] ?? 'Pending';
     final String? startsIn = appointment['startsIn'];
 

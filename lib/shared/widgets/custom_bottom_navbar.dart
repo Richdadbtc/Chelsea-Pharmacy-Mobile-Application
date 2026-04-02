@@ -20,7 +20,7 @@ class CustomBottomNavbar extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -56,12 +56,21 @@ class CustomBottomNavbar extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              iconPath,
-              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-              width: iconSize,
-              height: iconSize,
-              fit: BoxFit.contain,
+            Container(
+              height: 36.w,
+              width: 36.w,
+              decoration: BoxDecoration(
+                color: isActive ? const Color(0xFF2FA6A8).withValues(alpha: 0.12) : Colors.transparent,
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              alignment: Alignment.center,
+              child: SvgPicture.asset(
+                iconPath,
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+                width: iconSize,
+                height: iconSize,
+                fit: BoxFit.contain,
+              ),
             ),
             SizedBox(height: 6.h),
             Text(

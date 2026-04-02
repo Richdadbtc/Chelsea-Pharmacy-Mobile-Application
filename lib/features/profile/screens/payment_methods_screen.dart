@@ -13,18 +13,20 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: AppColors.background,
         leading: const CustomBackButton(),
         title: Text(
           'Payment Methods',
           style: TextStyle(
             color: Colors.black,
-            fontSize: 18.sp,
+            fontSize: 20.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: SafeArea(
         child: Column(
@@ -326,8 +328,8 @@ class PaymentMethodsScreen extends GetView<ProfileController> {
               CustomButton(
                 text: 'Delete',
                 onPressed: () {
-                  controller.removePaymentMethod(paymentId);
                   Get.back();
+                  controller.removePaymentMethod(paymentId);
                 },
                 backgroundColor: const Color(0xFFF24E4E),
                 textColor: Colors.white,

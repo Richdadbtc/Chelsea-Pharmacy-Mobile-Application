@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../core/constants/app_colors.dart';
 import '../controllers/profile_controller.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../../../shared/widgets/custom_button.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 
 class OrdersScreen extends GetView<ProfileController> {
@@ -13,18 +13,20 @@ class OrdersScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: AppColors.background,
         leading: const CustomBackButton(),
         title: Text(
           'Orders',
           style: TextStyle(
             color: Colors.black,
-            fontSize: 18.sp,
+            fontSize: 20.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: SafeArea(
         child: Column(

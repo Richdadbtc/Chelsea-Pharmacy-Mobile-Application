@@ -45,6 +45,16 @@ class BookingController extends GetxController {
   final isGuestFlow = false.obs;
   final paymentMethod = ''.obs;
 
+  bool get isSelectedServiceFree {
+    final dynamic price = selectedService.value?['price'];
+    if (price is num) return price <= 0;
+    if (price is String) {
+      final parsed = num.tryParse(price);
+      return parsed != null && parsed <= 0;
+    }
+    return false;
+  }
+
   final List<DateTime> availableDates = List.generate(
     14,
     (index) => DateTime.now().add(Duration(days: index)),
@@ -627,6 +637,15 @@ class BookingController extends GetxController {
       isLoading.value = false;
       Get.offAllNamed(AppRoutes.bookingConfirmation);
     });
+  }
+
+  void bookFromSummary() {
+    if (isSelectedServiceFree) {
+      paymentMethod.value = 'Free';
+      Get.offAllNamed(AppRoutes.bookingConfirmation);
+      return;
+    }
+    showPaymentTypeSelection();
   }
 
   Future<void> selectBookingDob(BuildContext context) async {

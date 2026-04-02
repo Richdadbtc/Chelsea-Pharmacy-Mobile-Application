@@ -159,13 +159,5 @@ class AppointmentController extends GetxController {
 
   void endCall() {
     isCallEnded.value = true;
-    
-    // Simulate saving transcript and record
-    UIUtils.showSuccess('Consultation ended');
-
-    Future.delayed(const Duration(seconds: 2), () {
-      Get.offAllNamed(AppRoutes.main); // Redirect to main/home
-      UIUtils.showSuccess('Consultation record saved successfully.');
-    });
   }
 }

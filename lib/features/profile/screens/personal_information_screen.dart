@@ -5,6 +5,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../../../core/utils/ui_utils.dart';
+import '../../../shared/widgets/custom_text_field.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../controllers/profile_controller.dart';
 
@@ -17,16 +18,12 @@ class PersonalInformationScreen extends GetView<ProfileController> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.transparent,
-        leadingWidth: 80.w,
-        leading: Padding(
-          padding: EdgeInsets.only(left: 24.w),
-          child: const CustomBackButton(),
-        ),
+        backgroundColor: AppColors.background,
+        leading: const CustomBackButton(),
         title: Text(
           'Personal Information',
           style: TextStyle(
-            color: const Color(0xFF1E232C),
+            color: Colors.black,
             fontSize: 20.sp,
             fontWeight: FontWeight.bold,
           ),
@@ -42,45 +39,43 @@ class PersonalInformationScreen extends GetView<ProfileController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildLabel('First Name'),
-                    _buildInputField(
+                    CustomTextField(
                       controller: controller.firstNameController,
-                      hint: 'Ernest',
-                      icon: Icons.person_outline,
+                      label: 'First Name',
+                      hint: 'Enter first name',
+                      prefixIcon: Icons.person_outline,
                     ),
-                    SizedBox(height: 24.h),
-                    _buildLabel('Last Name'),
-                    _buildInputField(
+                    SizedBox(height: 20.h),
+                    CustomTextField(
                       controller: controller.lastNameController,
-                      hint: 'Ben',
-                      icon: Icons.person_outline,
+                      label: 'Last Name',
+                      hint: 'Enter last name',
+                      prefixIcon: Icons.person_outline,
                     ),
-                    SizedBox(height: 24.h),
-                    _buildLabel('Email Address'),
-                    _buildInputField(
+                    SizedBox(height: 20.h),
+                    CustomTextField(
                       controller: controller.emailController,
-                      hint: 'est@gmail.com',
-                      icon: Icons.mail_outline,
+                      label: 'Email Address',
+                      hint: 'you@example.com',
                       keyboardType: TextInputType.emailAddress,
+                      prefixIcon: Icons.mail_outline,
                     ),
-                    SizedBox(height: 24.h),
-                    _buildLabel('Phone'),
-                    _buildInputField(
+                    SizedBox(height: 20.h),
+                    CustomTextField(
                       controller: controller.phoneController,
+                      label: 'Phone',
                       hint: '+44 5858 895 5',
-                      icon: Icons.phone_outlined,
                       keyboardType: TextInputType.phone,
+                      prefixIcon: Icons.phone_outlined,
                     ),
-                    SizedBox(height: 24.h),
-                    _buildLabel('Date of Birth'),
-                    _buildInputField(
+                    SizedBox(height: 20.h),
+                    CustomTextField(
                       controller: controller.dobController,
-                      hint: '09/2/1992',
-                      icon: Icons.calendar_today_outlined,
+                      label: 'Date of Birth',
+                      hint: 'DD/MM/YYYY',
+                      prefixIcon: Icons.calendar_today_outlined,
                       readOnly: true,
-                      onTap: () {
-                        controller.selectDateOfBirth(context);
-                      },
+                      onTap: () => controller.selectDateOfBirth(context),
                     ),
                     SizedBox(height: 48.h),
                     Center(
@@ -107,7 +102,7 @@ class PersonalInformationScreen extends GetView<ProfileController> {
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
+                    color: Colors.black.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, -5),
                   ),
@@ -129,67 +124,6 @@ class PersonalInformationScreen extends GetView<ProfileController> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLabel(String label) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 12.h),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontSize: 16.sp,
-          fontWeight: FontWeight.bold,
-          color: const Color(0xFF1E232C),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInputField({
-    required TextEditingController controller,
-    required String hint,
-    required IconData icon,
-    TextInputType? keyboardType,
-    bool readOnly = false,
-    VoidCallback? onTap,
-  }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.02),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        readOnly: readOnly,
-        onTap: onTap,
-        keyboardType: keyboardType,
-        style: TextStyle(
-          fontSize: 14.sp,
-          color: const Color(0xFF1E232C),
-        ),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: TextStyle(
-            color: Colors.grey.shade400,
-            fontSize: 14.sp,
-          ),
-          prefixIcon: Icon(
-            icon,
-            color: Colors.grey.shade400,
-            size: 22.sp,
-          ),
-          border: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         ),
       ),
     );

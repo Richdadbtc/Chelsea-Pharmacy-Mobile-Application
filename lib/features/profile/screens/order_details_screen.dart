@@ -15,19 +15,20 @@ class OrderDetailsScreen extends GetView<ProfileController> {
     final displayOrder = order ?? controller.orders.firstWhere((o) => o.status == OrderStatus.ready);
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: AppColors.background,
         leading: const CustomBackButton(),
         title: Text(
           'Back to Orders',
           style: TextStyle(
             color: Colors.black,
-            fontSize: 18.sp,
+            fontSize: 20.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
         centerTitle: false,
-        titleSpacing: 0,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

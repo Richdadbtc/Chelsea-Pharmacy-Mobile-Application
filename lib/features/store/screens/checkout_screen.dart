@@ -710,111 +710,133 @@ class CheckoutScreen extends GetView<StoreController> {
   }
 
   Widget _buildDiscountSection() {
-    return Container(
-      padding: EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                'Discount Code',
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E232C),
-                ),
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                '(optional)',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: Colors.grey.shade400,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          Row(
-            children: [
-              Expanded(
-                child: SizedBox(
-                  height: 48.h,
-                  child: TextField(
-                    controller: controller.discountController,
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: 'Enter code',
-                      hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(color: AppColors.primary.withValues(alpha: 0.7)),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(color: AppColors.primary.withValues(alpha: 0.7)),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
-                      ),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-                    ),
+    return Obx(() {
+      final hasCode = controller.isDiscountCodeEntered.value;
+      final inactiveBorder = Colors.grey.shade200;
+      final activeBorder = AppColors.primary.withValues(alpha: 0.7);
+      final buttonGradient = hasCode
+          ? const LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [
+                Color(0xFF2B578E),
+                AppColors.primary,
+              ],
+            )
+          : LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [
+                Colors.grey.shade300,
+                Colors.grey.shade400,
+              ],
+            );
+
+      return Container(
+        padding: EdgeInsets.all(20.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  'Discount Code',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1E232C),
                   ),
                 ),
-              ),
-              SizedBox(width: 12.w),
-              GestureDetector(
-                onTap: () {},
-                child: Container(
-                  height: 48.h,
-                  padding: EdgeInsets.symmetric(horizontal: 22.w),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.r),
-                    gradient: const LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: [
-                        Color(0xFF2B578E),
-                        AppColors.primary,
-                      ],
-                    ),
+                SizedBox(width: 8.w),
+                Text(
+                  '(optional)',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: Colors.grey.shade400,
                   ),
-                  child: Center(
-                    child: Text(
-                      'Apply',
+                ),
+              ],
+            ),
+            SizedBox(height: 16.h),
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 48.h,
+                    child: TextField(
+                      controller: controller.discountController,
+                      onChanged: (value) {
+                        controller.isDiscountCodeEntered.value = value.trim().isNotEmpty;
+                      },
                       style: TextStyle(
+                        color: Colors.black,
                         fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: 'Enter code',
+                        hintStyle: TextStyle(color: Colors.grey.shade300, fontSize: 14.sp),
+                        filled: true,
+                        fillColor: hasCode ? Colors.white : Colors.grey.shade50,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                          borderSide: BorderSide(color: hasCode ? activeBorder : inactiveBorder),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                          borderSide: BorderSide(color: hasCode ? activeBorder : inactiveBorder),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12.r),
+                          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+                SizedBox(width: 12.w),
+                GestureDetector(
+                  onTap: hasCode ? controller.applyDiscount : null,
+                  child: Opacity(
+                    opacity: hasCode ? 1 : 0.65,
+                    child: Container(
+                      height: 48.h,
+                      padding: EdgeInsets.symmetric(horizontal: 22.w),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12.r),
+                        gradient: buttonGradient,
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Apply',
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.bold,
+                            color: hasCode ? Colors.white : Colors.grey.shade700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    });
   }
 
 }

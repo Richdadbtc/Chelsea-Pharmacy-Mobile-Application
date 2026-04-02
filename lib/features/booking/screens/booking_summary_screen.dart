@@ -29,7 +29,7 @@ class BookingSummaryScreen extends GetView<BookingController> {
               ),
             ),
             Text(
-              service?['title'] ?? 'Service',
+              service?['name'] ?? service?['title'] ?? 'Service',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -72,6 +72,11 @@ class BookingSummaryScreen extends GetView<BookingController> {
   }
 
   Widget _buildDetailsCard() {
+    final service = controller.selectedService.value;
+    final dynamic price = service?['price'];
+    final num? numericPrice = price is num ? price : (price is String ? num.tryParse(price) : null);
+    final bool isFree = (numericPrice ?? 0) <= 0;
+    final String totalText = isFree ? 'Free' : '£${(numericPrice ?? 0).toStringAsFixed(2)}';
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
@@ -98,7 +103,7 @@ class BookingSummaryScreen extends GetView<BookingController> {
             ),
           ),
           SizedBox(height: 24.h),
-          _buildDetailItem('Service', controller.selectedService.value?['title'] ?? ''),
+          _buildDetailItem('Service', service?['name'] ?? service?['title'] ?? ''),
           _buildDetailItem('Pharmacy', 'Chelsea'),
           _buildDetailItem(
             'Date & Time',
@@ -119,7 +124,7 @@ class BookingSummaryScreen extends GetView<BookingController> {
                 ),
               ),
               Text(
-                '£14.99',
+                totalText,
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.bold,
@@ -161,6 +166,10 @@ class BookingSummaryScreen extends GetView<BookingController> {
   }
 
   Widget _buildBottomAction() {
+    final service = controller.selectedService.value;
+    final dynamic price = service?['price'];
+    final num? numericPrice = price is num ? price : (price is String ? num.tryParse(price) : null);
+    final bool isFree = (numericPrice ?? 0) <= 0;
     return Container(
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
@@ -176,8 +185,8 @@ class BookingSummaryScreen extends GetView<BookingController> {
       child: SafeArea(
         top: false,
         child: CustomButton(
-          text: 'Book a Service',
-          onPressed: controller.showPaymentTypeSelection,
+          text: isFree ? 'Book for Free' : 'Book a Service',
+          onPressed: controller.bookFromSummary,
         ),
       ),
     );

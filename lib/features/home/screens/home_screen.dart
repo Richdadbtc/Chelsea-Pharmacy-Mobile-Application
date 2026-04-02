@@ -574,49 +574,60 @@ class HomeScreen extends GetView<HomeController> {
       padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, 12.h),
       child: Row(
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF1E232C),
-            ),
-          ),
-          if (showBadge) ...[
-            SizedBox(width: 8.w),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-              decoration: const BoxDecoration(
-                color: Color(0xFF2FA6A8),
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                badgeCount.toString(),
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-          const Spacer(),
-          GestureDetector(
-            onTap: onSeeAll,
+          Expanded(
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'See All',
-                  style: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                Flexible(
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF1E232C),
+                    ),
                   ),
                 ),
-                Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 20.sp),
+                if (showBadge) ...[
+                  SizedBox(width: 8.w),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF2FA6A8),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      badgeCount.toString(),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
+          if (onSeeAll != null)
+            GestureDetector(
+              onTap: onSeeAll,
+              child: Row(
+                children: [
+                  Text(
+                    'See All',
+                    style: TextStyle(
+                      color: Colors.grey.shade400,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 18.sp),
+                ],
+              ),
+            ),
         ],
       ),
     );

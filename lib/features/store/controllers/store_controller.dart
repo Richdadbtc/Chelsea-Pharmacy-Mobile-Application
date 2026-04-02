@@ -185,6 +185,7 @@ class StoreController extends GetxController {
   final selectedDeliveryMethod = ''.obs; // Initially empty to keep both closed
   final selectedPickupPayment = 'Pay Now'.obs; // 'Pay Now' or 'Pay at Pharmacy'
   final discountController = TextEditingController();
+  final isDiscountCodeEntered = false.obs;
   final isOrderItemsExpanded = true.obs; // Initially expanded as requested
 
   // Last Order Summary (for confirmation screen)
@@ -229,6 +230,10 @@ class StoreController extends GetxController {
     // Prescription code listener
     prescriptionCodeController.addListener(() {
       isPrescriptionCodeEntered.value = prescriptionCodeController.text.isNotEmpty;
+    });
+
+    discountController.addListener(() {
+      isDiscountCodeEntered.value = discountController.text.trim().isNotEmpty;
     });
 
     // Initialize with more items for the UI demo as seen in the image

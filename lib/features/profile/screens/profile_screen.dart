@@ -370,17 +370,28 @@ class ProfileScreen extends GetView<ProfileController> {
       child: ListTile(
         onTap: onTap,
         contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+        minLeadingWidth: 0,
+        horizontalTitleGap: 12.w,
         leading: Container(
+          width: 40.w,
+          height: 40.w,
           padding: EdgeInsets.all(8.w),
           decoration: BoxDecoration(
             color: AppColors.primary.withValues(alpha: 0.1),
             shape: BoxShape.circle,
           ),
-          child: iconWidget ?? Icon(
-            icon!,
-            color: AppColors.primary,
-            size: 22.sp,
-          ),
+          alignment: Alignment.center,
+          child: iconWidget != null
+              ? SizedBox(
+                  width: 22.sp,
+                  height: 22.sp,
+                  child: Center(child: iconWidget),
+                )
+              : Icon(
+                  icon!,
+                  color: AppColors.primary,
+                  size: 22.sp,
+                ),
         ),
         title: Text(
           title,
@@ -410,7 +421,7 @@ class ProfileScreen extends GetView<ProfileController> {
 
   Widget _buildDivider() {
     return Padding(
-      padding: EdgeInsets.only(left: 80.w),
+      padding: EdgeInsets.only(left: 76.w),
       child: Divider(
         height: 1,
         thickness: 0.5,

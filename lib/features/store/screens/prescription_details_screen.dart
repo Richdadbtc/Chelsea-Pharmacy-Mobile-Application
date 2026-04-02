@@ -13,10 +13,11 @@ class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
   @override
   Widget build(BuildContext context) {
     final Map<String, dynamic> prescription = Get.arguments as Map<String, dynamic>;
-    final bool isNHS = prescription['type'] == 'NHS';
     final String status = prescription['status'];
     final String? code = prescription['code'];
     final bool hasCode = code != null;
+    final String? fileName = prescription['file'];
+    final bool canViewFile = status == 'Pending' && !hasCode && fileName != null;
 
     Color statusBgColor;
     Color statusTextColor;
@@ -166,7 +167,7 @@ class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        hasCode ? code.replaceAll('Code: ', '') : (prescription['file'] ?? 'Prescription_document.pdf'),
+                                        hasCode ? code.replaceAll('Code: ', '') : (fileName ?? 'Prescription_document.pdf'),
                                         style: TextStyle(
                                           fontSize: 16.sp,
                                           fontWeight: FontWeight.bold,
@@ -184,6 +185,15 @@ class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
                                     ],
                                   ),
                                 ),
+                                if (canViewFile)
+                                  IconButton(
+                                    onPressed: () => _showPrescriptionFilePreview(context, fileName),
+                                    icon: Icon(
+                                      Icons.visibility_outlined,
+                                      color: AppColors.primary,
+                                      size: 22.sp,
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
@@ -201,9 +211,9 @@ class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (status == 'Pending' || status == 'Cancelled') ...[
+                  if (status == 'Pending') ...[
                     CustomButton(
-                      text: status == 'Cancelled' ? 'Reupload Prescription' : 'Replace Prescription',
+                      text: 'Replace Prescription',
                       onPressed: () {
                         Get.back();
                         // Trigger upload flow from parent screen logic or controller
@@ -255,6 +265,83 @@ class PrescriptionDetailsScreen extends GetView<PrescriptionController> {
           ),
         ),
       ],
+    );
+  }
+
+  void _showPrescriptionFilePreview(BuildContext context, String fileName) {
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 72.w,
+                height: 72.w,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE7F6F6),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.description_outlined,
+                  color: AppColors.primary,
+                  size: 34.sp,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'Prescription File',
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              SizedBox(height: 10.h),
+              Text(
+                fileName,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade600,
+                  height: 1.4,
+                ),
+              ),
+              SizedBox(height: 20.h),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(16.w),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF4F6F9),
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Text(
+                  'Preview is not available in-app yet. This will be opened when document viewing is integrated.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13.sp,
+                    color: Colors.grey.shade700,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+              SizedBox(height: 20.h),
+              CustomButton(
+                text: 'Close',
+                onPressed: () => Get.back(),
+                backgroundColor: Colors.white,
+                textColor: AppColors.primary,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

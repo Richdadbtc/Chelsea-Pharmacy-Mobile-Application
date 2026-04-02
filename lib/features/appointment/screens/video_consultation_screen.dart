@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../controllers/appointment_controller.dart';
+import '../../../routes/app_routes.dart';
 
 class VideoConsultationScreen extends GetView<AppointmentController> {
   const VideoConsultationScreen({super.key});
@@ -15,12 +16,12 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
           // Doctor's Video (Main background)
           Positioned.fill(
             child: Image.network(
-              'https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=1000&auto=format&fit=crop', // Professional doctor image
+              'https://images.unsplash.com/photo-1580281658628-1877a03c82d1?q=80&w=1000&auto=format&fit=crop', // Professional doctor image
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => Container(
                 color: Colors.grey.shade900,
                 child: Center(
-                  child: Icon(Icons.person, color: Colors.white.withOpacity(0.1), size: 100.sp),
+                  child: Icon(Icons.person, color: Colors.white.withValues(alpha: 0.1), size: 100.sp),
                 ),
               ),
             ),
@@ -33,7 +34,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.6),
+                color: Colors.black.withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Column(
@@ -52,7 +53,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                   Text(
                     '05:32/30:00 mins',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       fontSize: 14.sp,
                     ),
                   ),
@@ -69,32 +70,32 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
               width: 120.w,
               height: 160.h,
               decoration: BoxDecoration(
-                color: controller.isCameraOn.value ? Colors.transparent : Colors.black.withOpacity(0.8),
+                color: controller.isCameraOn.value ? Colors.transparent : Colors.black.withValues(alpha: 0.8),
                 borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.w),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 1.w),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16.r),
                 child: controller.isCameraOn.value
                     ? Image.network(
-                        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop',
+                        'https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?q=80&w=200&auto=format&fit=crop',
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) => Container(
                           color: Colors.grey.shade800,
                           child: Center(
-                            child: Icon(Icons.person, color: Colors.white.withOpacity(0.5), size: 40.sp),
+                            child: Icon(Icons.person, color: Colors.white.withValues(alpha: 0.5), size: 40.sp),
                           ),
                         ),
                       )
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.videocam_off_outlined, color: Colors.grey.withOpacity(0.6), size: 32.sp),
+                          Icon(Icons.videocam_off_outlined, color: Colors.grey.shade300, size: 32.sp),
                           SizedBox(height: 8.h),
                           Text(
                             'Camera off',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.6),
+                              color: Colors.grey.shade300,
                               fontSize: 12.sp,
                             ),
                           ),
@@ -102,6 +103,37 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                       ),
               ),
             )),
+          ),
+
+          Positioned(
+            top: 232.h,
+            right: 24.w,
+            child: Obx(() {
+              if (controller.isMicOn.value) return const SizedBox.shrink();
+              return Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.mic_off_outlined, color: Colors.grey.shade300, size: 16.sp),
+                    SizedBox(width: 6.w),
+                    Text(
+                      'Muted',
+                      style: TextStyle(
+                        color: Colors.grey.shade300,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
           ),
 
           // Transcript Overlay or Button
@@ -117,7 +149,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.6),
+                          color: Colors.black.withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(30.r),
                         ),
                         child: Row(
@@ -152,18 +184,27 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
               children: [
                 _buildControlButton(
                   controller.isCameraOn.value ? Icons.camera_alt_outlined : Icons.videocam_off_outlined,
-                  controller.isCameraOn.value ? Colors.white.withOpacity(0.3) : const Color(0xFFF24E4E).withOpacity(0.3),
+                controller.isCameraOn.value
+                    ? Colors.white.withValues(alpha: 0.26)
+                    : const Color(0xFFF24E4E).withValues(alpha: 0.22),
+                iconColor: controller.isCameraOn.value ? Colors.white : const Color(0xFFF24E4E),
                   onTap: () => controller.isCameraOn.toggle(),
                 ),
                 _buildControlButton(
                   Icons.call_end,
                   const Color(0xFFF24E4E),
                   isEndCall: true,
-                  onTap: controller.endCall,
+                  onTap: () {
+                    controller.endCall();
+                    _showCallEndedDialog();
+                  },
                 ),
                 _buildControlButton(
                   controller.isMicOn.value ? Icons.mic_none_outlined : Icons.mic_off_outlined,
-                  controller.isMicOn.value ? Colors.white.withOpacity(0.3) : const Color(0xFFF24E4E).withOpacity(0.3),
+                controller.isMicOn.value
+                    ? Colors.white.withValues(alpha: 0.26)
+                    : const Color(0xFFF24E4E).withValues(alpha: 0.22),
+                iconColor: controller.isMicOn.value ? Colors.white : const Color(0xFFF24E4E),
                   onTap: () => controller.isMicOn.toggle(),
                 ),
               ],
@@ -174,7 +215,13 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
     );
   }
 
-  Widget _buildControlButton(IconData icon, Color color, {bool isEndCall = false, required VoidCallback onTap}) {
+  Widget _buildControlButton(
+    IconData icon,
+    Color color, {
+    bool isEndCall = false,
+    required VoidCallback onTap,
+    Color iconColor = Colors.white,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -186,7 +233,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
         ),
         child: Icon(
           icon,
-          color: Colors.white,
+          color: iconColor,
           size: isEndCall ? 32.sp : 28.sp,
         ),
       ),
@@ -209,15 +256,16 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
               Container(
                 width: 80.w,
                 height: 80.w,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF2FA6A8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF2FA6A8),
                   shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 6.w),
                 ),
                 child: Icon(Icons.call, color: Colors.white, size: 40.sp),
               ),
               SizedBox(height: 24.h),
               Text(
-                'Call Ended',
+                'Consultation Ended',
                 style: TextStyle(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
@@ -229,26 +277,26 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                 'Your consultation has been completed successfully.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 16.sp,
+                  fontSize: 14.sp,
                   color: Colors.grey.shade600,
                 ),
               ),
               SizedBox(height: 32.h),
               _buildInfoRow(
                 icon: Icons.chat_bubble_outline,
-                text: 'Transcript has been saved to your records',
+                text: 'Your records will be saved automatically.',
               ),
               SizedBox(height: 16.h),
               _buildInfoRow(
                 icon: Icons.info_outline,
-                text: "The pharmacist's notes will be sent to you shortly",
+                text: "Your Pharmacist will review your notes.",
               ),
               SizedBox(height: 32.h),
               CustomButton(
-                text: 'Done',
+                text: 'Back Home',
                 onPressed: () {
-                  Get.back(); // Close dialog
-                  Get.back(); // Exit call
+                  Get.back();
+                  Get.offAllNamed(AppRoutes.main);
                 },
                 backgroundImage: 'assets/icons/main_button.png',
               ),

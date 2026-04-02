@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../controllers/profile_controller.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
@@ -12,18 +13,20 @@ class AddressesScreen extends GetView<ProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         elevation: 0,
+        backgroundColor: AppColors.background,
         leading: const CustomBackButton(),
         title: Text(
           'Addresses',
           style: TextStyle(
             color: Colors.black,
-            fontSize: 18.sp,
+            fontSize: 20.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: SafeArea(
         child: Obx(
@@ -278,7 +281,7 @@ class AddressesScreen extends GetView<ProfileController> {
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -293,19 +296,6 @@ class AddressesScreen extends GetView<ProfileController> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.all(8.w),
-                decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xFF2FA6A8), width: 1.5),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.location_on_outlined,
-                  color: const Color(0xFF2FA6A8),
-                  size: 20.sp,
-                ),
-              ),
-              SizedBox(width: 16.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,12 +364,12 @@ class AddressesScreen extends GetView<ProfileController> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(30.r),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h),
+        padding: EdgeInsets.symmetric(vertical: 14.h),
         decoration: BoxDecoration(
           color: const Color(0xFFF1F4F7),
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(30.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
