@@ -7,6 +7,7 @@ import '../../../shared/widgets/custom_button.dart';
 import '../controllers/home_controller.dart';
 import '../../../shared/widgets/appointment_options.dart';
 import '../../main/controllers/main_controller.dart' as main_ctrl;
+import '../../booking/controllers/booking_controller.dart';
 
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
@@ -123,53 +124,55 @@ class HomeScreen extends GetView<HomeController> {
         final isFocused = controller.isHomeSearchFocused.value;
         return SizedBox(
           height: 56.h,
-          child: TextField(
-            controller: controller.searchController,
-            focusNode: controller.homeSearchFocusNode,
-            style: TextStyle(
-              color: Colors.black,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w500,
-            ),
-            decoration: InputDecoration(
-              hintText: 'Search services, products...',
-              hintStyle: TextStyle(
+          child: Focus(
+            onFocusChange: (hasFocus) => controller.isHomeSearchFocused.value = hasFocus,
+            child: TextField(
+              controller: controller.searchController,
+              style: TextStyle(
+                color: Colors.black,
                 fontSize: 14.sp,
-                color: AppColors.grey,
+                fontWeight: FontWeight.w500,
               ),
-              prefixIcon: Icon(
-                Icons.search,
-                color: isFocused ? AppColors.primary : Colors.grey.shade400,
-                size: 22.sp,
-              ),
-              suffixIcon: hasText
-                  ? GestureDetector(
-                      onTap: controller.clearSearch,
-                      child: Container(
-                        margin: EdgeInsets.all(12.w),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF2FA6A8),
-                          shape: BoxShape.circle,
+              decoration: InputDecoration(
+                hintText: 'Search services, products...',
+                hintStyle: TextStyle(
+                  fontSize: 14.sp,
+                  color: AppColors.grey,
+                ),
+                prefixIcon: Icon(
+                  Icons.search,
+                  color: isFocused ? AppColors.primary : Colors.grey.shade400,
+                  size: 22.sp,
+                ),
+                suffixIcon: hasText
+                    ? GestureDetector(
+                        onTap: controller.clearSearch,
+                        child: Container(
+                          margin: EdgeInsets.all(12.w),
+                          decoration: const BoxDecoration(
+                            color: Color(0xFF2FA6A8),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(Icons.close, color: Colors.white, size: 14.sp),
                         ),
-                        child: Icon(Icons.close, color: Colors.white, size: 14.sp),
-                      ),
-                    )
-                  : null,
-              filled: true,
-              fillColor: Colors.grey.shade50,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12.r),
-                borderSide: BorderSide(color: Colors.grey.shade200),
+                      )
+                    : null,
+                filled: true,
+                fillColor: Colors.grey.shade50,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                  borderSide: const BorderSide(color: AppColors.primary),
+                ),
+                contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
               ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12.r),
-                borderSide: BorderSide(color: Colors.grey.shade200),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12.r),
-                borderSide: const BorderSide(color: AppColors.primary),
-              ),
-              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             ),
           ),
         );
@@ -194,7 +197,22 @@ class HomeScreen extends GetView<HomeController> {
                   return Padding(
                     padding: EdgeInsets.symmetric(horizontal: 24.w),
                     child: GestureDetector(
-                      onTap: () => Get.toNamed(AppRoutes.services),
+                      onTap: () {
+                        final bookingCtrl = Get.find<BookingController>();
+                        Map<String, dynamic>? svc;
+                        if (controller.recommendedServices.isNotEmpty) {
+                          svc = controller.recommendedServices.first;
+                        } else if (controller.topServices.isNotEmpty) {
+                          svc = controller.topServices.first;
+                        } else if (controller.popularServices.isNotEmpty) {
+                          svc = controller.popularServices.first;
+                        }
+                        if (svc != null) {
+                          bookingCtrl.selectService(svc);
+                        } else {
+                          Get.toNamed(AppRoutes.services);
+                        }
+                      },
                       child: Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
@@ -635,7 +653,7 @@ class HomeScreen extends GetView<HomeController> {
 
   Widget _buildServiceCard(Map<String, dynamic> service) {
     return GestureDetector(
-      onTap: () => Get.toNamed(AppRoutes.services),
+      onTap: () => Get.find<BookingController>().selectService(service),
       child: Container(
         width: 220.w,
         margin: EdgeInsets.only(right: 16.w, bottom: 10.h),
@@ -737,7 +755,7 @@ class HomeScreen extends GetView<HomeController> {
     return Padding(
       padding: EdgeInsets.only(bottom: 16.h),
       child: GestureDetector(
-        onTap: () => Get.toNamed(AppRoutes.services),
+        onTap: () => Get.find<BookingController>().selectService(service),
         child: Container(
           padding: EdgeInsets.all(12.w),
           decoration: BoxDecoration(

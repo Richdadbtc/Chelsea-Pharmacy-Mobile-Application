@@ -8,7 +8,6 @@ import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
-import '../../../core/utils/ui_utils.dart';
 
 class LoginScreen extends GetView<AuthController> {
   const LoginScreen({super.key});
@@ -177,7 +176,6 @@ class LoginScreen extends GetView<AuthController> {
                 ],
               ),
             ),
-            Obx(() => controller.isLoading.value ? UIUtils.loadingSpinner() : const SizedBox.shrink()),
           ],
         ),
       ),

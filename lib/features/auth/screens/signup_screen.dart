@@ -7,7 +7,6 @@ import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/auth_controller.dart';
-import '../../../core/utils/ui_utils.dart';
 
 class SignupScreen extends GetView<AuthController> {
   const SignupScreen({super.key});
@@ -237,7 +236,6 @@ class SignupScreen extends GetView<AuthController> {
                 ],
               ),
             ),
-            Obx(() => controller.isLoading.value ? UIUtils.loadingSpinner() : const SizedBox.shrink()),
           ],
         ),
       ),

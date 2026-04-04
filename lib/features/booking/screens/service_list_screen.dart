@@ -43,53 +43,55 @@ class ServiceListScreen extends GetView<HomeController> {
                     decoration: BoxDecoration(
                       color: Colors.transparent,
                     ),
-                    child: TextField(
-                      controller: controller.searchController,
-                      focusNode: controller.servicesSearchFocusNode,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: 'Search services...',
-                        hintStyle: TextStyle(
-                          color: AppColors.grey,
+                    child: Focus(
+                      onFocusChange: (hasFocus) => controller.isServicesSearchFocused.value = hasFocus,
+                      child: TextField(
+                        controller: controller.searchController,
+                        style: TextStyle(
+                          color: Colors.black,
                           fontSize: 16.sp,
+                          fontWeight: FontWeight.w500,
                         ),
-                        prefixIcon: Icon(
-                          Icons.search,
-                          color: isFocused ? AppColors.primary : Colors.grey.shade400,
-                          size: 24.sp,
-                        ),
-                        suffixIcon: hasText
-                            ? GestureDetector(
-                                onTap: controller.clearSearch,
-                                child: Container(
-                                  margin: EdgeInsets.all(12.w),
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF2FA6A8),
-                                    shape: BoxShape.circle,
+                        decoration: InputDecoration(
+                          hintText: 'Search services...',
+                          hintStyle: TextStyle(
+                            color: AppColors.grey,
+                            fontSize: 16.sp,
+                          ),
+                          prefixIcon: Icon(
+                            Icons.search,
+                            color: isFocused ? AppColors.primary : Colors.grey.shade400,
+                            size: 24.sp,
+                          ),
+                          suffixIcon: hasText
+                              ? GestureDetector(
+                                  onTap: controller.clearSearch,
+                                  child: Container(
+                                    margin: EdgeInsets.all(12.w),
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFF2FA6A8),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(Icons.close, color: Colors.white, size: 14.sp),
                                   ),
-                                  child: Icon(Icons.close, color: Colors.white, size: 14.sp),
-                                ),
-                              )
-                            : null,
-                        filled: true,
-                        fillColor: Colors.grey.shade50,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                          borderSide: BorderSide(color: Colors.grey.shade200),
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: Colors.grey.shade50,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                            borderSide: BorderSide(color: Colors.grey.shade200),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                            borderSide: BorderSide(color: Colors.grey.shade200),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12.r),
+                            borderSide: const BorderSide(color: AppColors.primary),
+                          ),
+                          contentPadding: EdgeInsets.symmetric(vertical: 16.h),
                         ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                          borderSide: BorderSide(color: Colors.grey.shade200),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                          borderSide: const BorderSide(color: AppColors.primary),
-                        ),
-                        contentPadding: EdgeInsets.symmetric(vertical: 16.h),
                       ),
                     ),
                   );

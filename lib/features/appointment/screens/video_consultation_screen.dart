@@ -194,10 +194,7 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
                   Icons.call_end,
                   const Color(0xFFF24E4E),
                   isEndCall: true,
-                  onTap: () {
-                    controller.endCall();
-                    _showCallEndedDialog();
-                  },
+                  onTap: _showEndCallConfirmationDialog,
                 ),
                 _buildControlButton(
                   controller.isMicOn.value ? Icons.mic_none_outlined : Icons.mic_off_outlined,
@@ -305,6 +302,72 @@ class VideoConsultationScreen extends GetView<AppointmentController> {
         ),
       ),
       barrierDismissible: false,
+    );
+  }
+
+  void _showEndCallConfirmationDialog() {
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.r),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'End Consultation?',
+                style: TextStyle(
+                  fontSize: 22.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1E232C),
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                'Are you sure you want to end this consultation?',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: Colors.grey.shade600,
+                  height: 1.4,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              Row(
+                children: [
+                  Expanded(
+                    child: CustomButton(
+                      text: 'Cancel',
+                      onPressed: () => Get.back(),
+                      backgroundColor: Colors.white,
+                      textColor: const Color(0xFF1E232C),
+                      borderSide: BorderSide(color: Colors.grey.shade300),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: CustomButton(
+                      text: 'End Call',
+                      onPressed: () {
+                        Get.back();
+                        controller.endCall();
+                        _showCallEndedDialog();
+                      },
+                      backgroundColor: const Color(0xFFF24E4E),
+                      textColor: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+      barrierDismissible: true,
     );
   }
 

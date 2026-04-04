@@ -117,7 +117,6 @@ class PrescriptionController extends GetxController {
 
   @override
   void onClose() {
-    rxCodeController.dispose();
     super.onClose();
   }
 }

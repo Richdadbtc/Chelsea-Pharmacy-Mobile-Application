@@ -85,6 +85,13 @@ class AuthController extends GetxController {
       currentUser.value = null;
       return;
     }
+    isLoggedIn.value = true;
+    if (currentUser.value == null) {
+      final cached = await _authRepository.getCachedUser();
+      if (cached != null) {
+        currentUser.value = cached;
+      }
+    }
     try {
       final user = await _authRepository.getProfile();
       if (user != null) {
@@ -421,6 +428,9 @@ class AuthController extends GetxController {
           });
         }
         currentUser.value = user;
+        if (user.id.isNotEmpty) {
+          await _authRepository.cacheUser(user);
+        }
         isLoggedIn.value = true;
         Get.offAllNamed(AppRoutes.main);
       }

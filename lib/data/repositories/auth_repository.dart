@@ -2,9 +2,12 @@ import '../../data/models/user_model.dart';
 import '../../data/services/api_client.dart';
 import '../../data/services/api_endpoints.dart';
 import '../../core/utils/encryption_service.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
   final ApiClient _apiClient;
+  final String _cachedUserKey = 'cached_user';
 
   AuthRepository(this._apiClient);
 
@@ -72,6 +75,9 @@ class AuthRepository {
 
         final decrypted = EncryptionService.decryptResponsePayload(response.data['data']);
         final user = _tryParseUser(decrypted) ?? await getProfile();
+        if (user != null) {
+          await cacheUser(user);
+        }
 
         return {
           'token': accessToken,
@@ -91,7 +97,10 @@ class AuthRepository {
       if (response.statusCode == 200) {
         final decrypted = EncryptionService.decryptResponsePayload(response.data['data']);
         final user = _tryParseUser(decrypted);
-        if (user != null) return user;
+        if (user != null) {
+          await cacheUser(user);
+          return user;
+        }
         return null;
       }
       return null;
@@ -102,11 +111,31 @@ class AuthRepository {
 
   Future<void> logout() async {
     await _apiClient.clearToken();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_cachedUserKey);
   }
 
   Future<bool> hasToken() async {
     final token = await _apiClient.getToken();
     return token != null && token.isNotEmpty;
+  }
+
+  Future<void> cacheUser(User user) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_cachedUserKey, jsonEncode(user.toJson()));
+  }
+
+  Future<User?> getCachedUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_cachedUserKey);
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map) return null;
+      return User.fromJson(Map<String, dynamic>.from(decoded));
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<Map<String, dynamic>> verifyEmail({
@@ -141,6 +170,9 @@ class AuthRepository {
           print('Error parsing user data in verifyEmail: $e');
         }
 
+        if (user != null) {
+          await cacheUser(user);
+        }
         return {'token': accessToken, 'refreshToken': refreshToken, 'user': user};
       }
       throw Exception('Verification failed');
@@ -169,6 +201,9 @@ class AuthRepository {
       if (code >= 200 && code < 300) {
         final decrypted = EncryptionService.decryptResponsePayload(response.data['data']);
         final user = _tryParseUser(decrypted);
+        if (user != null) {
+          await cacheUser(user);
+        }
         return user;
       }
       return null;

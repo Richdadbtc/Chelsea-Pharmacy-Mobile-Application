@@ -262,16 +262,14 @@ class StoreController extends GetxController {
 
   @override
   void onClose() {
-    searchFocusNode.dispose();
     super.onClose();
   }
 
   void clearSearch() {
     searchController.clear();
     searchQuery.value = '';
-    if (searchFocusNode.hasFocus) {
-      searchFocusNode.unfocus();
-    }
+    isSearchFocused.value = false;
+    FocusManager.instance.primaryFocus?.unfocus();
   }
 
   void _filterProducts() {
