@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../core/utils/ui_utils.dart';
@@ -111,11 +112,29 @@ class BookingConfirmationScreen extends GetView<BookingController> {
               ),
               child: Column(
                 children: [
-                  Icon(
-                    Icons.qr_code_2_rounded,
-                    size: 120.sp,
-                    color: AppColors.primary,
-                  ),
+                  Obx(() {
+                    final code = controller.bookingReferenceCode.value;
+                    if (code.isEmpty) {
+                      return Icon(
+                        Icons.qr_code_2_rounded,
+                        size: 120.sp,
+                        color: AppColors.primary,
+                      );
+                    }
+                    return QrImageView(
+                      data: controller.qrCodeData,
+                      size: 140.sp,
+                      backgroundColor: Colors.white,
+                      eyeStyle: const QrEyeStyle(
+                        eyeShape: QrEyeShape.square,
+                        color: AppColors.primary,
+                      ),
+                      dataModuleStyle: const QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: AppColors.primary,
+                      ),
+                    );
+                  }),
                   SizedBox(height: 8.h),
                   Text(
                     'Scan at reception',
@@ -146,30 +165,34 @@ class BookingConfirmationScreen extends GetView<BookingController> {
                   ),
                 ),
                 SizedBox(height: 8.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      '93JEDH',
-                      style: TextStyle(
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF1E232C),
+                Obx(() {
+                  final code = controller.bookingReferenceCode.value;
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        code.isEmpty ? '—' : code,
+                        style: TextStyle(
+                          fontSize: 24.sp,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF1E232C),
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 8.w),
-                    GestureDetector(
-                      onTap: () {
-                        Clipboard.setData(const ClipboardData(text: '93JEDH'));
-                        UIUtils.showSuccess('Booking code copied to clipboard');
-                      },
-                      child: Icon(Icons.copy_rounded, size: 20.sp, color: Colors.grey),
-                    ),
-                  ],
-                ),
+                      SizedBox(width: 8.w),
+                      if (code.isNotEmpty)
+                        GestureDetector(
+                          onTap: () {
+                            Clipboard.setData(ClipboardData(text: code));
+                            UIUtils.showSuccess('Booking code copied to clipboard');
+                          },
+                          child: Icon(Icons.copy_rounded, size: 20.sp, color: Colors.grey),
+                        ),
+                    ],
+                  );
+                }),
                 SizedBox(height: 4.h),
                 Text(
-                  'Tap to copy - Present at pharmacy',
+                  isInPerson ? 'Tap to copy - Present at pharmacy' : 'Tap to copy - Use this for reference',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.grey,
@@ -202,7 +225,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
                 ),
               ),
               Text(
-                '£14.99',
+                _formatTotal(),
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.bold,
@@ -214,6 +237,25 @@ class BookingConfirmationScreen extends GetView<BookingController> {
         ],
       ),
     );
+  }
+
+  String _formatTotal() {
+    final service = controller.selectedService.value;
+    final dynamic price = service?['price'];
+    if (price is num) {
+      return price <= 0 ? 'Free' : '£${price.toStringAsFixed(2)}';
+    }
+    if (price is String) {
+      final lower = price.toLowerCase().trim();
+      if (lower == 'free' || lower == '£0' || lower == '£0.00') return 'Free';
+      final cleaned = lower.replaceAll('£', '').trim();
+      final parsed = num.tryParse(cleaned);
+      if (parsed != null) {
+        return parsed <= 0 ? 'Free' : '£${parsed.toStringAsFixed(2)}';
+      }
+      return price;
+    }
+    return '£0.00';
   }
 
   Widget _buildDetailItem(String label, String value, {bool alignLeft = false, int maxLines = 1}) {
@@ -271,8 +313,7 @@ class BookingConfirmationScreen extends GetView<BookingController> {
             SizedBox(height: 16.h),
             TextButton(
               onPressed: () {
-                // Navigate to a dedicated "My Bookings" screen if it exists
-                Get.offAllNamed(AppRoutes.main); 
+                Get.offAllNamed(AppRoutes.main, arguments: 3);
               },
               child: Text(
                 'View Appointments',

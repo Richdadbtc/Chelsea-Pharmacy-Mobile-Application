@@ -536,15 +536,20 @@ class AppointmentScreen extends GetView<AppointmentController> {
   }
 
   Widget _buildCardAction(Map<String, dynamic> appointment) {
-    final bool canJoin = appointment['canJoin'] ?? false;
     final String? actionLabel = appointment['action'];
     final String status = appointment['status'] ?? 'Pending';
 
-    if (canJoin) {
+    final type = (appointment['type'] ?? '').toString();
+    final isOnline = type.toLowerCase().contains('online');
+    final canJoin = isOnline && controller.canJoinConsultation(appointment);
+    final statusLower = status.toLowerCase();
+    final showJoin = isOnline && controller.selectedTab.value == 0 && statusLower != 'cancelled' && statusLower != 'completed';
+    if (showJoin) {
       return CustomButton(
         text: 'Join Consultation',
-        onPressed: () => controller.joinConsultation(),
-        gradientColors: const [Color(0xFF2B578E), Color(0xFF2FA6A8)],
+        onPressed: () => controller.joinConsultation(appointment),
+        isActive: canJoin,
+        gradientColors: canJoin ? const [Color(0xFF2B578E), Color(0xFF2FA6A8)] : null,
       );
     }
 

@@ -235,10 +235,7 @@ class ProfileController extends GetxController {
         newPasswordController.clear();
         confirmPasswordController.clear();
         isPasswordTyping.value = false;
-        await _authRepository.logout();
-        _authController.isLoggedIn.value = false;
-        _authController.currentUser.value = null;
-        Get.offAllNamed(AppRoutes.login);
+        Get.offAllNamed(AppRoutes.main, arguments: 4);
       } else {
         UIUtils.showError('Failed to update password');
       }
@@ -246,6 +243,14 @@ class ProfileController extends GetxController {
       isLoading.value = false;
       String message = 'Failed to update password. Please check your current password.';
       if (e is DioException) {
+        if (e.response?.statusCode == 401) {
+          UIUtils.showError('Session expired. Please sign in again.');
+          await _authRepository.logout();
+          _authController.isLoggedIn.value = false;
+          _authController.currentUser.value = null;
+          Get.offAllNamed(AppRoutes.login);
+          return;
+        }
         message = e.response?.data?['message'] ?? message;
       }
       UIUtils.showError(message);
@@ -301,7 +306,7 @@ class ProfileController extends GetxController {
         _updateUserData();
         UIUtils.showSuccess('Profile updated successfully');
         isTyping.value = false;
-        Get.back();
+        Get.offAllNamed(AppRoutes.main, arguments: 4);
       } else {
         UIUtils.showError('Failed to update profile');
       }
@@ -309,6 +314,14 @@ class ProfileController extends GetxController {
       isLoading.value = false;
       String message = 'Failed to update profile. Please try again.';
       if (e is DioException) {
+        if (e.response?.statusCode == 401) {
+          UIUtils.showError('Session expired. Please sign in again.');
+          await _authRepository.logout();
+          _authController.isLoggedIn.value = false;
+          _authController.currentUser.value = null;
+          Get.offAllNamed(AppRoutes.login);
+          return;
+        }
         message = e.response?.data?['message'] ?? message;
       }
       UIUtils.showError(message);

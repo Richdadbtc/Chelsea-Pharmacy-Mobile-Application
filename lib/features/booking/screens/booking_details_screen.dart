@@ -6,12 +6,23 @@ import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_text_field.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/booking_controller.dart';
+import '../../auth/controllers/auth_controller.dart';
+import '../../../routes/app_routes.dart';
 
 class BookingDetailsScreen extends GetView<BookingController> {
   const BookingDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final auth = Get.find<AuthController>();
+    if (auth.isLoggedIn.value) {
+      Future.delayed(Duration.zero, () {
+        if (Get.currentRoute == AppRoutes.bookingDetails) {
+          Get.offNamed(AppRoutes.bookingSummary);
+        }
+      });
+      return const SizedBox.shrink();
+    }
     final service = controller.selectedService.value;
     return Scaffold(
       appBar: AppBar(
@@ -114,6 +125,31 @@ class BookingDetailsScreen extends GetView<BookingController> {
                     ),
                   ),
                   SizedBox(height: 32.h),
+                  Obx(() {
+                    final auth = Get.find<AuthController>();
+                    final isGuest = controller.isGuestFlow.value && !auth.isLoggedIn.value;
+                    if (!isGuest) return const SizedBox.shrink();
+                    return Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        onPressed: () {
+                          auth.setPostAuthRedirect(
+                            AppRoutes.bookingDetails,
+                            arguments: {'bookingSession': controller.exportBookingSession()},
+                          );
+                          Get.toNamed(AppRoutes.signup);
+                        },
+                        child: Text(
+                          'Create an account to save your booking',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),

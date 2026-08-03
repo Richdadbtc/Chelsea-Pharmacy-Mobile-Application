@@ -199,12 +199,39 @@ class AuthRepository {
       );
       final code = response.statusCode ?? 0;
       if (code >= 200 && code < 300) {
-        final decrypted = EncryptionService.decryptResponsePayload(response.data['data']);
-        final user = _tryParseUser(decrypted);
+        User? user;
+        try {
+          final decrypted = EncryptionService.decryptResponsePayload(response.data['data']);
+          user = _tryParseUser(decrypted);
+        } catch (_) {}
+
         if (user != null) {
           await cacheUser(user);
+          return user;
         }
-        return user;
+
+        final cached = await getCachedUser();
+        if (cached != null) {
+          final merged = User(
+            id: cached.id,
+            firstName: firstName ?? cached.firstName,
+            lastName: lastName ?? cached.lastName,
+            email: cached.email,
+            phone: phone ?? cached.phone,
+            dateOfBirth: dateOfBirth ?? cached.dateOfBirth,
+            role: cached.role,
+            authProvider: cached.authProvider,
+            status: cached.status,
+            isVerified: cached.isVerified,
+            createdAt: cached.createdAt,
+            updatedAt: DateTime.now(),
+          );
+          await cacheUser(merged);
+          return merged;
+        }
+
+        final refreshed = await getProfile();
+        return refreshed;
       }
       return null;
     } catch (e) {

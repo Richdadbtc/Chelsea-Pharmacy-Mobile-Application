@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import '../../../routes/app_routes.dart';
 import '../../../core/utils/ui_utils.dart';
 
@@ -11,6 +12,24 @@ class AppointmentController extends GetxController {
   
   // Tab State
   final selectedTab = 0.obs; // 0: Upcoming, 1: Past
+  final currentSessionReference = ''.obs;
+  final currentAppointment = Rxn<Map<String, dynamic>>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    final args = Get.arguments;
+    if (args is Map) {
+      final ref = args['sessionReference'];
+      if (ref is String && ref.trim().isNotEmpty) {
+        currentSessionReference.value = ref.trim();
+      }
+      final appt = args['appointment'];
+      if (appt is Map) {
+        currentAppointment.value = Map<String, dynamic>.from(appt);
+      }
+    }
+  }
 
   final appointments = <Map<String, dynamic>>[
     {
@@ -24,6 +43,7 @@ class AppointmentController extends GetxController {
       'status': 'Rescheduled',
       'startsIn': 'Starts in 3 days',
       'canJoin': true,
+      'bookingCode': '93JEDH2K9',
     },
     {
       'id': '2',
@@ -37,6 +57,7 @@ class AppointmentController extends GetxController {
       'startsIn': 'Starts in 2 Hours',
       'canJoin': false,
       'action': 'Booking Details',
+      'bookingCode': 'KQ8D4L7H',
     },
     {
       'id': '3',
@@ -49,6 +70,7 @@ class AppointmentController extends GetxController {
       'status': 'Confirmed',
       'startsIn': 'Starts in 0 Hours',
       'canJoin': true,
+      'bookingCode': '7M2PJ8QF',
     },
     {
       'id': '4',
@@ -60,6 +82,7 @@ class AppointmentController extends GetxController {
       'type': 'Online Consultation',
       'status': 'Completed',
       'action': 'View Summary',
+      'bookingCode': 'M6V2N8R9',
     },
     {
       'id': '5',
@@ -71,6 +94,7 @@ class AppointmentController extends GetxController {
       'type': 'Online Consultation',
       'status': 'Cancelled',
       'action': 'View Details',
+      'bookingCode': '9H3Q7K2P',
     },
     {
       'id': '6',
@@ -83,6 +107,7 @@ class AppointmentController extends GetxController {
       'status': 'Confirmed',
       'startsIn': 'Starts in 1 week',
       'canJoin': false,
+      'bookingCode': 'Q7T3M8K2',
     },
   ].obs;
 
@@ -143,13 +168,61 @@ class AppointmentController extends GetxController {
     }
   }
 
-  void joinConsultation() {
-    UIUtils.showWarning('Joining consultation...');
-    Future.delayed(const Duration(seconds: 2), () {
-      UIUtils.showSuccess('Connecting to session...');
-      Future.delayed(const Duration(seconds: 1), () {
-        Get.toNamed(AppRoutes.videoConsultation);
+  bool canJoinConsultation(Map<String, dynamic> appointment) {
+    final type = (appointment['type'] ?? '').toString();
+    if (!type.toLowerCase().contains('online')) return false;
+    final status = (appointment['status'] ?? '').toString();
+    if (status.toLowerCase() == 'cancelled') return false;
+    if (status.toLowerCase() == 'completed') return false;
+
+    final scheduledAt = _parseScheduledAt(appointment);
+    if (scheduledAt == null) {
+      return appointment['canJoin'] == true;
+    }
+
+    final now = DateTime.now();
+    final joinFrom = scheduledAt.subtract(const Duration(minutes: 10));
+    return !now.isBefore(joinFrom);
+  }
+
+  Duration? timeUntilJoin(Map<String, dynamic> appointment) {
+    final scheduledAt = _parseScheduledAt(appointment);
+    if (scheduledAt == null) return null;
+    final joinFrom = scheduledAt.subtract(const Duration(minutes: 10));
+    final now = DateTime.now();
+    final diff = joinFrom.difference(now);
+    return diff.isNegative ? Duration.zero : diff;
+  }
+
+  void joinConsultation(Map<String, dynamic> appointment) {
+    final type = (appointment['type'] ?? '').toString();
+    if (!type.toLowerCase().contains('online')) {
+      UIUtils.showWarning('This appointment is in-person.');
+      return;
+    }
+
+    final canJoin = canJoinConsultation(appointment);
+    final bookingCode = (appointment['bookingCode'] ?? appointment['referenceCode'] ?? '').toString().trim();
+    if (bookingCode.isEmpty) {
+      UIUtils.showError('Booking number missing');
+      return;
+    }
+
+    if (!canJoin) {
+      UIUtils.showWarning('Join becomes available 10 minutes before the scheduled time.');
+      Get.toNamed(AppRoutes.consultationWaiting, arguments: {
+        'appointment': appointment,
+        'sessionReference': bookingCode,
       });
+      return;
+    }
+
+    currentSessionReference.value = bookingCode;
+    currentAppointment.value = appointment;
+    UIUtils.showSuccess('Connecting to session...');
+    Get.toNamed(AppRoutes.videoConsultation, arguments: {
+      'appointment': appointment,
+      'sessionReference': bookingCode,
     });
   }
 
@@ -159,5 +232,82 @@ class AppointmentController extends GetxController {
 
   void endCall() {
     isCallEnded.value = true;
+  }
+
+  void addConfirmedAppointment({
+    required String title,
+    required DateTime scheduledAt,
+    required String bookingCode,
+    required bool isOnline,
+  }) {
+    appointments.insert(0, {
+      'id': DateTime.now().millisecondsSinceEpoch.toString(),
+      'title': title,
+      'doctorName': 'Chelsea Pharmacy',
+      'doctorTitle': isOnline ? 'Online Consultation' : 'In-Person',
+      'scheduledAt': scheduledAt.toIso8601String(),
+      'date': DateFormat('dd MMM yyyy').format(scheduledAt),
+      'time': DateFormat('h:mm a').format(scheduledAt),
+      'type': isOnline ? 'Online Consultation' : 'In-Person Consultation',
+      'status': 'Confirmed',
+      'bookingCode': bookingCode,
+    });
+    appointments.refresh();
+  }
+
+  DateTime? _parseScheduledAt(Map<String, dynamic> appointment) {
+    final raw = appointment['scheduledAt'];
+    if (raw is String && raw.isNotEmpty) {
+      final parsed = DateTime.tryParse(raw);
+      if (parsed != null) return parsed;
+    }
+    final dateRaw = appointment['date'];
+    final timeRaw = appointment['time'];
+    if (dateRaw is! String || timeRaw is! String) return null;
+    final date = dateRaw.trim();
+    final time = timeRaw.trim();
+    if (date.isEmpty || time.isEmpty) return null;
+
+    final now = DateTime.now();
+    DateTime? baseDate;
+    for (final fmt in [
+      DateFormat('dd MMM yyyy'),
+      DateFormat('d MMM yyyy'),
+      DateFormat('EEE, MMM dd'),
+      DateFormat('EEE, MMM d'),
+      DateFormat('MMM dd, yyyy'),
+    ]) {
+      try {
+        final parsed = fmt.parseStrict(date);
+        if (fmt.pattern?.contains('yyyy') ?? false) {
+          baseDate = parsed;
+        } else {
+          baseDate = DateTime(now.year, parsed.month, parsed.day);
+        }
+        break;
+      } catch (_) {}
+    }
+    if (baseDate == null) return null;
+
+    DateTime? timeOfDay;
+    for (final tf in [
+      DateFormat('h:mm a'),
+      DateFormat('hh:mm a'),
+      DateFormat('HH:mm'),
+    ]) {
+      try {
+        timeOfDay = tf.parseStrict(time);
+        break;
+      } catch (_) {}
+    }
+    if (timeOfDay == null) return null;
+
+    return DateTime(
+      baseDate.year,
+      baseDate.month,
+      baseDate.day,
+      timeOfDay.hour,
+      timeOfDay.minute,
+    );
   }
 }

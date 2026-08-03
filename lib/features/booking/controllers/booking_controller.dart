@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,7 @@ import '../../../routes/app_routes.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../../../core/utils/ui_utils.dart';
+import '../../appointment/controllers/appointment_controller.dart';
 
 class BookingController extends GetxController {
   final isLoading = false.obs;
@@ -44,15 +46,25 @@ class BookingController extends GetxController {
   final selectedTime = ''.obs;
   final isGuestFlow = false.obs;
   final paymentMethod = ''.obs;
+  final bookingReferenceCode = ''.obs;
+
+  String get qrCodeData => 'CHELSEA_BOOKING:${bookingReferenceCode.value}';
 
   bool get isSelectedServiceFree {
     final dynamic price = selectedService.value?['price'];
-    if (price is num) return price <= 0;
-    if (price is String) {
-      final parsed = num.tryParse(price);
-      return parsed != null && parsed <= 0;
-    }
-    return false;
+    final parsed = _parsePrice(price);
+    return parsed != null && parsed <= 0;
+  }
+
+  num? _parsePrice(dynamic price) {
+    if (price == null) return null;
+    if (price is num) return price;
+    final raw = price.toString().trim();
+    if (raw.isEmpty) return null;
+    final lower = raw.toLowerCase();
+    if (lower == 'free') return 0;
+    final cleaned = lower.replaceAll('£', '').replaceAll(',', '').trim();
+    return num.tryParse(cleaned);
   }
 
   final List<DateTime> availableDates = List.generate(
@@ -70,6 +82,14 @@ class BookingController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    final args = Get.arguments;
+    if (args is Map) {
+      if (args['bookingSession'] is Map) {
+        _restoreBookingSession(Map<String, dynamic>.from(args['bookingSession'] as Map));
+      } else if (args['service'] is Map) {
+        selectedService.value = Map<String, dynamic>.from(args['service'] as Map);
+      }
+    }
     conditionsController.addListener(_updateTypingStatus);
     medicationsController.addListener(_updateTypingStatus);
     allergiesController.addListener(_updateTypingStatus);
@@ -185,10 +205,32 @@ class BookingController extends GetxController {
 
   void selectService(Map<String, dynamic> service) {
     selectedService.value = service;
+    bookingReferenceCode.value = '';
     Get.toNamed(AppRoutes.serviceDetail);
   }
 
   void startBooking() {
+    final authController = Get.find<AuthController>();
+    final service = selectedService.value;
+    final String consultationType = service?['consultationType']?.toString() ?? 'Both';
+    final bool isOnlineOnly = consultationType.toLowerCase() == 'online';
+    final bool isInPersonOnly = consultationType.toLowerCase() == 'in-person';
+
+    if (isOnlineOnly && !authController.isLoggedIn.value) {
+      UIUtils.showWarning('Sign in required');
+      authController.setPostAuthRedirect(
+        AppRoutes.questionnaire,
+        arguments: {'bookingSession': _buildBookingSession()},
+      );
+      Get.toNamed(AppRoutes.login);
+      return;
+    }
+
+    if (isInPersonOnly && !authController.isLoggedIn.value && !isGuestFlow.value) {
+      _showAccountPromptModal(allowGuest: true, continueRoute: AppRoutes.questionnaire);
+      return;
+    }
+
     if (fullNameController.text.isEmpty && isGuestFlow.value) {
       UIUtils.showWarning('Please complete all required questions');
       return;
@@ -232,6 +274,10 @@ class BookingController extends GetxController {
     if (authController.isLoggedIn.value) {
       Get.toNamed(AppRoutes.bookingDateTime);
     } else {
+      if (isGuestFlow.value) {
+        Get.toNamed(AppRoutes.bookingDateTime);
+        return;
+      }
       _showAccountPromptModal(allowGuest: true);
     }
   }
@@ -410,12 +456,16 @@ class BookingController extends GetxController {
       if (authController.isLoggedIn.value) {
         Get.toNamed(AppRoutes.bookingDateTime);
       } else {
-        _showAccountPromptModal(allowGuest: true);
+        if (isGuestFlow.value) {
+          Get.toNamed(AppRoutes.bookingDateTime);
+        } else {
+          _showAccountPromptModal(allowGuest: true);
+        }
       }
     }
   }
 
-  void _showAccountPromptModal({required bool allowGuest}) {
+  void _showAccountPromptModal({required bool allowGuest, String continueRoute = AppRoutes.bookingDateTime}) {
     Get.bottomSheet(
       Container(
         padding: EdgeInsets.all(24.w),
@@ -442,7 +492,7 @@ class BookingController extends GetxController {
             ),
             SizedBox(height: 12.h),
             Text(
-              'Sign in to Chelsea\nPharmacy',
+              allowGuest ? 'Continue your Booking' : 'Sign in to Chelsea\nPharmacy',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 24.sp,
@@ -453,7 +503,9 @@ class BookingController extends GetxController {
             ),
             SizedBox(height: 16.h),
             Text(
-              'Create an account or sign in to access your orders, prescriptions, payment methods, and more.',
+              allowGuest
+                  ? 'In-person consultations can be booked as a guest. You can continue now, or sign in to save your booking and access your account later.'
+                  : 'Create an account or sign in to access your orders, prescriptions, payment methods, and more.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14.sp,
@@ -462,43 +514,48 @@ class BookingController extends GetxController {
               ),
             ),
             SizedBox(height: 32.h),
+            if (allowGuest) ...[
+              CustomButton(
+                text: 'Continue your Booking',
+                onPressed: () {
+                  Get.back();
+                  isGuestFlow.value = true;
+                  Get.toNamed(continueRoute);
+                },
+                backgroundImage: 'assets/icons/main_button.png',
+              ),
+              SizedBox(height: 16.h),
+            ],
             CustomButton(
-              text: 'Sign In',
+              text: allowGuest ? 'Sign In Instead' : 'Sign In',
               onPressed: () {
                 Get.back();
+                Get.find<AuthController>().setPostAuthRedirect(
+                  continueRoute,
+                  arguments: {'bookingSession': _buildBookingSession()},
+                );
                 Get.toNamed(AppRoutes.login);
               },
-              backgroundImage: 'assets/icons/main_button.png',
+              backgroundImage: allowGuest ? null : 'assets/icons/main_button.png',
+              backgroundColor: allowGuest ? Colors.white : null,
+              textColor: allowGuest ? const Color(0xFF2FA6A8) : null,
+              borderSide: allowGuest ? const BorderSide(color: Color(0xFF2FA6A8)) : null,
             ),
             SizedBox(height: 16.h),
             CustomButton(
-              text: 'Create an Account',
+              text: allowGuest ? 'Create an Account' : 'Create an Account',
               onPressed: () {
                 Get.back();
+                Get.find<AuthController>().setPostAuthRedirect(
+                  continueRoute,
+                  arguments: {'bookingSession': _buildBookingSession()},
+                );
                 Get.toNamed(AppRoutes.signup);
               },
               backgroundColor: Colors.white,
               textColor: const Color(0xFF2FA6A8),
               borderSide: const BorderSide(color: Color(0xFF2FA6A8)),
             ),
-            if (allowGuest) ...[
-              SizedBox(height: 16.h),
-              TextButton(
-                onPressed: () {
-                  Get.back();
-                  isGuestFlow.value = true;
-                  Get.toNamed(AppRoutes.bookingDateTime);
-                },
-                child: Text(
-                  'Continue as Guest',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
             SizedBox(height: 16.h),
           ],
         ),
@@ -506,6 +563,74 @@ class BookingController extends GetxController {
       isScrollControlled: true,
     );
   }
+
+  Map<String, dynamic> _buildBookingSession() {
+    return {
+      'service': selectedService.value,
+      'consultationType': selectedConsultationType.value,
+      'date': selectedDate.value?.toIso8601String(),
+      'time': selectedTime.value,
+      'isGuestFlow': isGuestFlow.value,
+      'fullName': fullNameController.text,
+      'email': bookingEmailController.text,
+      'phone': bookingPhoneController.text,
+      'dob': bookingDobController.text,
+      'additionalInfo': additionalInfoController.text,
+      'conditionsText': conditionsController.text,
+      'medicationsText': medicationsController.text,
+      'allergiesText': allergiesController.text,
+      'reactionText': reactionController.text,
+      'hasAllergies': hasAllergies.value,
+      'unwellDuration': unwellDuration.value,
+      'isPregnant': isPregnant.value,
+      'medicalCondition1': medicalCondition1.value,
+      'medicalCondition2': medicalCondition2.value,
+      'selectedVaccinePreference': selectedVaccinePreference.value,
+      'selectedConditions': selectedConditions.toList(),
+    };
+  }
+
+  void _restoreBookingSession(Map<String, dynamic> session) {
+    final service = session['service'];
+    if (service is Map) {
+      selectedService.value = Map<String, dynamic>.from(service);
+    }
+    selectedConsultationType.value = (session['consultationType'] ?? '').toString();
+    final dateRaw = session['date'];
+    if (dateRaw is String && dateRaw.isNotEmpty) {
+      final parsed = DateTime.tryParse(dateRaw);
+      if (parsed != null) {
+        selectedDate.value = parsed;
+      }
+    }
+    selectedTime.value = (session['time'] ?? '').toString();
+    isGuestFlow.value = session['isGuestFlow'] == true;
+
+    fullNameController.text = (session['fullName'] ?? '').toString();
+    bookingEmailController.text = (session['email'] ?? '').toString();
+    bookingPhoneController.text = (session['phone'] ?? '').toString();
+    bookingDobController.text = (session['dob'] ?? '').toString();
+    additionalInfoController.text = (session['additionalInfo'] ?? '').toString();
+
+    conditionsController.text = (session['conditionsText'] ?? '').toString();
+    medicationsController.text = (session['medicationsText'] ?? '').toString();
+    allergiesController.text = (session['allergiesText'] ?? '').toString();
+    reactionController.text = (session['reactionText'] ?? '').toString();
+
+    hasAllergies.value = session['hasAllergies'] as bool?;
+    unwellDuration.value = (session['unwellDuration'] ?? '').toString();
+    isPregnant.value = session['isPregnant'] as bool?;
+    medicalCondition1.value = (session['medicalCondition1'] ?? '').toString();
+    medicalCondition2.value = (session['medicalCondition2'] ?? '').toString();
+    selectedVaccinePreference.value = (session['selectedVaccinePreference'] ?? '').toString();
+    final sc = session['selectedConditions'];
+    if (sc is List) {
+      selectedConditions.assignAll(sc.map((e) => e.toString()).toList());
+    }
+    _updateTypingStatus();
+  }
+
+  Map<String, dynamic> exportBookingSession() => _buildBookingSession();
 
   Widget _buildBenefitItem(String text) {
     return Row(
@@ -524,6 +649,28 @@ class BookingController extends GetxController {
   }
 
   void confirmBooking() {
+    final auth = Get.find<AuthController>();
+    if (auth.isLoggedIn.value) {
+      isGuestFlow.value = false;
+      final user = auth.currentUser.value;
+      if (user != null) {
+        final fullName = '${user.firstName} ${user.lastName}'.trim();
+        if (fullNameController.text.trim().isEmpty && fullName.isNotEmpty) {
+          fullNameController.text = fullName;
+        }
+        if (bookingEmailController.text.trim().isEmpty && user.email.trim().isNotEmpty) {
+          bookingEmailController.text = user.email.trim();
+        }
+        if (bookingPhoneController.text.trim().isEmpty && (user.phone ?? '').trim().isNotEmpty) {
+          bookingPhoneController.text = (user.phone ?? '').trim();
+        }
+        if (bookingDobController.text.trim().isEmpty && (user.dateOfBirth ?? '').trim().isNotEmpty) {
+          bookingDobController.text = (user.dateOfBirth ?? '').trim();
+        }
+      }
+      Get.toNamed(AppRoutes.bookingSummary);
+      return;
+    }
     Get.toNamed(AppRoutes.bookingDetails);
   }
 
@@ -635,6 +782,8 @@ class BookingController extends GetxController {
     isLoading.value = true;
     Future.delayed(const Duration(seconds: 2), () {
       isLoading.value = false;
+      _ensureBookingReferenceCode();
+      _recordConfirmedAppointment();
       Get.offAllNamed(AppRoutes.bookingConfirmation);
     });
   }
@@ -642,10 +791,58 @@ class BookingController extends GetxController {
   void bookFromSummary() {
     if (isSelectedServiceFree) {
       paymentMethod.value = 'Free';
+      _ensureBookingReferenceCode();
+      _recordConfirmedAppointment();
       Get.offAllNamed(AppRoutes.bookingConfirmation);
       return;
     }
     showPaymentTypeSelection();
+  }
+
+  void _ensureBookingReferenceCode() {
+    if (bookingReferenceCode.value.isNotEmpty) return;
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    final rng = Random.secure();
+    final code = List.generate(8, (_) => chars[rng.nextInt(chars.length)]).join();
+    bookingReferenceCode.value = code;
+  }
+
+  void _recordConfirmedAppointment() {
+    if (!Get.isRegistered<AppointmentController>()) return;
+    final service = selectedService.value;
+    if (service == null) return;
+    final date = selectedDate.value;
+    final time = selectedTime.value;
+    if (date == null || time.isEmpty) return;
+
+    DateTime? timeOfDay;
+    try {
+      timeOfDay = DateFormat('h:mm a').parseStrict(time);
+    } catch (_) {
+      try {
+        timeOfDay = DateFormat('hh:mm a').parseStrict(time);
+      } catch (_) {
+        timeOfDay = null;
+      }
+    }
+    if (timeOfDay == null) return;
+
+    final scheduledAt = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      timeOfDay.hour,
+      timeOfDay.minute,
+    );
+    final consultationType = selectedConsultationType.value.toLowerCase();
+    final isOnline = consultationType.contains('online');
+
+    Get.find<AppointmentController>().addConfirmedAppointment(
+      title: (service['title'] ?? service['name'] ?? 'Consultation').toString(),
+      scheduledAt: scheduledAt,
+      bookingCode: bookingReferenceCode.value,
+      isOnline: isOnline,
+    );
   }
 
   Future<void> selectBookingDob(BuildContext context) async {

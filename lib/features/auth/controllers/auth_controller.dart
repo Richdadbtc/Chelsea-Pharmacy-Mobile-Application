@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:dio/dio.dart';
@@ -8,6 +9,7 @@ import '../widgets/account_created_modal.dart';
 import '../../../core/utils/ui_utils.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/models/user_model.dart';
+import '../../booking/controllers/booking_controller.dart';
 
 class AuthController extends GetxController {
   final AuthRepository _authRepository = Get.find<AuthRepository>();
@@ -41,6 +43,8 @@ class AuthController extends GetxController {
 
   final currentUser = Rxn<User>();
   final isResetFlow = false.obs;
+  final pendingRoute = RxnString();
+  final pendingArguments = Rxn<dynamic>();
 
   @override
   void onInit() {
@@ -238,8 +242,9 @@ class AuthController extends GetxController {
     try {
       isResetFlow.value = false;
       final normalizedEmail = _normalizeEmail(emailController.text);
-      print('--- Signup Debug ---');
-      print('Email: $normalizedEmail');
+      if (kDebugMode) {
+        print('--- Signup ---');
+      }
       
       final success = await _authRepository.signup(
         firstName: firstNameController.text.trim(),
@@ -256,7 +261,9 @@ class AuthController extends GetxController {
       }
       
       isLoading.value = false;
-      print('Signup successful, starting timer');
+      if (kDebugMode) {
+        print('Signup successful');
+      }
       startTimer();
       
       // Clear previous OTP to prevent stale data
@@ -267,9 +274,20 @@ class AuthController extends GetxController {
       isLoading.value = false;
       String message = 'Signup failed. Please try again.';
       if (e is DioException) {
-        print('--- Signup Error ---');
-        print('Status: ${e.response?.statusCode}');
-        print('Data: ${e.response?.data}');
+        if (kDebugMode) {
+          print('--- Signup Error ---');
+          print('Status: ${e.response?.statusCode}');
+        }
+        if (e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.receiveTimeout ||
+            e.type == DioExceptionType.sendTimeout) {
+          UIUtils.showError('Connection timed out. Please check your internet and try again.');
+          return;
+        }
+        if (e.type == DioExceptionType.connectionError || e.response == null) {
+          UIUtils.showError('Network error. Please check your connection and try again.');
+          return;
+        }
         message = e.response?.data?['message'] ?? message;
       }
       UIUtils.showError(message);
@@ -292,10 +310,10 @@ class AuthController extends GetxController {
       String email = _normalizeEmail(isReset ? forgotEmailController.text : emailController.text);
       final cleanOtp = otp;
       
-      print('--- OTP Verify Debug ---');
-      print('Flow: ${isReset ? "Reset" : "Signup"}');
-      print('Email: $email');
-      print('OTP: $cleanOtp');
+      if (kDebugMode) {
+        print('--- OTP Verify ---');
+        print('Flow: ${isReset ? "Reset" : "Signup"}');
+      }
 
       if (isReset) {
         final success = await _authRepository.verifyResetOtp(
@@ -304,7 +322,9 @@ class AuthController extends GetxController {
         );
         isLoading.value = false;
         if (success) {
-          print('Verification Success');
+          if (kDebugMode) {
+            print('Verification success');
+          }
           // Clear OTP field for next time
           otpController.clear();
           Get.toNamed(AppRoutes.resetPassword);
@@ -312,17 +332,26 @@ class AuthController extends GetxController {
           UIUtils.showError('Invalid verification code');
         }
       } else {
-        await _authRepository.verifyEmail(
+        final result = await _authRepository.verifyEmail(
           email: email,
           otp: cleanOtp,
-          persistTokens: false,
+          persistTokens: true,
         );
 
         isLoading.value = false;
-        print('Verification Success');
+        if (kDebugMode) {
+          print('Verification success');
+        }
         
         // Clear OTP field for next time
         otpController.clear();
+
+        User? user = result['user'] as User?;
+        user ??= await _authRepository.getProfile();
+        if (user != null) {
+          currentUser.value = user;
+        }
+        isLoggedIn.value = true;
 
         // Use Future.delayed to allow dialog to show without conflicting with current route transition
         Future.delayed(Duration.zero, () {
@@ -335,17 +364,30 @@ class AuthController extends GetxController {
       final email = _normalizeEmail(isReset ? forgotEmailController.text : emailController.text);
       String message = 'Verification failed. Please try again.';
       if (e is DioException) {
-        print('--- Verification Error ---');
-        print('Status: ${e.response?.statusCode}');
-        print('Data: ${e.response?.data}');
+        if (kDebugMode) {
+          print('--- Verification Error ---');
+          print('Status: ${e.response?.statusCode}');
+        }
+        if (e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.receiveTimeout ||
+            e.type == DioExceptionType.sendTimeout) {
+          UIUtils.showError('Connection timed out. Please check your internet and try again.');
+          return;
+        }
+        if (e.type == DioExceptionType.connectionError) {
+          UIUtils.showError('Network error. Please check your connection and try again.');
+          return;
+        }
         if (e.response == null) {
           UIUtils.showError('Network error. Please check your connection and try again.');
           return;
         }
         message = e.response?.data?['message'] ?? message;
       } else {
-        print('--- Verification Non-Dio Error ---');
-        print(e.toString());
+        if (kDebugMode) {
+          print('--- Verification Error ---');
+          print(e.toString());
+        }
       }
       
       // If we somehow get "OTP expired or not found", give a clear message
@@ -390,9 +432,6 @@ class AuthController extends GetxController {
     isLoading.value = true;
     try {
       final normalizedEmail = _normalizeEmail(emailController.text);
-      print('--- Login Debug ---');
-      print('Email: $normalizedEmail');
-      print('Password length: ${passwordController.text.trim().length}');
       final result = await _authRepository.login(
         email: normalizedEmail,
         password: passwordController.text.trim(),
@@ -432,19 +471,25 @@ class AuthController extends GetxController {
           await _authRepository.cacheUser(user);
         }
         isLoggedIn.value = true;
-        Get.offAllNamed(AppRoutes.main);
+        _goToPendingOrMain();
       }
     } catch (e) {
       isLoading.value = false;
       String message = 'Invalid email or password. Please try again.';
       if (e is DioException) {
-        print('--- Login Error ---');
-        print('Type: ${e.type}');
-        print('Message: ${e.message}');
-        print('Error: ${e.error}');
-        print('Status: ${e.response?.statusCode}');
-        print('Data: ${e.response?.data}');
-        if (e.response == null) {
+        if (kDebugMode) {
+          print('--- Login Error ---');
+          print('Type: ${e.type}');
+          print('Message: ${e.message}');
+          print('Status: ${e.response?.statusCode}');
+        }
+        if (e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.receiveTimeout ||
+            e.type == DioExceptionType.sendTimeout) {
+          UIUtils.showError('Connection timed out. Please check your internet and try again.');
+          return;
+        }
+        if (e.type == DioExceptionType.connectionError || e.response == null) {
           UIUtils.showError('Network error. Please check your connection and try again.');
           return;
         }
@@ -559,7 +604,9 @@ class AuthController extends GetxController {
       if (e is DioException) {
         message = e.response?.data?['message'] ?? message;
       } else {
-         print('Non-Dio error in completeAccountCreation: $e');
+        if (kDebugMode) {
+          print('Account creation completion error: $e');
+        }
       }
       UIUtils.showError(message);
     }
@@ -569,6 +616,35 @@ class AuthController extends GetxController {
     await _authRepository.logout();
     isLoggedIn.value = false;
     currentUser.value = null;
-    Get.offAllNamed(AppRoutes.onboarding1);
+    Get.offAllNamed(AppRoutes.login);
+  }
+
+  void setPostAuthRedirect(String route, {dynamic arguments}) {
+    pendingRoute.value = route;
+    pendingArguments.value = arguments;
+  }
+
+  void clearPostAuthRedirect() {
+    pendingRoute.value = null;
+    pendingArguments.value = null;
+  }
+
+  void goToDashboardOrPending() {
+    _goToPendingOrMain();
+  }
+
+  void _goToPendingOrMain() {
+    final route = pendingRoute.value;
+    if (route != null && route.isNotEmpty) {
+      final args = pendingArguments.value;
+      clearPostAuthRedirect();
+      if (args is Map && args['service'] is Map && Get.isRegistered<BookingController>()) {
+        Get.find<BookingController>().selectedService.value = Map<String, dynamic>.from(args['service'] as Map);
+      }
+      Get.offAllNamed(route, arguments: args);
+      return;
+    }
+    clearPostAuthRedirect();
+    Get.offAllNamed(AppRoutes.main);
   }
 }

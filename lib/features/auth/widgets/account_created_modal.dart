@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../routes/app_routes.dart';
+import '../controllers/auth_controller.dart';
 
 class AccountCreatedModal extends StatelessWidget {
   final bool isReset;
@@ -27,7 +28,7 @@ class AccountCreatedModal extends StatelessWidget {
               height: 80.h,
               width: 80.w,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
+                color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Center(
@@ -75,8 +76,14 @@ class AccountCreatedModal extends StatelessWidget {
             
             // Done Button
             CustomButton(
-              text: 'Go to Login',
-              onPressed: () => Get.offAllNamed(AppRoutes.login),
+              text: isReset ? 'Go to Login' : 'Go to Dashboard',
+              onPressed: () {
+                if (isReset) {
+                  Get.offAllNamed(AppRoutes.login);
+                } else {
+                  Get.find<AuthController>().goToDashboardOrPending();
+                }
+              },
               gradientColors: const [
                 Color(0xFF2B578E),
                 AppColors.primary,

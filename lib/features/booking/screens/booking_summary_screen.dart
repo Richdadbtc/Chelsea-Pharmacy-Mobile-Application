@@ -6,6 +6,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/booking_controller.dart';
+import '../../../routes/app_routes.dart';
 
 class BookingSummaryScreen extends GetView<BookingController> {
   const BookingSummaryScreen({super.key});
@@ -51,7 +52,10 @@ class BookingSummaryScreen extends GetView<BookingController> {
                   _buildDetailsCard(),
                   SizedBox(height: 32.h),
                   TextButton(
-                    onPressed: () => Get.back(),
+                    onPressed: () => Get.offNamed(
+                      AppRoutes.bookingDateTime,
+                      arguments: {'bookingSession': controller.exportBookingSession()},
+                    ),
                     child: Text(
                       'Change Appointment Details',
                       style: TextStyle(
@@ -74,8 +78,8 @@ class BookingSummaryScreen extends GetView<BookingController> {
   Widget _buildDetailsCard() {
     final service = controller.selectedService.value;
     final dynamic price = service?['price'];
-    final num? numericPrice = price is num ? price : (price is String ? num.tryParse(price) : null);
-    final bool isFree = (numericPrice ?? 0) <= 0;
+    final num? numericPrice = _parsePrice(price);
+    final bool isFree = numericPrice != null && numericPrice <= 0;
     final String totalText = isFree ? 'Free' : '£${(numericPrice ?? 0).toStringAsFixed(2)}';
     return Container(
       width: double.infinity,
@@ -168,8 +172,8 @@ class BookingSummaryScreen extends GetView<BookingController> {
   Widget _buildBottomAction() {
     final service = controller.selectedService.value;
     final dynamic price = service?['price'];
-    final num? numericPrice = price is num ? price : (price is String ? num.tryParse(price) : null);
-    final bool isFree = (numericPrice ?? 0) <= 0;
+    final num? numericPrice = _parsePrice(price);
+    final bool isFree = numericPrice != null && numericPrice <= 0;
     return Container(
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
@@ -190,5 +194,16 @@ class BookingSummaryScreen extends GetView<BookingController> {
         ),
       ),
     );
+  }
+
+  num? _parsePrice(dynamic price) {
+    if (price == null) return null;
+    if (price is num) return price;
+    final raw = price.toString().trim();
+    if (raw.isEmpty) return null;
+    final lower = raw.toLowerCase();
+    if (lower == 'free') return 0;
+    final cleaned = lower.replaceAll('£', '').replaceAll(',', '').trim();
+    return num.tryParse(cleaned);
   }
 }

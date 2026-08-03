@@ -6,6 +6,8 @@ import '../../../shared/widgets/custom_button.dart';
 import '../../../shared/widgets/custom_back_button.dart';
 import '../controllers/booking_controller.dart';
 import 'package:intl/intl.dart';
+import '../../auth/controllers/auth_controller.dart';
+import '../../../routes/app_routes.dart';
 
 class DateTimeBookingScreen extends GetView<BookingController> {
   const DateTimeBookingScreen({super.key});
@@ -78,6 +80,34 @@ class DateTimeBookingScreen extends GetView<BookingController> {
                   _buildTimeGrid(),
                   SizedBox(height: 32.h),
                   _buildAppointmentTypeCard(),
+                  Obx(() {
+                    final auth = Get.find<AuthController>();
+                    final isGuest = controller.isGuestFlow.value && !auth.isLoggedIn.value;
+                    if (!isGuest) return const SizedBox.shrink();
+                    return Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          onPressed: () {
+                            auth.setPostAuthRedirect(
+                              AppRoutes.bookingDateTime,
+                              arguments: {'bookingSession': controller.exportBookingSession()},
+                            );
+                            Get.toNamed(AppRoutes.signup);
+                          },
+                          child: Text(
+                            'Create an account to save your booking',
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
                 ],
               ),
             ),
